@@ -1,0 +1,11 @@
+numpy
+pandas
+pyarrow
+huggingface_hub
+scikit-learn
+hdbscan
+matplotlib
+tqdm
+ipykernel
+# torch is already installed in the server .venv (CUDA build); not pinned here.
+# GPU clustering libraries (e.g. cuml) to be decided at the clustering step.

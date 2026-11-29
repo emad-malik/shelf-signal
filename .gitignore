@@ -1,0 +1,16 @@
+# data and models stay off GitHub
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+processed/
+models/*
+!models/.gitkeep
+*.parquet
+# markdown files
+*.md
+*.docx
+# environments and caches
+.venv/
+__pycache__/
+.ipynb_checkpoints/
