@@ -1,0 +1,552 @@
+{
+  "coverage": {
+    "all_items": {
+      "rows": 219656,
+      "price_status": {
+        "parsed": {
+          "count": 113388,
+          "share": 0.5162071602869942
+        },
+        "missing": {
+          "count": 106257,
+          "share": 0.4837427614087482
+        },
+        "unparseable": {
+          "count": 11,
+          "share": 5.007830425756638e-05
+        }
+      },
+      "main_category_missing_share": 0.017745929999635795,
+      "categories_empty_share": 0.04545288997341297,
+      "both_price_and_main_category_share": 0.5079578978038387
+    },
+    "items_in_train": {
+      "rows": 170462,
+      "price_status": {
+        "parsed": {
+          "count": 75053,
+          "share": 0.44029167791061935
+        },
+        "missing": {
+          "count": 95398,
+          "share": 0.5596437915781817
+        },
+        "unparseable": {
+          "count": 11,
+          "share": 6.45305111989769e-05
+        }
+      },
+      "main_category_missing_share": 0.016443547535521113,
+      "categories_empty_share": 0.049424505168307306,
+      "both_price_and_main_category_share": 0.43427274113878755
+    },
+    "train_reviews": {
+      "rows": 676272,
+      "price_status": {
+        "parsed": {
+          "count": 389306,
+          "share": 0.5756648212553529
+        },
+        "missing": {
+          "count": 286951,
+          "share": 0.42431299832020253
+        },
+        "unparseable": {
+          "count": 15,
+          "share": 2.218042444460217e-05
+        }
+      },
+      "main_category_missing_share": 0.013343743345872667,
+      "categories_empty_share": 0.0924287860505832,
+      "both_price_and_main_category_share": 0.569859464830719
+    },
+    "valid_reviews": {
+      "rows": 158700,
+      "price_status": {
+        "parsed": {
+          "count": 132525,
+          "share": 0.8350661625708885
+        },
+        "missing": {
+          "count": 26175,
+          "share": 0.16493383742911152
+        },
+        "unparseable": {
+          "count": 0,
+          "share": 0.0
+        }
+      },
+      "main_category_missing_share": 0.011884057971014493,
+      "categories_empty_share": 0.09296156269691241,
+      "both_price_and_main_category_share": 0.8262507876496534
+    },
+    "test_reviews": {
+      "rows": 155057,
+      "price_status": {
+        "parsed": {
+          "count": 137436,
+          "share": 0.8863579199907131
+        },
+        "missing": {
+          "count": 17621,
+          "share": 0.11364208000928691
+        },
+        "unparseable": {
+          "count": 0,
+          "share": 0.0
+        }
+      },
+      "main_category_missing_share": 0.0164971591092308,
+      "categories_empty_share": 0.06849739128191568,
+      "both_price_and_main_category_share": 0.872614586893852
+    }
+  },
+  "price": {
+    "per_item": {
+      "count": 113388,
+      "min": 0.01,
+      "max": 10695.98,
+      "mean": 81.98733331569478,
+      "quantiles": {
+        "0.01": 4.99,
+        "0.1": 8.88,
+        "0.25": 12.99,
+        "0.5": 24.99,
+        "0.75": 64.99,
+        "0.9": 179.99,
+        "0.99": 949.99
+      },
+      "under_1_count": 15,
+      "over_1000_count": 974
+    },
+    "per_train_review": {
+      "count": 389306,
+      "min": 0.01,
+      "max": 8999.0,
+      "mean": 70.25920774403684,
+      "quantiles": {
+        "0.01": 4.99,
+        "0.1": 8.98,
+        "0.25": 13.75,
+        "0.5": 25.99,
+        "0.75": 65.99,
+        "0.9": 168.0,
+        "0.99": 659.0
+      },
+      "under_1_count": 22,
+      "over_1000_count": 1723
+    }
+  },
+  "price_coverage_by_item_train_reviews": [
+    {
+      "train_reviews": "0",
+      "items": 49194,
+      "price_coverage": 0.7792616985811278
+    },
+    {
+      "train_reviews": "1",
+      "items": 83932,
+      "price_coverage": 0.3817137682886146
+    },
+    {
+      "train_reviews": "2-4",
+      "items": 58919,
+      "price_coverage": 0.4426925100561788
+    },
+    {
+      "train_reviews": "5-19",
+      "items": 23073,
+      "price_coverage": 0.5935509036536211
+    },
+    {
+      "train_reviews": "20+",
+      "items": 4538,
+      "price_coverage": 0.7133098281181137
+    }
+  ],
+  "main_category": {
+    "distinct_excluding_missing": 35,
+    "table": [
+      {
+        "main_category": "All Electronics",
+        "items": 63593,
+        "price_coverage": 0.560769267057695,
+        "median_price": 23.99,
+        "train_reviews": 174451,
+        "item_share": 0.2895117820592199,
+        "train_review_share": 0.2579598149856862
+      },
+      {
+        "main_category": "Computers",
+        "items": 56886,
+        "price_coverage": 0.4729986288366206,
+        "median_price": 29.99,
+        "train_reviews": 194463,
+        "item_share": 0.25897767418144735,
+        "train_review_share": 0.2875514585847115
+      },
+      {
+        "main_category": "Camera & Photo",
+        "items": 28218,
+        "price_coverage": 0.5067687291799561,
+        "median_price": 39.99,
+        "train_reviews": 66711,
+        "item_share": 0.12846450814000074,
+        "train_review_share": 0.09864521967492369
+      },
+      {
+        "main_category": "Cell Phones & Accessories",
+        "items": 20722,
+        "price_coverage": 0.501254705144291,
+        "median_price": 17.82,
+        "train_reviews": 61820,
+        "item_share": 0.09433842007502641,
+        "train_review_share": 0.09141292261102042
+      },
+      {
+        "main_category": "Home Audio & Theater",
+        "items": 15828,
+        "price_coverage": 0.4068738943644175,
+        "median_price": 27.965,
+        "train_reviews": 58724,
+        "item_share": 0.07205812725352369,
+        "train_review_share": 0.08683488300565453
+      },
+      {
+        "main_category": "Industrial & Scientific",
+        "items": 7602,
+        "price_coverage": 0.745067087608524,
+        "median_price": 12.99,
+        "train_reviews": 12347,
+        "item_share": 0.034608660815092694,
+        "train_review_share": 0.018257446707833535
+      },
+      {
+        "main_category": "(missing)",
+        "items": 3898,
+        "price_coverage": 0.46485377116469984,
+        "median_price": 32.875,
+        "train_reviews": 9024,
+        "item_share": 0.017745929999635795,
+        "train_review_share": 0.013343743345872666
+      },
+      {
+        "main_category": "Tools & Home Improvement",
+        "items": 3364,
+        "price_coverage": 0.6462544589774079,
+        "median_price": 16.98,
+        "train_reviews": 7989,
+        "item_share": 0.015314855956586663,
+        "train_review_share": 0.011813294059195116
+      },
+      {
+        "main_category": "Car Electronics",
+        "items": 3237,
+        "price_coverage": 0.5307383379672537,
+        "median_price": 37.99,
+        "train_reviews": 8252,
+        "item_share": 0.014736679171067487,
+        "train_review_share": 0.01220219083445714
+      },
+      {
+        "main_category": "Office Products",
+        "items": 2915,
+        "price_coverage": 0.544082332761578,
+        "median_price": 22.99,
+        "train_reviews": 7698,
+        "item_share": 0.01327075062825509,
+        "train_review_share": 0.011382993824969835
+      },
+      {
+        "main_category": "Amazon Devices",
+        "items": 2318,
+        "price_coverage": 0.2993960310612597,
+        "median_price": 27.99,
+        "train_reviews": 48217,
+        "item_share": 0.010552864479003533,
+        "train_review_share": 0.0712982350296922
+      },
+      {
+        "main_category": "Amazon Home",
+        "items": 2128,
+        "price_coverage": 0.5653195488721805,
+        "median_price": 17.99,
+        "train_reviews": 3838,
+        "item_share": 0.009687875587281932,
+        "train_review_share": 0.005675231267892209
+      },
+      {
+        "main_category": "AMAZON FASHION",
+        "items": 1726,
+        "price_coverage": 0.6141367323290846,
+        "median_price": 17.96,
+        "train_reviews": 2649,
+        "item_share": 0.007857741195323597,
+        "train_review_share": 0.0039170629569167436
+      },
+      {
+        "main_category": "Automotive",
+        "items": 1555,
+        "price_coverage": 0.6887459807073955,
+        "median_price": 32.95,
+        "train_reviews": 3146,
+        "item_share": 0.007079251192774156,
+        "train_review_share": 0.004651974353514562
+      },
+      {
+        "main_category": "Sports & Outdoors",
+        "items": 1490,
+        "price_coverage": 0.46308724832214765,
+        "median_price": 32.765,
+        "train_reviews": 3163,
+        "item_share": 0.006783333940343082,
+        "train_review_share": 0.004677112167885111
+      },
+      {
+        "main_category": "Musical Instruments",
+        "items": 1183,
+        "price_coverage": 0.5536770921386306,
+        "median_price": 30.74,
+        "train_reviews": 3579,
+        "item_share": 0.005385693994245547,
+        "train_review_share": 0.005292249272482078
+      },
+      {
+        "main_category": "GPS & Navigation",
+        "items": 652,
+        "price_coverage": 0.5598159509202454,
+        "median_price": 57.18,
+        "train_reviews": 952,
+        "item_share": 0.002968277670539389,
+        "train_review_share": 0.0014077176047507512
+      },
+      {
+        "main_category": "Apple Products",
+        "items": 510,
+        "price_coverage": 0.4549019607843137,
+        "median_price": 58.495000000000005,
+        "train_reviews": 4259,
+        "item_share": 0.0023218122883053504,
+        "train_review_share": 0.006297761847304044
+      },
+      {
+        "main_category": "Portable Audio & Accessories",
+        "items": 432,
+        "price_coverage": 0.26851851851851855,
+        "median_price": 16.29,
+        "train_reviews": 852,
+        "item_share": 0.0019667115853880613,
+        "train_review_share": 0.0012598481084534034
+      },
+      {
+        "main_category": "Toys & Games",
+        "items": 375,
+        "price_coverage": 0.528,
+        "median_price": 15.99,
+        "train_reviews": 630,
+        "item_share": 0.0017072149178715811,
+        "train_review_share": 0.0009315778266732912
+      },
+      {
+        "main_category": "Health & Personal Care",
+        "items": 347,
+        "price_coverage": 0.5043227665706052,
+        "median_price": 13.99,
+        "train_reviews": 1543,
+        "item_share": 0.001579742870670503,
+        "train_review_share": 0.0022816263278680766
+      },
+      {
+        "main_category": "Video Games",
+        "items": 163,
+        "price_coverage": 0.36809815950920244,
+        "median_price": 31.244999999999997,
+        "train_reviews": 526,
+        "item_share": 0.0007420694176348472,
+        "train_review_share": 0.0007777935505240495
+      },
+      {
+        "main_category": "All Beauty",
+        "items": 129,
+        "price_coverage": 0.3488372093023256,
+        "median_price": 12.99,
+        "train_reviews": 280,
+        "item_share": 0.0005872819317478239,
+        "train_review_share": 0.00041403458963257386
+      },
+      {
+        "main_category": "Arts, Crafts & Sewing",
+        "items": 74,
+        "price_coverage": 0.6081081081081081,
+        "median_price": 19.88,
+        "train_reviews": 103,
+        "item_share": 0.000336890410459992,
+        "train_review_share": 0.00015230558118626823
+      },
+      {
+        "main_category": "Amazon Fire TV",
+        "items": 63,
+        "price_coverage": 0.38095238095238093,
+        "median_price": 9.469999999999999,
+        "train_reviews": 384,
+        "item_share": 0.0002868121062024256,
+        "train_review_share": 0.0005678188657818156
+      },
+      {
+        "main_category": "Software",
+        "items": 55,
+        "price_coverage": 0.2727272727272727,
+        "median_price": 35.2,
+        "train_reviews": 186,
+        "item_share": 0.0002503915212878319,
+        "train_review_share": 0.0002750372631130669
+      },
+      {
+        "main_category": "Books",
+        "items": 48,
+        "price_coverage": 0.6041666666666666,
+        "median_price": 14.91,
+        "train_reviews": 147,
+        "item_share": 0.00021852350948756236,
+        "train_review_share": 0.0002173681595571013
+      },
+      {
+        "main_category": "Baby",
+        "items": 47,
+        "price_coverage": 0.3617021276595745,
+        "median_price": 14.99,
+        "train_reviews": 73,
+        "item_share": 0.00021397093637323816,
+        "train_review_share": 0.0001079447322970639
+      },
+      {
+        "main_category": "Pet Supplies",
+        "items": 39,
+        "price_coverage": 0.46153846153846156,
+        "median_price": 18.965,
+        "train_reviews": 67,
+        "item_share": 0.00017755035145864442,
+        "train_review_share": 9.907256251922303e-05
+      },
+      {
+        "main_category": "Appliances",
+        "items": 31,
+        "price_coverage": 0.5483870967741935,
+        "median_price": 16.0,
+        "train_reviews": 91,
+        "item_share": 0.0001411297665440507,
+        "train_review_share": 0.0001345612416305865
+      },
+      {
+        "main_category": "Fire Phone",
+        "items": 9,
+        "price_coverage": 0.1111111111111111,
+        "median_price": 15.29,
+        "train_reviews": 13,
+        "item_share": 4.097315802891794e-05,
+        "train_review_share": 1.9223034518655216e-05
+      },
+      {
+        "main_category": "Grocery",
+        "items": 9,
+        "price_coverage": 0.3333333333333333,
+        "median_price": 7.57,
+        "train_reviews": 85,
+        "item_share": 4.097315802891794e-05,
+        "train_review_share": 0.00012568907185274563
+      },
+      {
+        "main_category": "Buy a Kindle",
+        "items": 7,
+        "price_coverage": 0.7142857142857143,
+        "median_price": 14.99,
+        "train_reviews": 7,
+        "item_share": 3.1868011800269516e-05,
+        "train_review_share": 1.0350864740814346e-05
+      },
+      {
+        "main_category": "Audible Audiobooks",
+        "items": 1,
+        "price_coverage": 0.0,
+        "median_price": null,
+        "train_reviews": 1,
+        "item_share": 4.552573114324216e-06,
+        "train_review_share": 1.478694962973478e-06
+      },
+      {
+        "main_category": "Collectible Coins",
+        "items": 1,
+        "price_coverage": 0.0,
+        "median_price": null,
+        "train_reviews": 0,
+        "item_share": 4.552573114324216e-06,
+        "train_review_share": 0.0
+      },
+      {
+        "main_category": "Gift Cards",
+        "items": 1,
+        "price_coverage": 1.0,
+        "median_price": 50.0,
+        "train_reviews": 2,
+        "item_share": 4.552573114324216e-06,
+        "train_review_share": 2.957389925946956e-06
+      }
+    ]
+  },
+  "categories_hierarchy": {
+    "depth_counts": {
+      "0": 9984,
+      "2": 5766,
+      "3": 25049,
+      "4": 78441,
+      "5": 79426,
+      "6": 19653,
+      "7": 1337
+    },
+    "median_depth": 4.0,
+    "levels": {
+      "1": {
+        "items_with_level": 209672,
+        "distinct_values": 3,
+        "top_5": {
+          "Electronics": 209259,
+          "Car & Vehicle Electronics": 291,
+          "Amazon Devices & Accessories": 122
+        }
+      },
+      "2": {
+        "items_with_level": 209672,
+        "distinct_values": 182,
+        "top_5": {
+          "Computers & Accessories": 90133,
+          "Camera & Photo": 30191,
+          "Television & Video": 17170,
+          "Headphones, Earbuds & Accessories": 16658,
+          "Home Audio": 10628
+        }
+      },
+      "3": {
+        "items_with_level": 203906,
+        "distinct_values": 187,
+        "top_5": {
+          "Computer Accessories & Peripherals": 29212,
+          "Accessories": 25863,
+          "Tablet Accessories": 15657,
+          "Computer Components": 13303,
+          "Laptop Accessories": 13239
+        }
+      },
+      "4": {
+        "items_with_level": 178857,
+        "distinct_values": 314,
+        "top_5": {
+          "Bags, Cases & Sleeves": 16016,
+          "Cables & Accessories": 9569,
+          "Internal Components": 9503,
+          "Earbud Headphones": 7083,
+          "Cables": 5858
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "density": {
+    "train": {
+      "users": 115051,
+      "items": 170462,
+      "interactions": 676272,
+      "density": 3.448287191968977e-05,
+      "density_percent": 0.0034482871919689767,
+      "sparsity_percent": 99.99655171280804
+    },
+    "all_splits": {
+      "users": 115051,
+      "items": 219656,
+      "interactions": 990029,
+      "density": 3.91754909370739e-05,
+      "density_percent": 0.00391754909370739,
+      "sparsity_percent": 99.99608245090629
+    }
+  },
+  "item_popularity_train": {
+    "items": 170462,
+    "share_of_interactions_held_by_top": {
+      "1%": 0.2498772683180732,
+      "5%": 0.45233131047862396,
+      "10%": 0.5645908746776445,
+      "20%": 0.6900773653204627,
+      "50%": 0.8720485248539049
+    },
+    "items_needed_to_cover": {
+      "25%": {
+        "items": 1708,
+        "share_of_items": 0.010019828466168413
+      },
+      "50%": {
+        "items": 11561,
+        "share_of_items": 0.06782156727012471
+      },
+      "80%": {
+        "items": 60869,
+        "share_of_items": 0.35708251692459314
+      }
+    }
+  },
+  "user_reviews_on_shared_items_train": {
+    "median": 4.0,
+    "share_of_users_with": {
+      "0": 0.00820505688781497,
+      "1_or_more": 0.9917949431121851,
+      "2_or_more": 0.9223996314677838,
+      "3_or_more": 0.8036349097356824,
+      "5_or_more": 0.38677629920643886
+    }
+  },
+  "user_overlap_train": {
+    "entities": 115051,
+    "possible_pairs": 6618308775,
+    "by_min_shared": {
+      "1": {
+        "pairs": 29736851,
+        "share_of_possible_pairs": 0.00449311931657344,
+        "share_with_at_least_1_neighbor": 0.9917949431121851,
+        "share_with_at_least_10_neighbors": 0.9278928475197956,
+        "median_neighbors": 150.0
+      },
+      "2": {
+        "pairs": 348649,
+        "share_of_possible_pairs": 5.267947021707218e-05,
+        "share_with_at_least_1_neighbor": 0.3236651571911587,
+        "share_with_at_least_10_neighbors": 0.08896923972846825,
+        "median_neighbors": 0.0
+      },
+      "3": {
+        "pairs": 10710,
+        "share_of_possible_pairs": 1.6182381880482752e-06,
+        "share_with_at_least_1_neighbor": 0.03739211306290254,
+        "share_with_at_least_10_neighbors": 0.004467583941034845,
+        "median_neighbors": 0.0
+      },
+      "5": {
+        "pairs": 108,
+        "share_of_possible_pairs": 1.631836828283975e-08,
+        "share_with_at_least_1_neighbor": 0.0010169403134262197,
+        "share_with_at_least_10_neighbors": 8.69179755065145e-06,
+        "median_neighbors": 0.0
+      }
+    }
+  },
+  "item_overlap_train": {
+    "entities": 170462,
+    "possible_pairs": 14528561491,
+    "by_min_shared": {
+      "1": {
+        "pairs": 4161481,
+        "share_of_possible_pairs": 0.00028643448304072706,
+        "share_with_at_least_1_neighbor": 0.9957761847215215,
+        "share_with_at_least_10_neighbors": 0.6038178596989359,
+        "median_neighbors": 14.0
+      },
+      "2": {
+        "pairs": 61768,
+        "share_of_possible_pairs": 4.251487667121304e-06,
+        "share_with_at_least_1_neighbor": 0.09534676350154286,
+        "share_with_at_least_10_neighbors": 0.011310438690147952,
+        "median_neighbors": 0.0
+      },
+      "3": {
+        "pairs": 12844,
+        "share_of_possible_pairs": 8.840517354699201e-07,
+        "share_with_at_least_1_neighbor": 0.02181717919536319,
+        "share_with_at_least_10_neighbors": 0.002522556346869097,
+        "median_neighbors": 0.0
+      },
+      "5": {
+        "pairs": 2985,
+        "share_of_possible_pairs": 2.054573676718866e-07,
+        "share_with_at_least_1_neighbor": 0.0057256162663819506,
+        "share_with_at_least_10_neighbors": 0.0007333012636247375,
+        "median_neighbors": 0.0
+      }
+    }
+  }
+}

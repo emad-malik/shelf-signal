@@ -1,6 +1,7 @@
 numpy
 pandas
 pyarrow
+polars
 huggingface_hub
 scikit-learn
 hdbscan

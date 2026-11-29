@@ -1,0 +1,101 @@
+{
+  "positive_means_rating_at_least": 4,
+  "valid_vs_train": {
+    "all_reviews": {
+      "reviews": 158700,
+      "share_on_items_with_1_plus_history_reviews": 0.6926780088216761,
+      "share_on_items_with_2_plus_history_reviews": 0.5967485822306238,
+      "share_on_items_with_5_plus_history_reviews": 0.4539445494643982
+    },
+    "positive_reviews": {
+      "reviews": 119904,
+      "share_on_items_with_1_plus_history_reviews": 0.6902188417400588,
+      "share_on_items_with_2_plus_history_reviews": 0.5947007606084868,
+      "share_on_items_with_5_plus_history_reviews": 0.4539381505204163
+    },
+    "unique_items": {
+      "target_items": 56424,
+      "found_in_history": 31293,
+      "share_found": 0.5546044236495108
+    },
+    "users_with_a_positive_target": {
+      "users": 65148,
+      "share_with_no_positive_target_found": 0.20940013507705532,
+      "share_with_some_but_not_all_found": 0.2089089457849819,
+      "share_with_all_found": 0.5816909191379628
+    }
+  },
+  "test_vs_train": {
+    "all_reviews": {
+      "reviews": 155057,
+      "share_on_items_with_1_plus_history_reviews": 0.45685780067975,
+      "share_on_items_with_2_plus_history_reviews": 0.39131416188885376,
+      "share_on_items_with_5_plus_history_reviews": 0.2934533752104065
+    },
+    "positive_reviews": {
+      "reviews": 121548,
+      "share_on_items_with_1_plus_history_reviews": 0.4414470003619969,
+      "share_on_items_with_2_plus_history_reviews": 0.377702635995656,
+      "share_on_items_with_5_plus_history_reviews": 0.28301576331984074
+    },
+    "unique_items": {
+      "target_items": 56301,
+      "found_in_history": 22636,
+      "share_found": 0.40205324949823273
+    },
+    "users_with_a_positive_target": {
+      "users": 53508,
+      "share_with_no_positive_target_found": 0.3566943260820812,
+      "share_with_some_but_not_all_found": 0.24843014128728413,
+      "share_with_all_found": 0.3948755326306347
+    }
+  },
+  "test_vs_train_plus_valid": {
+    "all_reviews": {
+      "reviews": 155057,
+      "share_on_items_with_1_plus_history_reviews": 0.6479230218564785,
+      "share_on_items_with_2_plus_history_reviews": 0.5654307770690779,
+      "share_on_items_with_5_plus_history_reviews": 0.43287952172426913
+    },
+    "positive_reviews": {
+      "reviews": 121548,
+      "share_on_items_with_1_plus_history_reviews": 0.6268963701582914,
+      "share_on_items_with_2_plus_history_reviews": 0.5469197354131701,
+      "share_on_items_with_5_plus_history_reviews": 0.41854246881890284
+    },
+    "unique_items": {
+      "target_items": 56301,
+      "found_in_history": 32238,
+      "share_found": 0.5726008419033409
+    },
+    "users_with_a_positive_target": {
+      "users": 53508,
+      "share_with_no_positive_target_found": 0.17012409359348135,
+      "share_with_some_but_not_all_found": 0.19662480376766092,
+      "share_with_all_found": 0.6332511026388578
+    }
+  },
+  "users": {
+    "users": {
+      "train": 115051,
+      "valid": 81487,
+      "test": 67243
+    },
+    "valid_users_without_train_history": 0,
+    "test_users_without_train_history": 0,
+    "users_in_valid_and_test": 33679,
+    "users_in_valid_only": 47808,
+    "users_in_test_only": 33564
+  },
+  "matches_step1": {
+    "passed": true,
+    "found_percent": {
+      "valid": 69.3,
+      "test": 45.7
+    },
+    "expected_percent": {
+      "valid": 69.3,
+      "test": 45.7
+    }
+  }
+}

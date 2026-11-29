@@ -1,0 +1,85 @@
+{
+  "all_passed": true,
+  "checks": {
+    "row_counts": {
+      "passed": true,
+      "found": {
+        "train": 676272,
+        "valid": 158700,
+        "test": 155057
+      },
+      "expected": {
+        "train": 676272,
+        "valid": 158700,
+        "test": 155057
+      }
+    },
+    "null_or_blank_keys": {
+      "passed": true,
+      "found": {
+        "train": {
+          "user_id": 0,
+          "parent_asin": 0,
+          "rating": 0,
+          "timestamp": 0
+        },
+        "valid": {
+          "user_id": 0,
+          "parent_asin": 0,
+          "rating": 0,
+          "timestamp": 0
+        },
+        "test": {
+          "user_id": 0,
+          "parent_asin": 0,
+          "rating": 0,
+          "timestamp": 0
+        },
+        "items": {
+          "parent_asin": 0
+        }
+      }
+    },
+    "duplicate_user_item_pairs": {
+      "passed": true,
+      "found": {
+        "train": 0,
+        "valid": 0,
+        "test": 0,
+        "across_all_splits": 0
+      }
+    },
+    "time_cutoffs": {
+      "passed": true,
+      "t1_ms": 1628643414042,
+      "t2_ms": 1658002729837,
+      "splits_do_not_overlap": true,
+      "found": {
+        "train": {
+          "min_ms": 939682653000,
+          "max_ms": 1628643382571,
+          "min_utc": "1999-10-11 22:57:33.000000",
+          "max_utc": "2021-08-11 00:56:22.571000",
+          "rows_outside_window": 0,
+          "rows_exactly_on_a_cutoff": 0
+        },
+        "valid": {
+          "min_ms": 1628643620840,
+          "max_ms": 1658002663494,
+          "min_utc": "2021-08-11 01:00:20.840000",
+          "max_utc": "2022-07-16 20:17:43.494000",
+          "rows_outside_window": 0,
+          "rows_exactly_on_a_cutoff": 0
+        },
+        "test": {
+          "min_ms": 1658002732636,
+          "max_ms": 1694267247880,
+          "min_utc": "2022-07-16 20:18:52.636000",
+          "max_utc": "2023-09-09 13:47:27.880000",
+          "rows_outside_window": 0,
+          "rows_exactly_on_a_cutoff": 0
+        }
+      }
+    }
+  }
+}
