@@ -1,0 +1,154 @@
+{
+  "rule": "(fixed before the test window is touched):\n  a segment method replaces global popularity only if, in BOTH the all-target and\n  catalog-only views, its Recall@10 gain over global is positive and the 95% paired\n  bootstrap interval (resampling users) excludes zero. Among passing candidates the\n  one with the higher all-target Recall@10 wins, NDCG@10 breaking ties. If none pass,\n  global popularity is the result.",
+  "bootstrap_resamples": 2000,
+  "seed": 0,
+  "k": 10,
+  "candidates": {
+    "user_kmeans_k5_pc20_plain50|segment_all": {
+      "passes_rule": true,
+      "all_target": {
+        "users": 65148,
+        "recall_gain": 0.0005203752478472936,
+        "recall_ci95": [
+          0.00011355780539448744,
+          0.0009056381117051828
+        ],
+        "ndcg_gain": 0.0003325917003250833,
+        "ndcg_ci95": [
+          0.0001448448133638424,
+          0.0005110102480884722
+        ],
+        "recall": 0.009074942261876048,
+        "ndcg": 0.004938161126040618
+      },
+      "catalog_only": {
+        "users": 51506,
+        "recall_gain": 0.0007824467025915311,
+        "recall_ci95": [
+          0.0002553724073995456,
+          0.001300480070692469
+        ],
+        "ndcg_gain": 0.0004360841599615567,
+        "ndcg_ci95": [
+          0.0001914997129414835,
+          0.0006820452817889669
+        ],
+        "recall": 0.012779074426427508,
+        "ndcg": 0.006723410119919522
+      }
+    },
+    "user_kmeans_k5_pc20_plain50|hybrid_low": {
+      "passes_rule": true,
+      "all_target": {
+        "users": 65148,
+        "recall_gain": 0.0001992218825429361,
+        "recall_ci95": [
+          1.4806769359863856e-05,
+          0.00038345517528493196
+        ],
+        "ndcg_gain": 0.0002532270981747982,
+        "ndcg_ci95": [
+          0.000157912951950955,
+          0.0003541993975128446
+        ],
+        "recall": 0.00875378889657169,
+        "ndcg": 0.004858796523890333
+      },
+      "catalog_only": {
+        "users": 51506,
+        "recall_gain": 0.00029276320476546145,
+        "recall_ci95": [
+          3.147113697340853e-05,
+          0.0005545747790826033
+        ],
+        "ndcg_gain": 0.0003490358635925199,
+        "ndcg_ci95": [
+          0.00021096597730706516,
+          0.00047923909130946656
+        ],
+        "recall": 0.012289390928601436,
+        "ndcg": 0.006636361823550487
+      }
+    },
+    "user_kmeans_k10_pc20_plain50|segment_all": {
+      "passes_rule": false,
+      "all_target": {
+        "users": 65148,
+        "recall_gain": -0.000581556823569643,
+        "recall_ci95": [
+          -0.0010495655640623412,
+          -8.433138108606062e-05
+        ],
+        "ndcg_gain": -0.00013213127897095608,
+        "ndcg_ci95": [
+          -0.00035954162085301446,
+          0.00011172736557375463
+        ],
+        "recall": 0.007973010190459111,
+        "ndcg": 0.004473438146744579
+      },
+      "catalog_only": {
+        "users": 51506,
+        "recall_gain": -0.0007810980597181952,
+        "recall_ci95": [
+          -0.0014507957029607102,
+          -0.00010197020666041576
+        ],
+        "ndcg_gain": -0.00014514830884131282,
+        "ndcg_ci95": [
+          -0.0004765695142317153,
+          0.00016794435091196458
+        ],
+        "recall": 0.011215529664117782,
+        "ndcg": 0.006142177651116653
+      }
+    },
+    "user_kmeans_k10_pc20_plain50|hybrid_low": {
+      "passes_rule": false,
+      "all_target": {
+        "users": 65148,
+        "recall_gain": -0.0005896190993968362,
+        "recall_ci95": [
+          -0.0008356598938907683,
+          -0.00035521176365868465
+        ],
+        "ndcg_gain": -0.00027216200019869853,
+        "ndcg_ci95": [
+          -0.00041128245859965343,
+          -0.00013393559411628472
+        ],
+        "recall": 0.007964947914631919,
+        "ndcg": 0.004333407425516837
+      },
+      "catalog_only": {
+        "users": 51506,
+        "recall_gain": -0.0008366673235814695,
+        "recall_ci95": [
+          -0.0012107432833780248,
+          -0.0004868009920697957
+        ],
+        "ndcg_gain": -0.0003584081546654189,
+        "ndcg_ci95": [
+          -0.0005665528867512243,
+          -0.0001561387749339889
+        ],
+        "recall": 0.011159960400254505,
+        "ndcg": 0.005928917805292547
+      }
+    }
+  },
+  "selection": {
+    "method": "segmentation",
+    "candidate": "user_kmeans_k5_pc20_plain50|segment_all"
+  },
+  "global_baseline": {
+    "all_target": {
+      "recall": 0.008554567014028753,
+      "ndcg": 0.004605569425715535
+    },
+    "catalog_only": {
+      "recall": 0.011996627723835975,
+      "ndcg": 0.006287325959957967
+    }
+  }
+}
