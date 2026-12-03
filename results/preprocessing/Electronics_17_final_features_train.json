@@ -1,0 +1,150 @@
+{
+  "history": "train",
+  "components": 20,
+  "files": {
+    "items": {
+      "path": "data\\processed\\features\\train\\Electronics_items_features.parquet",
+      "rows": 219656,
+      "columns": [
+        "parent_asin",
+        "in_history",
+        "cat_l2",
+        "cat_l3",
+        "category_source",
+        "history_reviews",
+        "log_reviews",
+        "rating_mean_raw",
+        "rating_mean_shrunk",
+        "price",
+        "log_price",
+        "price_missing",
+        "group_l2",
+        "group_l3",
+        "z_log_reviews",
+        "z_rating_mean_shrunk",
+        "z_log_price",
+        "z_price_missing",
+        "pc1",
+        "pc2",
+        "pc3",
+        "pc4",
+        "pc5",
+        "pc6",
+        "pc7",
+        "pc8",
+        "pc9",
+        "pc10",
+        "pc11",
+        "pc12",
+        "pc13",
+        "pc14",
+        "pc15",
+        "pc16",
+        "pc17",
+        "pc18",
+        "pc19",
+        "pc20"
+      ]
+    },
+    "users": {
+      "path": "data\\processed\\features\\train\\Electronics_users_features.parquet",
+      "rows": 115051,
+      "columns": [
+        "user_id",
+        "n_reviews",
+        "log_reviews",
+        "rating_mean_raw",
+        "rating_mean_shrunk",
+        "positive_share",
+        "l2_distinct",
+        "l2_entropy",
+        "single_review",
+        "low_activity",
+        "z_log_reviews",
+        "z_rating_mean_shrunk",
+        "z_l2_entropy",
+        "pc1",
+        "pc2",
+        "pc3",
+        "pc4",
+        "pc5",
+        "pc6",
+        "pc7",
+        "pc8",
+        "pc9",
+        "pc10",
+        "pc11",
+        "pc12",
+        "pc13",
+        "pc14",
+        "pc15",
+        "pc16",
+        "pc17",
+        "pc18",
+        "pc19",
+        "pc20"
+      ]
+    }
+  },
+  "settings": {
+    "history_window": "train",
+    "min_group_items": 100,
+    "item_rating_strength": 5.0,
+    "user_rating_strength": 5.0,
+    "low_activity_max_reviews": 2,
+    "item_category_share": 0.85,
+    "item_category_weight": 2.956180745617521,
+    "user_profile": "plain",
+    "user_category_share": 0.5,
+    "user_category_weight": 2.2638661541110534,
+    "user_breadth_in_matrix": true
+  },
+  "fitted_values": {
+    "item_global_mean_rating": 4.1925896680625545,
+    "item_numeric_scaling": {
+      "log_reviews": {
+        "mean": 1.1683809207975082,
+        "std": 0.6804466710036237
+      },
+      "rating_mean_shrunk": {
+        "mean": 4.1775795404772245,
+        "std": 0.2813130889103999
+      },
+      "log_price": {
+        "mean": 3.474254932614615,
+        "std": 1.2198442474866749,
+        "fill": 3.218475744846861
+      }
+    },
+    "user_global_mean_rating": 4.1925896680625545,
+    "user_numeric_scaling": {
+      "log_reviews": {
+        "mean": 1.7463081507856701,
+        "std": 0.5354951445546571
+      },
+      "rating_mean_shrunk": {
+        "mean": 4.184516708798632,
+        "std": 0.3973396801358333
+      },
+      "l2_entropy": {
+        "mean": 0.9146867947558411,
+        "std": 0.48707249851221307
+      }
+    },
+    "category_mapping": "Electronics_09_item_encoding_train.json (mapping)"
+  },
+  "variance_kept_by_components": {
+    "items": 0.7761581631691229,
+    "users": 0.89944308388229
+  },
+  "unreduced_matrices": [
+    "Electronics_items_scaled.npz",
+    "Electronics_users_scaled.npz",
+    "Electronics_items_categories.npz",
+    "Electronics_users_categories.npz"
+  ],
+  "pca_models": [
+    "Electronics_items_pca_model.npz",
+    "Electronics_users_pca_model.npz"
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "history": "train",
+  "profile": "sqrt",
+  "checks_passed": true,
+  "fitted_on_users": 115051,
+  "input_columns": 130,
+  "saved_components": 50,
+  "total_variance": 6.000052151238236,
+  "numeric_block_share_of_variance": 0.49999565410146646,
+  "cumulative_variance_by_components": {
+    "2": 0.44069816673497775,
+    "3": 0.5334788419545479,
+    "5": 0.6177097492704653,
+    "8": 0.7159449462546648,
+    "10": 0.756659150833959,
+    "15": 0.8276369270103452,
+    "20": 0.8662510140758674,
+    "30": 0.9149620300815411,
+    "40": 0.9440421669485687,
+    "50": 0.9637643306970229,
+    "75": 0.9893669646708595,
+    "100": 0.9984659588582269
+  },
+  "components_needed_for_variance": {
+    "50%": 3,
+    "70%": 8,
+    "80%": 13,
+    "90%": 27,
+    "95%": 43,
+    "99%": 77
+  },
+  "first_10_components_variance_ratio": [
+    0.27326104836077075,
+    0.16743711837420702,
+    0.09278067521957013,
+    0.04349148266039466,
+    0.040739424655522744,
+    0.0392305404022271,
+    0.03413001710815806,
+    0.024874639473814263,
+    0.02230924488517172,
+    0.018404959694122532
+  ],
+  "mean_squared_reconstruction_error": {
+    "5": 2.293741504377079,
+    "10": 1.460045094996161,
+    "20": 0.8024939155447495,
+    "50": 0.21741401581785014
+  },
+  "low_activity_mean_scores_first_5": {
+    "pc1": -1.9778295828330774,
+    "pc2": 0.03187363788233864,
+    "pc3": -0.2893458867971038,
+    "pc4": -0.03760482125343544,
+    "pc5": 0.03853376758103278
+  },
+  "loadings": [
+    {
+      "component": 1,
+      "numeric_share_of_loading": 0.972816036616012,
+      "top_loadings": {
+        "l2_entropy": 0.702,
+        "log_reviews": 0.692,
+        "l2=Television & Video": 0.071,
+        "l3=Television & Video > Accessories": 0.059
+      }
+    },
+    {
+      "component": 2,
+      "numeric_share_of_loading": 0.9948927612528515,
+      "top_loadings": {
+        "rating_mean_shrunk": 0.996,
+        "l2_entropy": -0.051,
+        "l3=Headphones, Earbuds & Accessories > Headphones & Earbuds": -0.034,
+        "l2=Headphones, Earbuds & Accessories": -0.033
+      }
+    },
+    {
+      "component": 3,
+      "numeric_share_of_loading": 0.5592522686426784,
+      "top_loadings": {
+        "log_reviews": 0.556,
+        "l2_entropy": -0.499,
+        "l2=Computers & Accessories": 0.458,
+        "l3=Computers & Accessories > Computer Accessories & Peripherals": 0.304
+      }
+    },
+    {
+      "component": 4,
+      "numeric_share_of_loading": 0.033421833361955824,
+      "top_loadings": {
+        "l2=main:Amazon Devices": 0.603,
+        "l3=main:Amazon Devices": 0.603,
+        "l2=Headphones, Earbuds & Accessories": -0.347,
+        "l3=Headphones, Earbuds & Accessories > Headphones & Earbuds": -0.297
+      }
+    },
+    {
+      "component": 5,
+      "numeric_share_of_loading": 0.0034748402729337293,
+      "top_loadings": {
+        "l2=Television & Video": 0.524,
+        "l2=Headphones, Earbuds & Accessories": -0.49,
+        "l3=Television & Video > Accessories": 0.461,
+        "l3=Headphones, Earbuds & Accessories > Headphones & Earbuds": -0.428
+      }
+    },
+    {
+      "component": 6,
+      "numeric_share_of_loading": 0.25037042925430114,
+      "top_loadings": {
+        "l2=Computers & Accessories": 0.524,
+        "l2=Camera & Photo": -0.461,
+        "l3=Computers & Accessories > Computer Accessories & Peripherals": 0.394,
+        "l2_entropy": 0.37
+      }
+    }
+  ]
+}

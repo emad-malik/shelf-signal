@@ -1,0 +1,137 @@
+{
+  "history": "train_valid",
+  "splits_read": [
+    "train",
+    "valid"
+  ],
+  "checks_passed": true,
+  "users": 115051,
+  "history_reviews": 834972,
+  "global_mean_rating": 4.176338847290688,
+  "rating_strength": 5.0,
+  "low_activity_max_reviews": 2,
+  "share_single_review": 0.013446210810857794,
+  "share_low_activity": 0.03792231271349228,
+  "share_all_reviews_5_stars": 0.21232323056731361,
+  "profile": {
+    "columns": 129,
+    "level2_columns": 26,
+    "level3_columns": 103,
+    "nonzero_share": 0.06782229842256003,
+    "level3_distinct_per_user_median": 5.0
+  },
+  "numeric": {
+    "n_reviews": {
+      "mean": 7.257407584462543,
+      "std": 7.3004103963189575,
+      "min": 1,
+      "quantiles": {
+        "0.1": 4.0,
+        "0.25": 5.0,
+        "0.5": 6.0,
+        "0.75": 8.0,
+        "0.9": 12.0
+      },
+      "max": 415
+    },
+    "log_reviews": {
+      "mean": 1.9627315792983646,
+      "std": 0.47996658831241573,
+      "min": 0.6931471805599453,
+      "quantiles": {
+        "0.1": 1.6094379124341003,
+        "0.25": 1.791759469228055,
+        "0.5": 1.9459101490553132,
+        "0.75": 2.1972245773362196,
+        "0.9": 2.5649493574615367
+      },
+      "max": 6.030685260261263
+    },
+    "rating_mean_shrunk": {
+      "mean": 4.165806536518902,
+      "std": 0.4332453056668491,
+      "min": 1.6400403389631772,
+      "quantiles": {
+        "0.1": 3.5424104707170487,
+        "0.25": 3.9185267014020555,
+        "0.5": 4.261972203313949,
+        "0.75": 4.491549588318103,
+        "0.9": 4.60628417203488
+      },
+      "max": 4.9604009061197445
+    },
+    "positive_share": {
+      "mean": 0.7711979697500121,
+      "std": 0.24803511870950348,
+      "min": 0.0,
+      "quantiles": {
+        "0.1": 0.4,
+        "0.25": 0.625,
+        "0.5": 0.8333333333333334,
+        "0.75": 1.0,
+        "0.9": 1.0
+      },
+      "max": 1.0
+    },
+    "l2_distinct": {
+      "mean": 3.6649833552076907,
+      "std": 1.7208467399308145,
+      "min": 1,
+      "quantiles": {
+        "0.1": 2.0,
+        "0.25": 3.0,
+        "0.5": 3.0,
+        "0.75": 4.0,
+        "0.9": 6.0
+      },
+      "max": 20
+    },
+    "l2_entropy": {
+      "mean": 1.0619582520894608,
+      "std": 0.449070634498556,
+      "min": 0.0,
+      "quantiles": {
+        "0.1": 0.5004024235381879,
+        "0.25": 0.7356219397587946,
+        "0.5": 1.0549201679861442,
+        "0.75": 1.3378606778364337,
+        "0.9": 1.6094379124341003
+      },
+      "max": 2.4470287272347555
+    }
+  },
+  "correlation": {
+    "entropy_vs_log_reviews": 0.4719267753176038,
+    "rating_shrunk_vs_log_reviews": 0.045030192600673376
+  },
+  "rating_strength_comparison": {
+    "compared_against": "m5",
+    "by_strength": {
+      "raw": {
+        "std": 0.8337086547843159,
+        "std_users_with_up_to_3_reviews": 1.0809415518329568,
+        "rank_correlation_with_default": 0.967606168074484
+      },
+      "m1": {
+        "std": 0.6893185921226944,
+        "std_users_with_up_to_3_reviews": 0.7288806626388263,
+        "rank_correlation_with_default": 0.9901595845458698
+      },
+      "m5": {
+        "std": 0.4332453056668491,
+        "std_users_with_up_to_3_reviews": 0.33704867329413324,
+        "rank_correlation_with_default": 1.0
+      },
+      "m10": {
+        "std": 0.30428105696790425,
+        "std_users_with_up_to_3_reviews": 0.20342900690638394,
+        "rank_correlation_with_default": 0.9972207793237484
+      },
+      "m20": {
+        "std": 0.1951779798855343,
+        "std_users_with_up_to_3_reviews": 0.1136706888305147,
+        "rank_correlation_with_default": 0.9927437953623884
+      }
+    }
+  }
+}

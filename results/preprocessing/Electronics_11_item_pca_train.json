@@ -1,0 +1,124 @@
+{
+  "history": "train",
+  "checks_passed": true,
+  "fitted_on_items": 170462,
+  "projected_items": 219656,
+  "input_columns": 131,
+  "saved_components": 50,
+  "total_variance": 17.983848624979846,
+  "numeric_block_share_of_variance": 0.14999912003849292,
+  "cumulative_variance_by_components": {
+    "2": 0.2367430735928467,
+    "3": 0.2976538905291171,
+    "5": 0.4091900757930566,
+    "8": 0.5365747835281601,
+    "10": 0.5974825832521913,
+    "15": 0.7100155538183888,
+    "20": 0.7761581631691229,
+    "30": 0.8568606505149393,
+    "40": 0.9060418405672749,
+    "50": 0.9388337664533187,
+    "75": 0.9826931862430144,
+    "100": 0.9981593687654857
+  },
+  "components_needed_for_variance": {
+    "50%": 7,
+    "70%": 15,
+    "80%": 23,
+    "90%": 39,
+    "95%": 55,
+    "99%": 84
+  },
+  "first_10_components_variance_ratio": [
+    0.1619316623504227,
+    0.074811411242424,
+    0.060910816936270415,
+    0.05755675083115701,
+    0.05397943443278248,
+    0.04911855137127813,
+    0.04305508932663752,
+    0.03521106703718795,
+    0.03218779334165691,
+    0.028720006382374316
+  ],
+  "mean_squared_reconstruction_error": {
+    "5": {
+      "history_items": 10.624973912253502,
+      "items_without_history": 11.452459351510676
+    },
+    "10": {
+      "history_items": 7.238769825868902,
+      "items_without_history": 7.561596658880333
+    },
+    "20": {
+      "history_items": 4.0255140940488126,
+      "items_without_history": 3.9855137140279178
+    },
+    "50": {
+      "history_items": 1.0999978319874268,
+      "items_without_history": 1.0109850975591173
+    }
+  },
+  "loadings": [
+    {
+      "component": 1,
+      "numeric_share_of_loading": 0.0015126514286397858,
+      "top_loadings": {
+        "l2=Computers & Accessories": 0.833,
+        "l3=Computers & Accessories > Computer Accessories & Peripherals": 0.319,
+        "l2=Camera & Photo": -0.275,
+        "l3=Computers & Accessories > Tablet Accessories": 0.151
+      }
+    },
+    {
+      "component": 2,
+      "numeric_share_of_loading": 0.03843086855452284,
+      "top_loadings": {
+        "l2=Camera & Photo": 0.705,
+        "l2=Television & Video": -0.399,
+        "l3=Television & Video > Accessories": -0.333,
+        "l3=Camera & Photo > Accessories": 0.326
+      }
+    },
+    {
+      "component": 3,
+      "numeric_share_of_loading": 0.3508406582977368,
+      "top_loadings": {
+        "rating_mean_shrunk": 0.581,
+        "l2=Television & Video": 0.432,
+        "l2=Headphones, Earbuds & Accessories": -0.398,
+        "l3=Television & Video > Accessories": 0.381
+      }
+    },
+    {
+      "component": 4,
+      "numeric_share_of_loading": 0.8000731107653412,
+      "top_loadings": {
+        "log_reviews": 0.858,
+        "l3=Computers & Accessories > Computer Accessories & Peripherals": 0.245,
+        "rating_mean_shrunk": 0.231,
+        "l2=Television & Video": -0.179
+      }
+    },
+    {
+      "component": 5,
+      "numeric_share_of_loading": 0.523285372546386,
+      "top_loadings": {
+        "rating_mean_shrunk": 0.705,
+        "l3=Computers & Accessories > Computer Accessories & Peripherals": -0.408,
+        "l2=Television & Video": -0.271,
+        "l3=Television & Video > Accessories": -0.223
+      }
+    },
+    {
+      "component": 6,
+      "numeric_share_of_loading": 0.27689146228012884,
+      "top_loadings": {
+        "l3=Computers & Accessories > Computer Accessories & Peripherals": 0.687,
+        "log_reviews": -0.413,
+        "l3=Computers & Accessories > Tablet Accessories": -0.31,
+        "rating_mean_shrunk": 0.285
+      }
+    }
+  ]
+}

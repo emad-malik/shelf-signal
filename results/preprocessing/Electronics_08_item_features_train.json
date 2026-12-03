@@ -1,0 +1,172 @@
+{
+  "history": "train",
+  "splits_read": [
+    "train"
+  ],
+  "checks_passed": true,
+  "items": 219656,
+  "items_in_history": 170462,
+  "items_without_history": 49194,
+  "history_reviews": 676272,
+  "share_of_history_items_with_one_review": 0.4923795332684117,
+  "global_mean_rating": 4.1925896680625545,
+  "rating_strength": 5.0,
+  "category_source": {
+    "categories": 209672,
+    "main_category": 9984
+  },
+  "categories": {
+    "cat_l2": {
+      "distinct_in_history": 189,
+      "top_10": {
+        "Computers & Accessories": 69561,
+        "Camera & Photo": 23951,
+        "Television & Video": 13811,
+        "Headphones, Earbuds & Accessories": 11947,
+        "Home Audio": 8460,
+        "Portable Audio & Video": 7984,
+        "Car & Vehicle Electronics": 6803,
+        "Accessories & Supplies": 5262,
+        "main:All Electronics": 3590,
+        "Security & Surveillance": 2779
+      },
+      "min_items_cutoffs": {
+        "50": {
+          "groups_kept": 29,
+          "share_of_history_items_kept": 0.994391711935798
+        },
+        "100": {
+          "groups_kept": 25,
+          "share_of_history_items_kept": 0.9928899109478946
+        },
+        "500": {
+          "groups_kept": 20,
+          "share_of_history_items_kept": 0.9839612347619997
+        },
+        "1000": {
+          "groups_kept": 15,
+          "share_of_history_items_kept": 0.9621323227464186
+        }
+      }
+    },
+    "cat_l3": {
+      "distinct_in_history": 358,
+      "top_10": {
+        "Computers & Accessories > Computer Accessories & Peripherals": 21731,
+        "Computers & Accessories > Tablet Accessories": 12926,
+        "Computers & Accessories > Computer Components": 10809,
+        "Television & Video > Accessories": 10498,
+        "Computers & Accessories > Laptop Accessories": 9404,
+        "Camera & Photo > Accessories": 9025,
+        "Headphones, Earbuds & Accessories > Headphones & Earbuds": 7958,
+        "Computers & Accessories > Computers & Tablets": 4775,
+        "Home Audio > Home Audio Accessories": 4667,
+        "Computers & Accessories > Networking Products": 4518
+      },
+      "min_items_cutoffs": {
+        "50": {
+          "groups_kept": 110,
+          "share_of_history_items_kept": 0.9895929884666377
+        },
+        "100": {
+          "groups_kept": 95,
+          "share_of_history_items_kept": 0.9836503150262228
+        },
+        "500": {
+          "groups_kept": 56,
+          "share_of_history_items_kept": 0.9290457697316704
+        },
+        "1000": {
+          "groups_kept": 37,
+          "share_of_history_items_kept": 0.8500956224847767
+        }
+      }
+    }
+  },
+  "price_missing_share": {
+    "all_items": 0.4837928397130058,
+    "history_items": 0.5597083220893806
+  },
+  "numeric_on_history_items": {
+    "log_reviews": {
+      "count": 170462,
+      "nulls": 0,
+      "mean": 1.1683809207975082,
+      "std": 0.68044866690202,
+      "min": 0.6931471805599453,
+      "quantiles": {
+        "0.1": 0.6931471805599453,
+        "0.25": 0.6931471805599453,
+        "0.5": 1.0986122886681098,
+        "0.75": 1.3862943611198906,
+        "0.9": 2.0794415416798357
+      },
+      "max": 7.948031990637284
+    },
+    "rating_mean_shrunk": {
+      "count": 170462,
+      "nulls": 0,
+      "mean": 4.1775795404772245,
+      "std": 0.2813139140630047,
+      "min": 2.0934737304910844,
+      "quantiles": {
+        "0.1": 3.7089926200446817,
+        "0.25": 3.9947069057589673,
+        "0.5": 4.327158056718795,
+        "0.75": 4.327158056718795,
+        "0.9": 4.423278334330396
+      },
+      "max": 4.896485854879815
+    },
+    "log_price": {
+      "count": 75053,
+      "nulls": 95409,
+      "mean": 3.4742549326146155,
+      "std": 1.2198523741201037,
+      "min": -4.605170185988091,
+      "quantiles": {
+        "0.1": 2.1102132003465894,
+        "0.25": 2.5641798306825083,
+        "0.5": 3.218475744846861,
+        "0.75": 4.24778070111149,
+        "0.9": 5.246971439196448
+      },
+      "max": 9.104868739033948
+    }
+  },
+  "rating_strength_comparison": {
+    "compared_against": "m5",
+    "by_strength": {
+      "raw": {
+        "std": 1.125973590473583,
+        "std_one_review_items": 1.3566855967611708,
+        "rank_correlation_with_default": 0.8661407869081973,
+        "mean_abs_gap_from_default": 0.6447843547813777
+      },
+      "m1": {
+        "std": 0.6480214914592742,
+        "std_one_review_items": 0.6783427983805854,
+        "rank_correlation_with_default": 0.9591759494186132,
+        "mean_abs_gap_from_default": 0.29452860376041073
+      },
+      "m5": {
+        "std": 0.2813139140630047,
+        "std_one_review_items": 0.22611426612686172,
+        "rank_correlation_with_default": 1.0,
+        "mean_abs_gap_from_default": 0.0
+      },
+      "m10": {
+        "std": 0.17745656768128276,
+        "std_one_review_items": 0.12333505425101562,
+        "rank_correlation_with_default": 0.9952518254170296,
+        "mean_abs_gap_from_default": 0.08608386752797761
+      },
+      "m20": {
+        "std": 0.10774776683718079,
+        "std_one_review_items": 0.06460407603624631,
+        "rank_correlation_with_default": 0.9887445398117853,
+        "mean_abs_gap_from_default": 0.1430866526335833
+      }
+    }
+  }
+}
