@@ -1,0 +1,200 @@
+{
+  "history_window": "train",
+  "targets": "valid",
+  "k": 10,
+  "users_with_positive_target": 65148,
+  "users_with_in_catalog_positive": 51506,
+  "low_activity_positive_users": 10280,
+  "results": {
+    "global": {
+      "views": {
+        "all_target": {
+          "users": 65148,
+          "recall": 0.008554567014028753,
+          "ndcg": 0.004605569425715536,
+          "hit_rate": 0.01491987474673052
+        },
+        "catalog_only": {
+          "users": 51506,
+          "recall": 0.011996627723835975,
+          "ndcg": 0.006287325959957965,
+          "hit_rate": 0.018871587776181416
+        }
+      },
+      "low_activity_users": {
+        "all_target": {
+          "users": 10280,
+          "recall": 0.009885102557767927,
+          "ndcg": 0.005980180425678816,
+          "hit_rate": 0.023832684824902722
+        },
+        "catalog_only": {
+          "users": 8769,
+          "recall": 0.013907450932767388,
+          "ndcg": 0.007914029382606196,
+          "hit_rate": 0.02793933173680009
+        }
+      }
+    },
+    "user_kmeans_k5_pc20_plain50": {
+      "segment_sizes": [
+        19348,
+        23806,
+        14933,
+        46021,
+        10943
+      ],
+      "users_with_fewer_than_k": 0,
+      "segment_all": {
+        "views": {
+          "all_target": {
+            "users": 65148,
+            "recall": 0.009074942261876048,
+            "ndcg": 0.004938161126040618,
+            "hit_rate": 0.015886903665500093
+          },
+          "catalog_only": {
+            "users": 51506,
+            "recall": 0.012779074426427508,
+            "ndcg": 0.006723410119919524,
+            "hit_rate": 0.020094746243156138
+          }
+        },
+        "low_activity_users": {
+          "all_target": {
+            "users": 10280,
+            "recall": 0.011147642169042947,
+            "ndcg": 0.007584970210882294,
+            "hit_rate": 0.027237354085603113
+          },
+          "catalog_only": {
+            "users": 8769,
+            "recall": 0.01562703830015818,
+            "ndcg": 0.009964142416041745,
+            "hit_rate": 0.03193066484205725
+          }
+        },
+        "distinct_items": 33,
+        "catalog_coverage": 0.0001935915335969307,
+        "avg_list_length": 10.0
+      },
+      "hybrid_low": {
+        "views": {
+          "all_target": {
+            "users": 65148,
+            "recall": 0.00875378889657169,
+            "ndcg": 0.004858796523890333,
+            "hit_rate": 0.015457113034935839
+          },
+          "catalog_only": {
+            "users": 51506,
+            "recall": 0.012289390928601438,
+            "ndcg": 0.006636361823550485,
+            "hit_rate": 0.019551120257834037
+          }
+        },
+        "low_activity_users": {
+          "all_target": {
+            "users": 10280,
+            "recall": 0.011147642169042947,
+            "ndcg": 0.007584970210882294,
+            "hit_rate": 0.027237354085603113
+          },
+          "catalog_only": {
+            "users": 8769,
+            "recall": 0.01562703830015818,
+            "ndcg": 0.009964142416041745,
+            "hit_rate": 0.03193066484205725
+          }
+        },
+        "distinct_items": 28,
+        "catalog_coverage": 0.0001642594830519412,
+        "avg_list_length": 10.0
+      },
+      "segments_with_fewer_than_k_eligible": []
+    },
+    "user_kmeans_k10_pc20_plain50": {
+      "segment_sizes": [
+        5174,
+        10724,
+        4074,
+        9475,
+        27283,
+        18299,
+        21237,
+        4458,
+        5623,
+        8704
+      ],
+      "users_with_fewer_than_k": 0,
+      "segment_all": {
+        "views": {
+          "all_target": {
+            "users": 65148,
+            "recall": 0.007973010190459111,
+            "ndcg": 0.00447343814674458,
+            "hit_rate": 0.01330815988211457
+          },
+          "catalog_only": {
+            "users": 51506,
+            "recall": 0.011215529664117782,
+            "ndcg": 0.006142177651116652,
+            "hit_rate": 0.016832990331223548
+          }
+        },
+        "low_activity_users": {
+          "all_target": {
+            "users": 10280,
+            "recall": 0.006148477549255759,
+            "ndcg": 0.004255393461773678,
+            "hit_rate": 0.014591439688715954
+          },
+          "catalog_only": {
+            "users": 8769,
+            "recall": 0.00899316342354317,
+            "ndcg": 0.005808866831095527,
+            "hit_rate": 0.017105713308244955
+          }
+        },
+        "distinct_items": 73,
+        "catalog_coverage": 0.00042824793795684667,
+        "avg_list_length": 10.0
+      },
+      "hybrid_low": {
+        "views": {
+          "all_target": {
+            "users": 65148,
+            "recall": 0.007964947914631919,
+            "ndcg": 0.004333407425516836,
+            "hit_rate": 0.013461656535887517
+          },
+          "catalog_only": {
+            "users": 51506,
+            "recall": 0.011159960400254505,
+            "ndcg": 0.005928917805292548,
+            "hit_rate": 0.01702714246883858
+          }
+        },
+        "low_activity_users": {
+          "all_target": {
+            "users": 10280,
+            "recall": 0.006148477549255759,
+            "ndcg": 0.004255393461773678,
+            "hit_rate": 0.014591439688715954
+          },
+          "catalog_only": {
+            "users": 8769,
+            "recall": 0.00899316342354317,
+            "ndcg": 0.005808866831095527,
+            "hit_rate": 0.017105713308244955
+          }
+        },
+        "distinct_items": 60,
+        "catalog_coverage": 0.000351984606539874,
+        "avg_list_length": 10.0
+      },
+      "segments_with_fewer_than_k_eligible": []
+    }
+  },
+  "note": "validation only; all_target and catalog_only views use different user populations"
+}

@@ -1,0 +1,101 @@
+{
+  "history_window": "train",
+  "seed": 0,
+  "n_init": 10,
+  "components": 20,
+  "settings_from_step3": {
+    "history_window": "train",
+    "min_group_items": 100,
+    "item_rating_strength": 5.0,
+    "user_rating_strength": 5.0,
+    "low_activity_max_reviews": 2,
+    "item_category_share": 0.85,
+    "item_category_weight": 2.956180745617521,
+    "user_profile": "plain",
+    "user_category_share": 0.5,
+    "user_category_weight": 2.2638661541110534,
+    "user_breadth_in_matrix": true
+  },
+  "models": {
+    "item_kmeans_k20_pc20_share85": {
+      "k": 20,
+      "inertia": 444288.30753471656,
+      "sizes_history": [
+        9017,
+        6095,
+        12457,
+        10661,
+        11774,
+        13085,
+        12750,
+        9683,
+        7869,
+        8300,
+        5202,
+        3589,
+        14786,
+        3091,
+        2167,
+        4730,
+        9320,
+        6770,
+        4335,
+        14781
+      ]
+    },
+    "user_kmeans_k5_pc20_plain50": {
+      "k": 5,
+      "inertia": 367779.15744358866,
+      "sizes": [
+        19348,
+        23806,
+        14933,
+        46021,
+        10943
+      ]
+    },
+    "user_kmeans_k10_pc20_plain50": {
+      "k": 10,
+      "inertia": 299136.8884343778,
+      "sizes": [
+        5174,
+        10724,
+        4074,
+        9475,
+        27283,
+        18299,
+        21237,
+        4458,
+        5623,
+        8704
+      ]
+    }
+  },
+  "assignment_coverage": {
+    "item_kmeans_k20_pc20_share85": {
+      "items": 219656,
+      "assigned": 170462,
+      "assigned_metadata": 49194,
+      "unassigned_or_noise": 0
+    },
+    "user_kmeans_k5_pc20_plain50": {
+      "users": 115051,
+      "assigned": 115051,
+      "unassigned_or_noise": 0
+    },
+    "user_kmeans_k10_pc20_plain50": {
+      "users": 115051,
+      "assigned": 115051,
+      "unassigned_or_noise": 0
+    }
+  },
+  "low_activity_users": 14948,
+  "single_review_users": 5885,
+  "label_note": "cluster ids are arbitrary and specific to this window and configuration",
+  "outputs": [
+    "cluster_assignments.parquet",
+    "user_support.parquet",
+    "segment_popularity.parquet",
+    "item_cluster_totals.parquet"
+  ]
+}
