@@ -1,0 +1,72 @@
+{
+  "history_window": "train",
+  "k": 10,
+  "score": "positive history review count; ties by item_idx asc",
+  "catalog_items": 170462,
+  "target_users": 81487,
+  "users_with_positive_target": 65148,
+  "users_with_in_catalog_positive": 51506,
+  "avg_list_length": 10.0,
+  "users_with_fewer_than_k": 0,
+  "distinct_items_recommended": 16,
+  "catalog_coverage_of_recommendations": 9.38625617439664e-05,
+  "views": {
+    "all_target": {
+      "users": 65148,
+      "recall": 0.008554567014028753,
+      "ndcg": 0.004605569425715535,
+      "hit_rate": 0.01491987474673052
+    },
+    "catalog_only": {
+      "users": 51506,
+      "recall": 0.011996627723835975,
+      "ndcg": 0.006287325959957967,
+      "hit_rate": 0.018871587776181416
+    }
+  },
+  "by_history_band": {
+    "1-2": {
+      "all_target": {
+        "users": 10280,
+        "recall": 0.009885102557767927,
+        "ndcg": 0.005980180425678815,
+        "hit_rate": 0.023832684824902722
+      },
+      "catalog_only": {
+        "users": 8769,
+        "recall": 0.013907450932767388,
+        "ndcg": 0.007914029382606198,
+        "hit_rate": 0.02793933173680009
+      }
+    },
+    "3-5": {
+      "all_target": {
+        "users": 33800,
+        "recall": 0.009346444072035788,
+        "ndcg": 0.004783830538707651,
+        "hit_rate": 0.01408284023668639
+      },
+      "catalog_only": {
+        "users": 26210,
+        "recall": 0.012996160861479443,
+        "ndcg": 0.006521897882736182,
+        "hit_rate": 0.018161007249141548
+      }
+    },
+    "6+": {
+      "all_target": {
+        "users": 21068,
+        "recall": 0.0066349092415645215,
+        "ndcg": 0.003648847064848058,
+        "hit_rate": 0.011913802923865579
+      },
+      "catalog_only": {
+        "users": 16527,
+        "recall": 0.009397621718102643,
+        "ndcg": 0.005052214178677675,
+        "hit_rate": 0.015187269316875416
+      }
+    }
+  },
+  "note": "all_target and catalog_only use different user populations and denominators"
+}
