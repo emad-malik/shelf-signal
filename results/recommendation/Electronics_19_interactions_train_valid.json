@@ -1,0 +1,61 @@
+{
+  "history_window": "train_valid",
+  "target_split": "test",
+  "outputs": "data\\processed\\recommendation\\train_valid",
+  "checks": {
+    "registry": {
+      "users": 115051,
+      "items": 219656
+    },
+    "history": {
+      "splits": [
+        "train",
+        "valid"
+      ],
+      "rows": 834972,
+      "users": 115051,
+      "items": 195593,
+      "duplicate_pairs": 0,
+      "timestamp_min": 939682653000,
+      "timestamp_max": 1658002663494
+    },
+    "catalog": {
+      "registry_items": 219656,
+      "catalog_items": 195593,
+      "cold_items": 24063,
+      "cold_share": 0.1095
+    },
+    "targets": {
+      "split": "test",
+      "rows": 155057,
+      "users": 67243,
+      "positive_targets": 121548,
+      "positive_users": 53508,
+      "in_catalog_targets": 100465,
+      "cold_targets": 54592,
+      "in_catalog_positive_targets": 76198,
+      "cold_positive_targets": 45350,
+      "users_with_in_catalog_positive": 44405,
+      "history_max_timestamp": 1658002663494,
+      "target_min_timestamp": 1658002732636,
+      "history_strictly_before_targets": true,
+      "coverage_all": 0.6479,
+      "coverage_positive": 0.6269,
+      "expected_coverage": {
+        "all": 0.648,
+        "positive": 0.627
+      }
+    },
+    "step3_agreement": {
+      "feature_items": 219656,
+      "feature_users": 115051,
+      "match": true
+    },
+    "history_user_bands": {
+      "1-2": 4363,
+      "3-5": 51189,
+      "6+": 59499
+    }
+  },
+  "all_assertions_passed": true
+}
