@@ -337,7 +337,12 @@ def main():
     p.add_argument("--category", default="Electronics")
     p.add_argument("--data-dir", type=Path, default=root / "data")
     p.add_argument("--out-dir", type=Path, default=root / "results" / "preprocessing")
+    p.add_argument("--share", type=float, help="category share used as the default (the final items use 0.85)")
+    p.add_argument("--variants", help="comma-separated subset of variants to run")
+    p.add_argument("--tag", default="", help="suffix for the output files, so a sensitivity run does not overwrite the main one")
     a = p.parse_args()
+    if a.share is not None:
+        DEFAULTS["share"] = a.share
     other = [w for w in WINDOWS if w != a.history][0]
     entity = a.entity
     start = time.time()
@@ -356,6 +361,8 @@ def main():
     shared = primary["fit"] & secondary["fit"]
     labels_out = {}
     for name, overrides in VARIANTS[entity].items():
+        if a.variants and name not in a.variants.split(","):
+            continue
         settings = {**DEFAULTS, **overrides}
         result, lab_a, _ = process(entity, primary, name, settings, SEEDS, full=True)
         _, lab_b, _ = process(entity, secondary, name, settings, SEEDS[:1], full=False)
@@ -386,9 +393,9 @@ def main():
     report["comparison"] = rows
 
     a.out_dir.mkdir(parents=True, exist_ok=True)
-    out = a.out_dir / f"{a.category}_15_a7_{entity}_{a.history}.json"
+    out = a.out_dir / f"{a.category}_15_a7_{entity}_{a.history}{a.tag}.json"
     out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    np.savez_compressed(a.out_dir / f"{a.category}_15_a7_{entity}_{a.history}_labels.npz", **labels_out)
+    np.savez_compressed(a.out_dir / f"{a.category}_15_a7_{entity}_{a.history}{a.tag}_labels.npz", **labels_out)
     print(pl.DataFrame(rows))
     print(f"report written to {out}  ({time.time() - start:.0f}s)")
 

@@ -1,0 +1,196 @@
+{
+  "C1_train_activity_of_sampled_users": {
+    "users": 115051,
+    "median_train_reviews": 4.0,
+    "train_reviews_4_or_fewer": 60019,
+    "train_reviews_8_or_more": 16993
+  },
+  "C2_item_clusters_vs_taxonomy": {
+    "history_items": 170462,
+    "group_l2|base|K=10": {
+      "ari": 0.301,
+      "nmi": 0.449,
+      "purity": 0.652
+    },
+    "group_l2|base|K=20": {
+      "ari": 0.174,
+      "nmi": 0.418,
+      "purity": 0.656
+    },
+    "group_l2|share70|K=10": {
+      "ari": 0.394,
+      "nmi": 0.607,
+      "purity": 0.752
+    },
+    "group_l2|share70|K=20": {
+      "ari": 0.257,
+      "nmi": 0.607,
+      "purity": 0.812
+    },
+    "group_l2|share85|K=10": {
+      "ari": 0.26,
+      "nmi": 0.65,
+      "purity": 0.749
+    },
+    "group_l2|share85|K=20": {
+      "ari": 0.338,
+      "nmi": 0.756,
+      "purity": 0.914
+    },
+    "group_l3|base|K=10": {
+      "ari": 0.237,
+      "nmi": 0.409,
+      "purity": 0.342
+    },
+    "group_l3|base|K=20": {
+      "ari": 0.357,
+      "nmi": 0.477,
+      "purity": 0.447
+    },
+    "group_l3|share70|K=10": {
+      "ari": 0.389,
+      "nmi": 0.578,
+      "purity": 0.456
+    },
+    "group_l3|share70|K=20": {
+      "ari": 0.575,
+      "nmi": 0.696,
+      "purity": 0.616
+    },
+    "group_l3|share85|K=10": {
+      "ari": 0.334,
+      "nmi": 0.697,
+      "purity": 0.528
+    },
+    "group_l3|share85|K=20": {
+      "ari": 0.646,
+      "nmi": 0.813,
+      "purity": 0.669
+    }
+  },
+  "C3_user_base_k10": {
+    "share_of_between_cluster_spread": {
+      "log_reviews": 0.217,
+      "rating_mean_shrunk": 0.232,
+      "l2_entropy": 0.261,
+      "category_block": 0.289
+    },
+    "silhouette": 0.146,
+    "window_agreement_ari": 0.353
+  },
+  "R1_price": {
+    "missing_price_share_history_items": 0.56,
+    "missing_rate_per_cluster_k20_min_max": [
+      0.293,
+      0.844
+    ],
+    "ari_with_and_without_price": {
+      "K=10": 0.616,
+      "K=20": 0.91
+    }
+  },
+  "R4_user_history_bands": {
+    "1-2": {
+      "users": 14948,
+      "largest_cluster": 8,
+      "largest_cluster_share": 0.276,
+      "clusters_holding_over_10pct": [
+        2,
+        4,
+        5,
+        8
+      ]
+    },
+    "3-5": {
+      "users": 62546,
+      "largest_cluster": 0,
+      "largest_cluster_share": 0.276,
+      "clusters_holding_over_10pct": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    "6+": {
+      "users": 37557,
+      "largest_cluster": 0,
+      "largest_cluster_share": 0.273,
+      "clusters_holding_over_10pct": [
+        0,
+        1,
+        3,
+        9
+      ]
+    },
+    "cluster_with_most_low_activity": {
+      "cluster": 8,
+      "share_of_all_users": 0.076,
+      "low_activity_share_inside": 0.474
+    }
+  },
+  "R3_duplicates": {
+    "pairs": 11,
+    "redundant_share_of_category_variance": 0.0357,
+    "examples": [
+      [
+        "l2=Electronics Warranties",
+        "l3=Electronics Warranties > (none)"
+      ],
+      [
+        "l2=Vehicle Electronics Accessories",
+        "l3=Vehicle Electronics Accessories > Vehicle Audio & Video Installation"
+      ],
+      [
+        "l2=Video Projectors",
+        "l3=Video Projectors > (none)"
+      ],
+      [
+        "l2=main:All Electronics",
+        "l3=main:All Electronics"
+      ],
+      [
+        "l2=main:Amazon Devices",
+        "l3=main:Amazon Devices"
+      ],
+      [
+        "l2=main:Apple Products",
+        "l3=main:Apple Products"
+      ],
+      [
+        "l2=main:Camera & Photo",
+        "l3=main:Camera & Photo"
+      ],
+      [
+        "l2=main:Car Electronics",
+        "l3=main:Car Electronics"
+      ],
+      [
+        "l2=main:Computers",
+        "l3=main:Computers"
+      ],
+      [
+        "l2=main:Home Audio & Theater",
+        "l3=main:Home Audio & Theater"
+      ],
+      [
+        "l2=samsung_tradein",
+        "l3=samsung_tradein > (none)"
+      ]
+    ]
+  },
+  "R6_warranties": {
+    "items": 1450,
+    "history_items": 1258,
+    "top_cluster": 1,
+    "share_in_top_cluster": 0.989,
+    "share_of_that_cluster": 0.068,
+    "sample_titles": [
+      "ASURION 4 Year Housewares Protection Plan ($40 - $49.99)",
+      "Allstate 3-Year Office Protection Plan ($75-99.99)",
+      "Assurant 2-Year Camera Protection Plan with Accidental Damage ($50-$74.99)",
+      "Allstate 4-Year PC Peripheral Protection Plan ($500-599.99)",
+      "ASURION 4 Year Television Protection Plan ($700 - $799.99)"
+    ]
+  }
+}

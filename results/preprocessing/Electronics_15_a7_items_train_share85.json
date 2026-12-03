@@ -1,0 +1,806 @@
+{
+  "entity": "items",
+  "history": "train",
+  "compared_with_window": "train_valid",
+  "k_values": [
+    5,
+    10,
+    20
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "profile_k": 10,
+  "integrity": {
+    "train": {
+      "passed": true,
+      "checks": {
+        "row_order_matches_across_files": true,
+        "no_nulls_in_numeric_or_scores": true,
+        "matrices_finite": true,
+        "matrix_rows_match_table": true,
+        "each_item_in_one_group_per_level": true,
+        "price_missing_flag_preserved": true
+      },
+      "notes": {
+        "standardized_columns": {
+          "log_reviews": {
+            "max_abs": 9.96353036725147,
+            "share_beyond_3": 0.016266343737480423,
+            "share_beyond_5": 0.0019940270240740065
+          },
+          "rating_mean_shrunk": {
+            "max_abs": 7.4084921468049485,
+            "share_beyond_3": 0.008180973886440616,
+            "share_beyond_5": 0.00014568233965837492
+          },
+          "log_price": {
+            "max_abs": 6.623325178808095,
+            "share_beyond_3": 0.003041118840368576,
+            "share_beyond_5": 9.105146228648432e-06
+          }
+        }
+      }
+    },
+    "train_valid": {
+      "passed": true,
+      "checks": {
+        "row_order_matches_across_files": true,
+        "no_nulls_in_numeric_or_scores": true,
+        "matrices_finite": true,
+        "matrix_rows_match_table": true,
+        "each_item_in_one_group_per_level": true,
+        "price_missing_flag_preserved": true
+      },
+      "notes": {
+        "standardized_columns": {
+          "log_reviews": {
+            "max_abs": 9.691497152294586,
+            "share_beyond_3": 0.01790527005863714,
+            "share_beyond_5": 0.002080525913246167
+          },
+          "rating_mean_shrunk": {
+            "max_abs": 7.212592022706085,
+            "share_beyond_3": 0.009442036639108423,
+            "share_beyond_5": 0.00018665549768729286
+          },
+          "log_price": {
+            "max_abs": 6.653074594914574,
+            "share_beyond_3": 0.0031549331682266817,
+            "share_beyond_5": 9.105146228648432e-06
+          }
+        }
+      }
+    }
+  },
+  "variants": {
+    "base": {
+      "settings": {
+        "share": 0.85,
+        "n_comp": 20,
+        "cap": null,
+        "drop": [],
+        "profile": "plain"
+      },
+      "category_weight": 2.956180745617521,
+      "pca_variance_kept": 0.7761581631691262,
+      "k": {
+        "5": {
+          "smallest_share": 0.026715631636376434,
+          "largest_share": 0.5218406448357992,
+          "clusters_below_0.5pct": 0,
+          "clusters_above_40pct": 1,
+          "seed_agreement_ari": 0.5594061958527966,
+          "seed_agreement_ari_min": 0.42898191529842356,
+          "inertia_seed0": 1547908.0133285276,
+          "numeric_share_of_between_cluster_spread": 0.004488646343876419,
+          "numeric_share_of_total_spread": 0.15000000000008068,
+          "between_cluster_share_of_total_spread": 0.27222040507893264,
+          "special_group": {
+            "group_size": 49194,
+            "top_cluster": 1,
+            "share_in_top_cluster": 0.4860552099849575,
+            "that_cluster_share_of_fitted_rows": 0.5218406448357992
+          },
+          "silhouette_sample": 0.22805157072013893,
+          "window_agreement_ari": 0.5457559376816217,
+          "window_agreement_entities": 170462
+        },
+        "10": {
+          "smallest_share": 0.04229095047576586,
+          "largest_share": 0.3003073998897115,
+          "clusters_below_0.5pct": 0,
+          "clusters_above_40pct": 0,
+          "seed_agreement_ari": 0.6270856340818884,
+          "seed_agreement_ari_min": 0.5348804326191066,
+          "inertia_seed0": 965679.8716104643,
+          "numeric_share_of_between_cluster_spread": 0.017103820085881932,
+          "numeric_share_of_total_spread": 0.15000000000008068,
+          "between_cluster_share_of_total_spread": 0.4623404691213289,
+          "special_group": {
+            "group_size": 49194,
+            "top_cluster": 1,
+            "share_in_top_cluster": 0.2909297881855511,
+            "that_cluster_share_of_fitted_rows": 0.3003073998897115
+          },
+          "silhouette_sample": 0.33291470522981637,
+          "clusters": [
+            {
+              "cluster": 0,
+              "share": 0.07008600157219791,
+              "top_level2": {
+                "Headphones, Earbuds & Accessories": 1.0,
+                "(other)": 0.0,
+                "Accessories & Supplies": 0.0
+              },
+              "mean_history_reviews": 4.427136519628359,
+              "mean_rating_raw": 3.9513119689474117,
+              "share_price_missing": 0.6269356323763288
+            },
+            {
+              "cluster": 1,
+              "share": 0.3003073998897115,
+              "top_level2": {
+                "Home Audio": 0.165,
+                "Portable Audio & Video": 0.156,
+                "Car & Vehicle Electronics": 0.133
+              },
+              "mean_history_reviews": 4.181320935320662,
+              "mean_rating_raw": 4.101992939218808,
+              "share_price_missing": 0.5719755425758434
+            },
+            {
+              "cluster": 2,
+              "share": 0.04229095047576586,
+              "top_level2": {
+                "Computers & Accessories": 1.0,
+                "main:Amazon Devices": 0.0,
+                "(other)": 0.0
+              },
+              "mean_history_reviews": 11.293938132889444,
+              "mean_rating_raw": 3.0477291321356508,
+              "share_price_missing": 0.5106117353308365
+            },
+            {
+              "cluster": 3,
+              "share": 0.14089357158780255,
+              "top_level2": {
+                "Computers & Accessories": 1.0,
+                "(other)": 0.0,
+                "Accessories & Supplies": 0.0
+              },
+              "mean_history_reviews": 3.7393512928342423,
+              "mean_rating_raw": 4.074665806629051,
+              "share_price_missing": 0.5477370196111088
+            },
+            {
+              "cluster": 4,
+              "share": 0.05294435123370605,
+              "top_level2": {
+                "Camera & Photo": 1.0,
+                "(other)": 0.0,
+                "Accessories & Supplies": 0.0
+              },
+              "mean_history_reviews": 2.4054293628808865,
+              "mean_rating_raw": 4.235330082127936,
+              "share_price_missing": 0.4631578947368421
+            },
+            {
+              "cluster": 5,
+              "share": 0.08756203728690265,
+              "top_level2": {
+                "Camera & Photo": 1.0,
+                "(other)": 0.0,
+                "Accessories & Supplies": 0.0
+              },
+              "mean_history_reviews": 2.9947742194827818,
+              "mean_rating_raw": 4.134770818278373,
+              "share_price_missing": 0.5596274956451829
+            },
+            {
+              "cluster": 6,
+              "share": 0.0634100268681583,
+              "top_level2": {
+                "Computers & Accessories": 1.0,
+                "(other)": 0.0,
+                "Accessories & Supplies": 0.0
+              },
+              "mean_history_reviews": 3.363863447127394,
+              "mean_rating_raw": 4.20856723517973,
+              "share_price_missing": 0.4995836802664446
+            },
+            {
+              "cluster": 7,
+              "share": 0.08102099001537,
+              "top_level2": {
+                "Television & Video": 1.0,
+                "(other)": 0.0,
+                "Accessories & Supplies": 0.0
+              },
+              "mean_history_reviews": 4.208819057273188,
+              "mean_rating_raw": 4.134758617383877,
+              "share_price_missing": 0.5156759105061183
+            },
+            {
+              "cluster": 8,
+              "share": 0.08565545400147834,
+              "top_level2": {
+                "Computers & Accessories": 1.0,
+                "(other)": 0.0,
+                "Accessories & Supplies": 0.0
+              },
+              "mean_history_reviews": 2.319019245257174,
+              "mean_rating_raw": 4.6925070074848225,
+              "share_price_missing": 0.5380453393603177
+            },
+            {
+              "cluster": 9,
+              "share": 0.07582921706890686,
+              "top_level2": {
+                "Computers & Accessories": 1.0,
+                "(other)": 0.0,
+                "Accessories & Supplies": 0.0
+              },
+              "mean_history_reviews": 3.3538604363298776,
+              "mean_rating_raw": 4.258986707376949,
+              "share_price_missing": 0.687915828562587
+            }
+          ],
+          "window_agreement_ari": 0.797444076556773,
+          "window_agreement_entities": 170462
+        },
+        "20": {
+          "smallest_share": 0.012718377116307448,
+          "largest_share": 0.09493024838380401,
+          "clusters_below_0.5pct": 0,
+          "clusters_above_40pct": 0,
+          "seed_agreement_ari": 0.8629688630385219,
+          "seed_agreement_ari_min": 0.8031789637583303,
+          "inertia_seed0": 448749.5597696872,
+          "numeric_share_of_between_cluster_spread": 0.04331177059791596,
+          "numeric_share_of_total_spread": 0.15000000000008068,
+          "between_cluster_share_of_total_spread": 0.6346847392528207,
+          "special_group": {
+            "group_size": 49194,
+            "top_cluster": 8,
+            "share_in_top_cluster": 0.1520713908200187,
+            "that_cluster_share_of_fitted_rows": 0.08669967500087997
+          },
+          "silhouette_sample": 0.46305904702248574,
+          "window_agreement_ari": 0.900829126176876,
+          "window_agreement_entities": 170462
+        }
+      },
+      "matches_saved_pca_min_abs_correlation": 0.9999999999999993
+    },
+    "k30": {
+      "settings": {
+        "share": 0.85,
+        "n_comp": 30,
+        "cap": null,
+        "drop": [],
+        "profile": "plain"
+      },
+      "category_weight": 2.956180745617521,
+      "pca_variance_kept": 0.856860650514941,
+      "k": {
+        "5": {
+          "smallest_share": 0.07008600157219791,
+          "largest_share": 0.4080733535920029,
+          "clusters_below_0.5pct": 0,
+          "clusters_above_40pct": 1,
+          "seed_agreement_ari": 0.8094423879315688,
+          "seed_agreement_ari_min": 0.7141635818973531,
+          "inertia_seed0": 1622478.2982413154,
+          "numeric_share_of_between_cluster_spread": 0.002169036465228219,
+          "numeric_share_of_total_spread": 0.15000000000008068,
+          "between_cluster_share_of_total_spread": 0.327699873450585,
+          "special_group": {
+            "group_size": 49194,
+            "top_cluster": 1,
+            "share_in_top_cluster": 0.4181810789933732,
+            "that_cluster_share_of_fitted_rows": 0.4080733535920029
+          },
+          "silhouette_sample": 0.2766503550470561,
+          "window_agreement_ari": 0.39510466773118935,
+          "window_agreement_entities": 170462
+        },
+        "10": {
+          "smallest_share": 0.03136769485281177,
+          "largest_share": 0.2404876160082599,
+          "clusters_below_0.5pct": 0,
+          "clusters_above_40pct": 0,
+          "seed_agreement_ari": 0.6498689782843391,
+          "seed_agreement_ari_min": 0.537554933585279,
+          "inertia_seed0": 1193995.6526622325,
+          "numeric_share_of_between_cluster_spread": 0.046812382455508304,
+          "numeric_share_of_total_spread": 0.15000000000008068,
+          "between_cluster_share_of_total_spread": 0.4676912086362987,
+          "special_group": {
+            "group_size": 49194,
+            "top_cluster": 5,
+            "share_in_top_cluster": 0.25001016384111885,
+            "that_cluster_share_of_fitted_rows": 0.2404876160082599
+          },
+          "silhouette_sample": 0.31631198217592194,
+          "clusters": [
+            {
+              "cluster": 0,
+              "share": 0.06940549799955416,
+              "top_level2": {
+                "Headphones, Earbuds & Accessories": 1.0,
+                "(other)": 0.0,
+                "Accessories & Supplies": 0.0
+              },
+              "mean_history_reviews": 3.613811174034317,
+              "mean_rating_raw": 3.947930495686526,
+              "share_price_missing": 0.6311385343588877
+            },
+            {
+              "cluster": 1,
+              "share": 0.19430136922011945,
+              "top_level2": {
+                "Computers & Accessories": 1.0,
+                "(other)": 0.0,
+                "Accessories & Supplies": 0.0
+              },
+              "mean_history_reviews": 2.2400289846321066,
+              "mean_rating_raw": 4.108118086252048,
+              "share_price_missing": 0.5465112768334289
+            },
+            {
+              "cluster": 2,
+              "share": 0.07997090260585937,
+              "top_level2": {
+                "Television & Video": 1.0,
+                "(other)": 0.0,
+                "Accessories & Supplies": 0.0
+              },
+              "mean_history_reviews": 3.3516725352112675,
+              "mean_rating_raw": 4.134077160807346,
+              "share_price_missing": 0.5176789906103286
+            },
+            {
+              "cluster": 3,
+              "share": 0.03136769485281177,
+              "top_level2": {
+                "Computers & Accessories": 0.489,
+                "Home Audio": 0.07,
+                "Accessories & Supplies": 0.07
+              },
+              "mean_history_reviews": 44.926500841593416,
+              "mean_rating_raw": 4.2565269696606505,
+              "share_price_missing": 0.28932111464372545
+            },
+            {
+              "cluster": 4,
+              "share": 0.12348793279440579,
+              "top_level2": {
+                "Computers & Accessories": 1.0,
+                "(other)": 0.0,
+                "Accessories & Supplies": 0.0
+              },
+              "mean_history_reviews": 3.13729216152019,
+              "mean_rating_raw": 4.146517848033786,
+              "share_price_missing": 0.539667458432304
+            },
+            {
+              "cluster": 5,
+              "share": 0.2404876160082599,
+              "top_level2": {
+                "Home Audio": 0.197,
+                "Car & Vehicle Electronics": 0.161,
+                "Accessories & Supplies": 0.119
+              },
+              "mean_history_reviews": 2.2173976679514076,
+              "mean_rating_raw": 4.116812558541835,
+              "share_price_missing": 0.5746450700102455
+            },
+            {
+              "cluster": 6,
+              "share": 0.0868874001243679,
+              "top_level2": {
+                "Camera & Photo": 1.0,
+                "(other)": 0.0,
+                "Accessories & Supplies": 0.0
+              },
+              "mean_history_reviews": 2.5492539328877184,
+              "mean_rating_raw": 4.134242299940147,
+              "share_price_missing": 0.5621497535615421
+            },
+            {
+              "cluster": 7,
+              "share": 0.046239044479121444,
+              "top_level2": {
+                "Portable Audio & Video": 1.0,
+                "(other)": 0.0,
+                "Accessories & Supplies": 0.0
+              },
+              "mean_history_reviews": 2.9517888860695254,
+              "mean_rating_raw": 3.9806000369750305,
+              "share_price_missing": 0.6283938086780005
+            },
+            {
+              "cluster": 8,
+              "share": 0.07495512196266617,
+              "top_level2": {
+                "Computers & Accessories": 1.0,
+                "(other)": 0.0,
+                "Accessories & Supplies": 0.0
+              },
+              "mean_history_reviews": 2.71127807779604,
+              "mean_rating_raw": 4.257106687525051,
+              "share_price_missing": 0.6935900446114112
+            },
+            {
+              "cluster": 9,
+              "share": 0.05289741995283406,
+              "top_level2": {
+                "Camera & Photo": 1.0,
+                "(other)": 0.0,
+                "Accessories & Supplies": 0.0
+              },
+              "mean_history_reviews": 2.3076411223244984,
+              "mean_rating_raw": 4.235130742586092,
+              "share_price_missing": 0.4634579128313186
+            }
+          ],
+          "window_agreement_ari": 0.4886877719590424,
+          "window_agreement_entities": 170462
+        },
+        "20": {
+          "smallest_share": 0.012724243526416445,
+          "largest_share": 0.12088911311611972,
+          "clusters_below_0.5pct": 0,
+          "clusters_above_40pct": 0,
+          "seed_agreement_ari": 0.8255427715523541,
+          "seed_agreement_ari_min": 0.7747185582681696,
+          "inertia_seed0": 670286.8898792283,
+          "numeric_share_of_between_cluster_spread": 0.03052660581810393,
+          "numeric_share_of_total_spread": 0.15000000000008068,
+          "between_cluster_share_of_total_spread": 0.640751240324185,
+          "special_group": {
+            "group_size": 49194,
+            "top_cluster": 4,
+            "share_in_top_cluster": 0.1520713908200187,
+            "that_cluster_share_of_fitted_rows": 0.12088911311611972
+          },
+          "silhouette_sample": 0.4612674024378938,
+          "window_agreement_ari": 0.7979882592693104,
+          "window_agreement_entities": 170462
+        }
+      }
+    },
+    "no_price": {
+      "settings": {
+        "share": 0.85,
+        "n_comp": 20,
+        "cap": null,
+        "drop": [
+          "log_price",
+          "price_missing"
+        ],
+        "profile": "plain"
+      },
+      "category_weight": 2.5454250104086946,
+      "pca_variance_kept": 0.7943584497799168,
+      "k": {
+        "5": {
+          "smallest_share": 0.07008600157219791,
+          "largest_share": 0.38133425631519047,
+          "clusters_below_0.5pct": 0,
+          "clusters_above_40pct": 0,
+          "seed_agreement_ari": 0.7081660906034104,
+          "seed_agreement_ari_min": 0.6725860073783487,
+          "inertia_seed0": 1068411.7472328842,
+          "numeric_share_of_between_cluster_spread": 0.002309274179819904,
+          "numeric_share_of_total_spread": 0.15000000000012312,
+          "between_cluster_share_of_total_spread": 0.3247026738977131,
+          "special_group": {
+            "group_size": 49194,
+            "top_cluster": 2,
+            "share_in_top_cluster": 0.35921047282188884,
+            "that_cluster_share_of_fitted_rows": 0.38133425631519047
+          },
+          "silhouette_sample": 0.2617004881145173,
+          "window_agreement_ari": 0.4814675703362332,
+          "window_agreement_entities": 170462
+        },
+        "10": {
+          "smallest_share": 0.048984524410132464,
+          "largest_share": 0.17688986401661366,
+          "clusters_below_0.5pct": 0,
+          "clusters_above_40pct": 0,
+          "seed_agreement_ari": 0.6817007741678607,
+          "seed_agreement_ari_min": 0.6204635893773689,
+          "inertia_seed0": 713374.3268473672,
+          "numeric_share_of_between_cluster_spread": 0.038321166076453334,
+          "numeric_share_of_total_spread": 0.15000000000012312,
+          "between_cluster_share_of_total_spread": 0.48139417998484013,
+          "special_group": {
+            "group_size": 49194,
+            "top_cluster": 2,
+            "share_in_top_cluster": 0.2468593730942798,
+            "that_cluster_share_of_fitted_rows": 0.17688986401661366
+          },
+          "silhouette_sample": 0.388789919900304,
+          "clusters": [
+            {
+              "cluster": 0,
+              "share": 0.06948762774108012,
+              "top_level2": {
+                "Headphones, Earbuds & Accessories": 1.0,
+                "(other)": 0.0,
+                "Accessories & Supplies": 0.0
+              },
+              "mean_history_reviews": 4.4240607851414095,
+              "mean_rating_raw": 3.9691632886738963,
+              "share_price_missing": 0.6276065850569861
+            },
+            {
+              "cluster": 1,
+              "share": 0.12745949243819737,
+              "top_level2": {
+                "Computers & Accessories": 1.0,
+                "(other)": 0.0,
+                "Accessories & Supplies": 0.0
+              },
+              "mean_history_reviews": 4.990012426934229,
+              "mean_rating_raw": 4.153023977799005,
+              "share_price_missing": 0.529709577944493
+            },
+            {
+              "cluster": 2,
+              "share": 0.17688986401661366,
+              "top_level2": {
+                "Portable Audio & Video": 0.174,
+                "Car & Vehicle Electronics": 0.153,
+                "Accessories & Supplies": 0.152
+              },
+              "mean_history_reviews": 3.7966039863363514,
+              "mean_rating_raw": 4.708285127982187,
+              "share_price_missing": 0.564388286405996
+            },
+            {
+              "cluster": 3,
+              "share": 0.07582921706890686,
+              "top_level2": {
+                "Computers & Accessories": 1.0,
+                "(other)": 0.0,
+                "Accessories & Supplies": 0.0
+              },
+              "mean_history_reviews": 3.3538604363298776,
+              "mean_rating_raw": 4.258986707376949,
+              "share_price_missing": 0.687915828562587
+            },
+            {
+              "cluster": 4,
+              "share": 0.08029942157196325,
+              "top_level2": {
+                "Portable Audio & Video": 0.199,
+                "Car & Vehicle Electronics": 0.16,
+                "main:All Electronics": 0.082
+              },
+              "mean_history_reviews": 5.603667445938048,
+              "mean_rating_raw": 2.537812156059796,
+              "share_price_missing": 0.6448714202220923
+            },
+            {
+              "cluster": 5,
+              "share": 0.14871936267320576,
+              "top_level2": {
+                "Computers & Accessories": 1.0,
+                "(other)": 0.0,
+                "Accessories & Supplies": 0.0
+              },
+              "mean_history_reviews": 4.147725927971283,
+              "mean_rating_raw": 4.068429887038974,
+              "share_price_missing": 0.538400852037395
+            },
+            {
+              "cluster": 6,
+              "share": 0.07785899496662013,
+              "top_level2": {
+                "Television & Video": 1.0,
+                "(other)": 0.0,
+                "Accessories & Supplies": 0.0
+              },
+              "mean_history_reviews": 4.183092224231465,
+              "mean_rating_raw": 4.224108019276174,
+              "share_price_missing": 0.5093429776974081
+            },
+            {
+              "cluster": 7,
+              "share": 0.13931550726848213,
+              "top_level2": {
+                "Camera & Photo": 1.0,
+                "(other)": 0.0,
+                "Accessories & Supplies": 0.0
+              },
+              "mean_history_reviews": 2.7060805120431195,
+              "mean_rating_raw": 4.189200850499595,
+              "share_price_missing": 0.522570321711302
+            },
+            {
+              "cluster": 8,
+              "share": 0.055155987844798256,
+              "top_level2": {
+                "Computers & Accessories": 1.0,
+                "(other)": 0.0,
+                "Accessories & Supplies": 0.0
+              },
+              "mean_history_reviews": 2.765262710061689,
+              "mean_rating_raw": 4.2713703121792586,
+              "share_price_missing": 0.5165922144224633
+            },
+            {
+              "cluster": 9,
+              "share": 0.048984524410132464,
+              "top_level2": {
+                "Home Audio": 1.0,
+                "(other)": 0.0,
+                "Accessories & Supplies": 0.0
+              },
+              "mean_history_reviews": 3.59125748502994,
+              "mean_rating_raw": 4.224477441879485,
+              "share_price_missing": 0.48538922155688624
+            }
+          ],
+          "window_agreement_ari": 0.7717040901068398,
+          "window_agreement_entities": 170462
+        },
+        "20": {
+          "smallest_share": 0.012724243526416445,
+          "largest_share": 0.08995553261137379,
+          "clusters_below_0.5pct": 0,
+          "clusters_above_40pct": 0,
+          "seed_agreement_ari": 0.8955600372208515,
+          "seed_agreement_ari_min": 0.8615516697096601,
+          "inertia_seed0": 356095.8604558157,
+          "numeric_share_of_between_cluster_spread": 0.031773991975637385,
+          "numeric_share_of_total_spread": 0.15000000000012312,
+          "between_cluster_share_of_total_spread": 0.6409316221347643,
+          "special_group": {
+            "group_size": 49194,
+            "top_cluster": 1,
+            "share_in_top_cluster": 0.1520713908200187,
+            "that_cluster_share_of_fitted_rows": 0.08995553261137379
+          },
+          "silhouette_sample": 0.5046912125348342,
+          "window_agreement_ari": 0.8364620419893514,
+          "window_agreement_entities": 170462
+        }
+      }
+    }
+  },
+  "comparison": [
+    {
+      "variant": "base",
+      "k": 5,
+      "smallest": 0.0267,
+      "largest": 0.522,
+      "tiny": 0,
+      "big": 1,
+      "seed_ari": 0.559,
+      "window_ari": 0.546,
+      "silhouette": 0.228,
+      "numeric_share_of_between": 0.004,
+      "special_top_share": 0.486,
+      "special_cluster_overall_share": 0.522
+    },
+    {
+      "variant": "base",
+      "k": 10,
+      "smallest": 0.0423,
+      "largest": 0.3,
+      "tiny": 0,
+      "big": 0,
+      "seed_ari": 0.627,
+      "window_ari": 0.797,
+      "silhouette": 0.333,
+      "numeric_share_of_between": 0.017,
+      "special_top_share": 0.291,
+      "special_cluster_overall_share": 0.3
+    },
+    {
+      "variant": "base",
+      "k": 20,
+      "smallest": 0.0127,
+      "largest": 0.095,
+      "tiny": 0,
+      "big": 0,
+      "seed_ari": 0.863,
+      "window_ari": 0.901,
+      "silhouette": 0.463,
+      "numeric_share_of_between": 0.043,
+      "special_top_share": 0.152,
+      "special_cluster_overall_share": 0.087
+    },
+    {
+      "variant": "k30",
+      "k": 5,
+      "smallest": 0.0701,
+      "largest": 0.408,
+      "tiny": 0,
+      "big": 1,
+      "seed_ari": 0.809,
+      "window_ari": 0.395,
+      "silhouette": 0.277,
+      "numeric_share_of_between": 0.002,
+      "special_top_share": 0.418,
+      "special_cluster_overall_share": 0.408
+    },
+    {
+      "variant": "k30",
+      "k": 10,
+      "smallest": 0.0314,
+      "largest": 0.24,
+      "tiny": 0,
+      "big": 0,
+      "seed_ari": 0.65,
+      "window_ari": 0.489,
+      "silhouette": 0.316,
+      "numeric_share_of_between": 0.047,
+      "special_top_share": 0.25,
+      "special_cluster_overall_share": 0.24
+    },
+    {
+      "variant": "k30",
+      "k": 20,
+      "smallest": 0.0127,
+      "largest": 0.121,
+      "tiny": 0,
+      "big": 0,
+      "seed_ari": 0.826,
+      "window_ari": 0.798,
+      "silhouette": 0.461,
+      "numeric_share_of_between": 0.031,
+      "special_top_share": 0.152,
+      "special_cluster_overall_share": 0.121
+    },
+    {
+      "variant": "no_price",
+      "k": 5,
+      "smallest": 0.0701,
+      "largest": 0.381,
+      "tiny": 0,
+      "big": 0,
+      "seed_ari": 0.708,
+      "window_ari": 0.481,
+      "silhouette": 0.262,
+      "numeric_share_of_between": 0.002,
+      "special_top_share": 0.359,
+      "special_cluster_overall_share": 0.381
+    },
+    {
+      "variant": "no_price",
+      "k": 10,
+      "smallest": 0.049,
+      "largest": 0.177,
+      "tiny": 0,
+      "big": 0,
+      "seed_ari": 0.682,
+      "window_ari": 0.772,
+      "silhouette": 0.389,
+      "numeric_share_of_between": 0.038,
+      "special_top_share": 0.247,
+      "special_cluster_overall_share": 0.177
+    },
+    {
+      "variant": "no_price",
+      "k": 20,
+      "smallest": 0.0127,
+      "largest": 0.09,
+      "tiny": 0,
+      "big": 0,
+      "seed_ari": 0.896,
+      "window_ari": 0.836,
+      "silhouette": 0.505,
+      "numeric_share_of_between": 0.032,
+      "special_top_share": 0.152,
+      "special_cluster_overall_share": 0.09
+    }
+  ]
+}
