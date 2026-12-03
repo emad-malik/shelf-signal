@@ -1,0 +1,101 @@
+{
+  "history_window": "train_valid",
+  "seed": 0,
+  "n_init": 10,
+  "components": 20,
+  "settings_from_step3": {
+    "history_window": "train_valid",
+    "min_group_items": 100,
+    "item_rating_strength": 5.0,
+    "user_rating_strength": 5.0,
+    "low_activity_max_reviews": 2,
+    "item_category_share": 0.85,
+    "item_category_weight": 2.979751662292547,
+    "user_profile": "plain",
+    "user_category_share": 0.5,
+    "user_category_weight": 2.572555447235141,
+    "user_breadth_in_matrix": true
+  },
+  "models": {
+    "item_kmeans_k20_pc20_share85": {
+      "k": 20,
+      "inertia": 516912.6076327049,
+      "sizes_history": [
+        14327,
+        3067,
+        16753,
+        20272,
+        10578,
+        12158,
+        2357,
+        14795,
+        7829,
+        13985,
+        11133,
+        9425,
+        8793,
+        4077,
+        5539,
+        10007,
+        5113,
+        13943,
+        5264,
+        6178
+      ]
+    },
+    "user_kmeans_k5_pc20_plain50": {
+      "k": 5,
+      "inertia": 381219.20669128036,
+      "sizes": [
+        44295,
+        13671,
+        25000,
+        11318,
+        20767
+      ]
+    },
+    "user_kmeans_k10_pc20_plain50": {
+      "k": 10,
+      "inertia": 313105.10913089104,
+      "sizes": [
+        7171,
+        5455,
+        6139,
+        21001,
+        9075,
+        13923,
+        26610,
+        4693,
+        12271,
+        8713
+      ]
+    }
+  },
+  "assignment_coverage": {
+    "item_kmeans_k20_pc20_share85": {
+      "items": 219656,
+      "assigned": 195593,
+      "assigned_metadata": 24063,
+      "unassigned_or_noise": 0
+    },
+    "user_kmeans_k5_pc20_plain50": {
+      "users": 115051,
+      "assigned": 115051,
+      "unassigned_or_noise": 0
+    },
+    "user_kmeans_k10_pc20_plain50": {
+      "users": 115051,
+      "assigned": 115051,
+      "unassigned_or_noise": 0
+    }
+  },
+  "low_activity_users": 4363,
+  "single_review_users": 1547,
+  "label_note": "cluster ids are arbitrary and specific to this window and configuration",
+  "outputs": [
+    "cluster_assignments.parquet",
+    "user_support.parquet",
+    "segment_popularity.parquet",
+    "item_cluster_totals.parquet"
+  ]
+}
