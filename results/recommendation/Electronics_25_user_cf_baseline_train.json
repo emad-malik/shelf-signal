@@ -1,0 +1,474 @@
+{
+  "history_window": "train",
+  "target_split": "valid",
+  "k": 10,
+  "sample_run": false,
+  "users_evaluated": 65148,
+  "fixed_recipe": {
+    "similarity": "cosine on full 1-5 rating vectors x n/(n+sim_shrink)",
+    "sim_shrink": 5.0,
+    "positive_rating": 4,
+    "score": "sum of neighbor similarity over neighbors' positive reviews",
+    "usable_neighbor": "shares >= min_shared items and has a positive review of an item the user has not reviewed",
+    "ranking_ties": "global popularity rank",
+    "fill": "global positive-review popularity",
+    "min_restricted_neighbors": 2
+  },
+  "grid": {
+    "k_neighbors": [
+      30,
+      50
+    ],
+    "min_shared": [
+      1,
+      2
+    ]
+  },
+  "selection_rule": "max all-target NDCG@10; ties: catalog-only NDCG@10, smaller k, smaller min_shared",
+  "results": {
+    "global_popularity": {
+      "k_neighbors": 0,
+      "min_shared": 1,
+      "views": {
+        "all_target": {
+          "users": 65148,
+          "ndcg": 0.004605569425715535,
+          "recall": 0.008554567014028753,
+          "precision": 0.0015242217719653713
+        },
+        "catalog_only": {
+          "users": 51506,
+          "ndcg": 0.006287325959957967,
+          "recall": 0.011996627723835975,
+          "precision": 0.0019279307265172992
+        }
+      },
+      "by_history_band": {
+        "1-2": {
+          "all_target": {
+            "users": 10280,
+            "ndcg": 0.005980180425678816,
+            "recall": 0.009885102557767927,
+            "precision": 0.0024610894941634242
+          },
+          "catalog_only": {
+            "users": 8769,
+            "ndcg": 0.007914029382606198,
+            "recall": 0.013907450932767388,
+            "precision": 0.0028851636446573154
+          }
+        },
+        "3-5": {
+          "all_target": {
+            "users": 33800,
+            "ndcg": 0.004783830538707651,
+            "recall": 0.009346444072035788,
+            "precision": 0.0014349112426035504
+          },
+          "catalog_only": {
+            "users": 26210,
+            "ndcg": 0.006521897882736182,
+            "recall": 0.012996160861479443,
+            "precision": 0.001850438763830599
+          }
+        },
+        "6+": {
+          "all_target": {
+            "users": 21068,
+            "ndcg": 0.003648847064848058,
+            "recall": 0.0066349092415645215,
+            "precision": 0.0012103664325042718
+          },
+          "catalog_only": {
+            "users": 16527,
+            "ndcg": 0.005052214178677675,
+            "recall": 0.009397621718102643,
+            "precision": 0.0015429297513160282
+          }
+        }
+      },
+      "catalog_coverage": 9.38625617439664e-05,
+      "cf_catalog_coverage": 0.0,
+      "popularity_fill_slot_share": 1.0,
+      "users_without_cf_items": 1.0,
+      "mean_neighbors": 0.0,
+      "fallback_to_unrestricted": {
+        "noise_label": 0.0,
+        "few_cluster_neighbors": 0.0,
+        "total": 0.0
+      }
+    },
+    "ucf_k30_m1": {
+      "k_neighbors": 30,
+      "min_shared": 1,
+      "views": {
+        "all_target": {
+          "users": 65148,
+          "ndcg": 0.0023406581310041526,
+          "recall": 0.0035893906530764146,
+          "precision": 0.0006370111131577331
+        },
+        "catalog_only": {
+          "users": 51506,
+          "ndcg": 0.003279715751224426,
+          "recall": 0.005213420258183747,
+          "precision": 0.0008057313711023958
+        }
+      },
+      "by_history_band": {
+        "1-2": {
+          "all_target": {
+            "users": 10280,
+            "ndcg": 0.002927115368329893,
+            "recall": 0.004193340436044716,
+            "precision": 0.000982490272373541
+          },
+          "catalog_only": {
+            "users": 8769,
+            "ndcg": 0.004030904722565164,
+            "recall": 0.006193490054249548,
+            "precision": 0.0011517846960884936
+          }
+        },
+        "3-5": {
+          "all_target": {
+            "users": 33800,
+            "ndcg": 0.0024516896463477192,
+            "recall": 0.003819909544761616,
+            "precision": 0.000591715976331361
+          },
+          "catalog_only": {
+            "users": 26210,
+            "ndcg": 0.0034121113287901915,
+            "recall": 0.0054664602478638425,
+            "precision": 0.0007630675314765357
+          }
+        },
+        "6+": {
+          "all_target": {
+            "users": 21068,
+            "ndcg": 0.0018763688952759812,
+            "recall": 0.0029248689942633363,
+            "precision": 0.0005411049933548511
+          },
+          "catalog_only": {
+            "users": 16527,
+            "ndcg": 0.00267118037410301,
+            "recall": 0.004292115110775485,
+            "precision": 0.0006897803594118717
+          }
+        }
+      },
+      "catalog_coverage": 0.42299750090929356,
+      "cf_catalog_coverage": 0.42299750090929356,
+      "popularity_fill_slot_share": 0.01717167065757963,
+      "users_without_cf_items": 0.01025357647203291,
+      "mean_neighbors": 26.56621845643765,
+      "fallback_to_unrestricted": {
+        "noise_label": 0.0,
+        "few_cluster_neighbors": 0.0,
+        "total": 0.0
+      }
+    },
+    "ucf_k30_m2": {
+      "k_neighbors": 30,
+      "min_shared": 2,
+      "views": {
+        "all_target": {
+          "users": 65148,
+          "ndcg": 0.003919968010356509,
+          "recall": 0.007008917057191755,
+          "precision": 0.0012740222263154662
+        },
+        "catalog_only": {
+          "users": 51506,
+          "ndcg": 0.005400145092516474,
+          "recall": 0.009913395054446583,
+          "precision": 0.0016114627422047917
+        }
+      },
+      "by_history_band": {
+        "1-2": {
+          "all_target": {
+            "users": 10280,
+            "ndcg": 0.005799019738858983,
+            "recall": 0.009575439782151845,
+            "precision": 0.0023540856031128406
+          },
+          "catalog_only": {
+            "users": 8769,
+            "ndcg": 0.007679246981809776,
+            "recall": 0.013462702386753019,
+            "precision": 0.0027597217470635197
+          }
+        },
+        "3-5": {
+          "all_target": {
+            "users": 33800,
+            "ndcg": 0.004226293396038855,
+            "recall": 0.007843897144932648,
+            "precision": 0.001227810650887574
+          },
+          "catalog_only": {
+            "users": 26210,
+            "ndcg": 0.005795229165082321,
+            "recall": 0.010941948381856813,
+            "precision": 0.0015833651278138116
+          }
+        },
+        "6+": {
+          "all_target": {
+            "users": 21068,
+            "ndcg": 0.0025116497169699195,
+            "recall": 0.004417015567812986,
+            "precision": 0.0008211505600911335
+          },
+          "catalog_only": {
+            "users": 16527,
+            "ndcg": 0.0035643250399259325,
+            "recall": 0.006399008976609267,
+            "precision": 0.0010467719489320507
+          }
+        }
+      },
+      "catalog_coverage": 0.2044385258884678,
+      "cf_catalog_coverage": 0.2044385258884678,
+      "popularity_fill_slot_share": 0.7093586909805366,
+      "users_without_cf_items": 0.6766899981580402,
+      "mean_neighbors": 2.898308466875422,
+      "fallback_to_unrestricted": {
+        "noise_label": 0.0,
+        "few_cluster_neighbors": 0.0,
+        "total": 0.0
+      }
+    },
+    "ucf_k50_m1": {
+      "k_neighbors": 50,
+      "min_shared": 1,
+      "views": {
+        "all_target": {
+          "users": 65148,
+          "ndcg": 0.0030548982338630087,
+          "recall": 0.004673315299662911,
+          "precision": 0.0008089273653834346
+        },
+        "catalog_only": {
+          "users": 51506,
+          "ndcg": 0.004238573662660402,
+          "recall": 0.006698259665789434,
+          "precision": 0.0010231817652312353
+        }
+      },
+      "by_history_band": {
+        "1-2": {
+          "all_target": {
+            "users": 10280,
+            "ndcg": 0.0036186840799641348,
+            "recall": 0.005078014020134642,
+            "precision": 0.0011964980544747082
+          },
+          "catalog_only": {
+            "users": 8769,
+            "ndcg": 0.004861564786092881,
+            "recall": 0.007342559557749431,
+            "precision": 0.0014026684912760864
+          }
+        },
+        "3-5": {
+          "all_target": {
+            "users": 33800,
+            "ndcg": 0.003294461323288377,
+            "recall": 0.005055856290323745,
+            "precision": 0.0007721893491124261
+          },
+          "catalog_only": {
+            "users": 26210,
+            "ndcg": 0.004565459383218796,
+            "recall": 0.007201802992363397,
+            "precision": 0.0009958031285768791
+          }
+        },
+        "6+": {
+          "all_target": {
+            "users": 21068,
+            "ndcg": 0.002395464451800306,
+            "recall": 0.0038621235239468636,
+            "precision": 0.000678754509208278
+          },
+          "catalog_only": {
+            "users": 16527,
+            "ndcg": 0.0033896183835888873,
+            "recall": 0.005557838758056583,
+            "precision": 0.0008652508017184004
+          }
+        }
+      },
+      "catalog_coverage": 0.4086834602433387,
+      "cf_catalog_coverage": 0.4086834602433387,
+      "popularity_fill_slot_share": 0.01717167065757963,
+      "users_without_cf_items": 0.01025357647203291,
+      "mean_neighbors": 41.73655369312949,
+      "fallback_to_unrestricted": {
+        "noise_label": 0.0,
+        "few_cluster_neighbors": 0.0,
+        "total": 0.0
+      }
+    },
+    "ucf_k50_m2": {
+      "k_neighbors": 50,
+      "min_shared": 2,
+      "views": {
+        "all_target": {
+          "users": 65148,
+          "ndcg": 0.003967877072722957,
+          "recall": 0.007128822931615785,
+          "precision": 0.0013016516239945971
+        },
+        "catalog_only": {
+          "users": 51506,
+          "ndcg": 0.005468919762302179,
+          "recall": 0.010098602041773711,
+          "precision": 0.0016464101269754983
+        }
+      },
+      "by_history_band": {
+        "1-2": {
+          "all_target": {
+            "users": 10280,
+            "ndcg": 0.005815075779382718,
+            "recall": 0.009559227071386603,
+            "precision": 0.0023638132295719845
+          },
+          "catalog_only": {
+            "users": 8769,
+            "ndcg": 0.007698069663596069,
+            "recall": 0.013443696038632746,
+            "precision": 0.002771125555935683
+          }
+        },
+        "3-5": {
+          "all_target": {
+            "users": 33800,
+            "ndcg": 0.004218122910460124,
+            "recall": 0.007874469137043101,
+            "precision": 0.0012366863905325443
+          },
+          "catalog_only": {
+            "users": 26210,
+            "ndcg": 0.005788551639852288,
+            "recall": 0.01100871679086101,
+            "precision": 0.0015948111407859595
+          }
+        },
+        "6+": {
+          "all_target": {
+            "users": 21068,
+            "ndcg": 0.002665071299988069,
+            "recall": 0.004746660585864537,
+            "precision": 0.0008876020505031328
+          },
+          "catalog_only": {
+            "users": 16527,
+            "ndcg": 0.0037792624140215157,
+            "recall": 0.006880399292815339,
+            "precision": 0.0011314818176317543
+          }
+        }
+      },
+      "catalog_coverage": 0.2019511680022527,
+      "cf_catalog_coverage": 0.2019511680022527,
+      "popularity_fill_slot_share": 0.7093586909805366,
+      "users_without_cf_items": 0.6766899981580402,
+      "mean_neighbors": 3.6691072634616564,
+      "fallback_to_unrestricted": {
+        "noise_label": 0.0,
+        "few_cluster_neighbors": 0.0,
+        "total": 0.0
+      }
+    }
+  },
+  "selected": "ucf_k50_m2",
+  "selected_vs_global_popularity": {
+    "all": {
+      "ndcg": {
+        "users": 65148,
+        "gain": -0.0006376923529925785,
+        "ci95": [
+          -0.0008574761643655359,
+          -0.00042154206260586885
+        ],
+        "ci_excludes_zero": true
+      },
+      "recall": {
+        "users": 65148,
+        "gain": -0.001425744082412969,
+        "ci95": [
+          -0.0018226238302268322,
+          -0.001012231305830081
+        ],
+        "ci_excludes_zero": true
+      },
+      "precision": {
+        "users": 65148,
+        "gain": -0.00022257014797077426,
+        "ci95": [
+          -0.00028243384294222385,
+          -0.00016270645299932464
+        ],
+        "ci_excludes_zero": true
+      }
+    },
+    "cat": {
+      "ndcg": {
+        "users": 51506,
+        "gain": -0.0008184061976557882,
+        "ci95": [
+          -0.0011084288133358599,
+          -0.0005343367584936139
+        ],
+        "ci_excludes_zero": true
+      },
+      "recall": {
+        "users": 51506,
+        "gain": -0.0018980256820622645,
+        "ci95": [
+          -0.002439297972692426,
+          -0.001373157594122571
+        ],
+        "ci_excludes_zero": true
+      },
+      "precision": {
+        "users": 51506,
+        "gain": -0.00028152059954180097,
+        "ci95": [
+          -0.000353356890459364,
+          -0.00020968430862423798
+        ],
+        "ci_excludes_zero": true
+      }
+    }
+  },
+  "runtime": {
+    "seconds": 53.48465085029602,
+    "similarity_s": 8.286435604095459,
+    "selection_s": 16.3753559589386,
+    "scoring_s": 28.7300922870636,
+    "users": 65148,
+    "specs": 5,
+    "batch_size": 250
+  },
+  "versions": {
+    "python": "3.12.10",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1"
+  },
+  "frozen_recipe": {
+    "k_neighbors": 50,
+    "min_shared": 2,
+    "sim_shrink": 5.0,
+    "min_restricted_neighbors": 2,
+    "k": 10,
+    "positive_rating": 4
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "config": "gmm_k10_full",
+  "family": "gmm",
+  "seed": 1,
+  "history_window": "train",
+  "params": {
+    "k": 10,
+    "cov": "full"
+  },
+  "fit_seconds": 51.32264232635498,
+  "fit_info": {
+    "converged": true,
+    "n_iter": 35,
+    "lower_bound": 12.449926771387155,
+    "bic": -2837914.6104808855,
+    "reg_covar": 0.0001,
+    "n_init": 3,
+    "max_iter": 500,
+    "mean_max_posterior": 0.9764306911602041,
+    "share_max_posterior_below_0.5": 0.0002433703314182406,
+    "weights": [
+      0.13908487265954694,
+      0.10941915920111041,
+      0.1157679331743675,
+      0.07675766149112243,
+      0.1170133695682579,
+      0.07899233929608916,
+      0.11153829935284945,
+      0.10900912607896651,
+      0.06890407454654521,
+      0.07351316463114455
+    ]
+  },
+  "space": "shared 20-PC user space",
+  "representation": {
+    "history_window": "train",
+    "min_group_items": 100,
+    "item_rating_strength": 5.0,
+    "user_rating_strength": 5.0,
+    "low_activity_max_reviews": 2,
+    "item_category_share": 0.85,
+    "item_category_weight": 2.956180745617521,
+    "user_profile": "plain",
+    "user_category_share": 0.5,
+    "user_category_weight": 2.2638661541110534,
+    "user_breadth_in_matrix": true
+  },
+  "sklearn": "1.9.1",
+  "clustering": {
+    "users": 115051,
+    "n_clusters": 10,
+    "noise_users": 0,
+    "noise_share": 0.0,
+    "sizes": {
+      "0": 16116,
+      "1": 12526,
+      "2": 13308,
+      "3": 8831,
+      "4": 13594,
+      "5": 9051,
+      "6": 12684,
+      "7": 12559,
+      "8": 7987,
+      "9": 8395
+    },
+    "largest_cluster_share": 0.14007700932629877,
+    "scores_on": "all users",
+    "silhouette_sampled": 0.002800334043812131,
+    "silhouette_sample_size": 10000,
+    "davies_bouldin": 4.322899098176885,
+    "profiles": [
+      {
+        "label": 0,
+        "users": 16116,
+        "n_reviews": 4.0268056589724495,
+        "rating_mean_shrunk": 4.200719661238544,
+        "positive_share": 0.783901762597669,
+        "l2_distinct": 2.717299578059072,
+        "l2_entropy": 0.8737381374978219
+      },
+      {
+        "label": 1,
+        "users": 12526,
+        "n_reviews": 10.034248762573846,
+        "rating_mean_shrunk": 4.206057854184891,
+        "positive_share": 0.7895976633875548,
+        "l2_distinct": 3.8725051892064504,
+        "l2_entropy": 1.0452123917607457
+      },
+      {
+        "label": 2,
+        "users": 13308,
+        "n_reviews": 5.089720468890893,
+        "rating_mean_shrunk": 4.173570446422846,
+        "positive_share": 0.7709106147040405,
+        "l2_distinct": 3.1905620679290654,
+        "l2_entropy": 1.0295038394391707
+      },
+      {
+        "label": 3,
+        "users": 8831,
+        "n_reviews": 2.921299966028762,
+        "rating_mean_shrunk": 4.190934261120531,
+        "positive_share": 0.7830098909092197,
+        "l2_distinct": 1.0,
+        "l2_entropy": 8.435733773338014e-18
+      },
+      {
+        "label": 4,
+        "users": 13594,
+        "n_reviews": 6.1158599382080325,
+        "rating_mean_shrunk": 4.135394527039296,
+        "positive_share": 0.7516635866325886,
+        "l2_distinct": 3.6706635280270707,
+        "l2_entropy": 1.135758733705021
+      },
+      {
+        "label": 5,
+        "users": 9051,
+        "n_reviews": 13.510219865208263,
+        "rating_mean_shrunk": 4.1698718433957795,
+        "positive_share": 0.7699380662458394,
+        "l2_distinct": 5.31477184841454,
+        "l2_entropy": 1.3221418895860515
+      },
+      {
+        "label": 6,
+        "users": 12684,
+        "n_reviews": 4.522626931567329,
+        "rating_mean_shrunk": 4.210966525900423,
+        "positive_share": 0.7953180324594396,
+        "l2_distinct": 2.9623147272153894,
+        "l2_entropy": 0.9385101207143205
+      },
+      {
+        "label": 7,
+        "users": 12559,
+        "n_reviews": 4.414762321840911,
+        "rating_mean_shrunk": 4.165722711388136,
+        "positive_share": 0.7678629575360532,
+        "l2_distinct": 2.410781113145951,
+        "l2_entropy": 0.7382509018373745
+      },
+      {
+        "label": 8,
+        "users": 7987,
+        "n_reviews": 2.9511706523100036,
+        "rating_mean_shrunk": 4.182067987730014,
+        "positive_share": 0.7754352518333546,
+        "l2_distinct": 2.170652310003756,
+        "l2_entropy": 0.6146428811235115
+      },
+      {
+        "label": 9,
+        "users": 8395,
+        "n_reviews": 5.998094103633115,
+        "rating_mean_shrunk": 4.217687425968678,
+        "positive_share": 0.7936876962087167,
+        "l2_distinct": 4.175938058368076,
+        "l2_entropy": 1.2948636661833355
+      }
+    ]
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "config": "kmeans_k10",
+  "family": "kmeans",
+  "seed": 1,
+  "history_window": "train",
+  "params": {
+    "k": 10
+  },
+  "fit_seconds": 2.849369764328003,
+  "fit_info": {
+    "inertia": 300649.6637725954,
+    "n_iter": 29,
+    "n_init": 10
+  },
+  "space": "shared 20-PC user space",
+  "representation": {
+    "history_window": "train",
+    "min_group_items": 100,
+    "item_rating_strength": 5.0,
+    "user_rating_strength": 5.0,
+    "low_activity_max_reviews": 2,
+    "item_category_share": 0.85,
+    "item_category_weight": 2.956180745617521,
+    "user_profile": "plain",
+    "user_category_share": 0.5,
+    "user_category_weight": 2.2638661541110534,
+    "user_breadth_in_matrix": true
+  },
+  "sklearn": "1.9.1",
+  "clustering": {
+    "users": 115051,
+    "n_clusters": 10,
+    "noise_users": 0,
+    "noise_share": 0.0,
+    "sizes": {
+      "0": 13045,
+      "1": 29941,
+      "2": 7252,
+      "3": 4635,
+      "4": 5462,
+      "5": 8287,
+      "6": 9411,
+      "7": 4876,
+      "8": 9889,
+      "9": 22253
+    },
+    "largest_cluster_share": 0.26024111046405507,
+    "scores_on": "all users",
+    "silhouette_sampled": 0.15130110193284663,
+    "silhouette_sample_size": 10000,
+    "davies_bouldin": 1.7377826894167003,
+    "profiles": [
+      {
+        "label": 0,
+        "users": 13045,
+        "n_reviews": 6.089612878497508,
+        "rating_mean_shrunk": 3.5008313356987326,
+        "positive_share": 0.3912883517200683,
+        "l2_distinct": 3.96903027980069,
+        "l2_entropy": 1.254415174610847
+      },
+      {
+        "label": 1,
+        "users": 29941,
+        "n_reviews": 5.277946628369126,
+        "rating_mean_shrunk": 4.37014680333614,
+        "positive_share": 0.8879183534255186,
+        "l2_distinct": 3.9268227514111085,
+        "l2_entropy": 1.2870844878265395
+      },
+      {
+        "label": 2,
+        "users": 7252,
+        "n_reviews": 3.414506343077772,
+        "rating_mean_shrunk": 4.315196464674432,
+        "positive_share": 0.8676112088101876,
+        "l2_distinct": 2.3698290126861554,
+        "l2_entropy": 0.7628321725727878
+      },
+      {
+        "label": 3,
+        "users": 4635,
+        "n_reviews": 3.881984897518878,
+        "rating_mean_shrunk": 4.247977501063572,
+        "positive_share": 0.8191238593015383,
+        "l2_distinct": 1.9484358144552318,
+        "l2_entropy": 0.5292744940486588
+      },
+      {
+        "label": 4,
+        "users": 5462,
+        "n_reviews": 2.100146466495789,
+        "rating_mean_shrunk": 4.223301120992161,
+        "positive_share": 0.8043963923907171,
+        "l2_distinct": 1.522336140607836,
+        "l2_entropy": 0.3398875714858622
+      },
+      {
+        "label": 5,
+        "users": 8287,
+        "n_reviews": 2.767105104380355,
+        "rating_mean_shrunk": 4.245555555545396,
+        "positive_share": 0.8202482860984122,
+        "l2_distinct": 1.0,
+        "l2_entropy": 7.127291530114436e-18
+      },
+      {
+        "label": 6,
+        "users": 9411,
+        "n_reviews": 20.61916905748592,
+        "rating_mean_shrunk": 4.333894972266237,
+        "positive_share": 0.8393342125948408,
+        "l2_distinct": 6.5565827223461906,
+        "l2_entropy": 1.4710036642997946
+      },
+      {
+        "label": 7,
+        "users": 4876,
+        "n_reviews": 3.0354799015586544,
+        "rating_mean_shrunk": 4.153230436836279,
+        "positive_share": 0.7430287513962666,
+        "l2_distinct": 2.073010664479081,
+        "l2_entropy": 0.6260014710040505
+      },
+      {
+        "label": 8,
+        "users": 9889,
+        "n_reviews": 4.59095965213874,
+        "rating_mean_shrunk": 3.7007693632352865,
+        "positive_share": 0.46396976020093345,
+        "l2_distinct": 2.308625745778137,
+        "l2_entropy": 0.6865682854247914
+      },
+      {
+        "label": 9,
+        "users": 22253,
+        "n_reviews": 4.826360490720353,
+        "rating_mean_shrunk": 4.406138773790235,
+        "positive_share": 0.9164280296099883,
+        "l2_distinct": 2.4728351233541543,
+        "l2_entropy": 0.7553140375619107
+      }
+    ]
+  }
+}
