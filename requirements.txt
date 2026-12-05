@@ -8,5 +8,6 @@ hdbscan
 matplotlib
 tqdm
 ipykernel
+psutil
 # torch is already installed in the server .venv (CUDA build); not pinned here.
 # GPU clustering libraries (e.g. cuml) to be decided at the clustering step.
