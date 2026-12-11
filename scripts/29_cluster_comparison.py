@@ -291,7 +291,15 @@ def style(ax):
 
 
 def group_title(g):
-    return "noise" if g == NOISE else f"cluster {g}"
+    return "Noise" if g == NOISE else f"Cluster {g}"
+
+
+def figure_title(name):
+    """Readable model name for presentation; file names retain their identifiers."""
+    config = name.split("__s", 1)[0]
+    if config.startswith("kmeans_k"):
+        return f"K-Means (K={config.removeprefix('kmeans_k')})"
+    return config.replace("_", " ").upper()
 
 
 def fig_projection(ctx, lab, name, path):
@@ -313,11 +321,12 @@ def fig_projection(ctx, lab, name, path):
         style(ax)
     for ax in list(axes.flat)[len(groups):]:
         ax.axis("off")
-    fig.supxlabel("PC1 of the shared 20-PC user space", fontsize=8, color=INK2)
-    fig.supylabel("PC2", fontsize=8, color=INK2)
-    fig.suptitle(f"{name}: each group (blue) against all users (grey), random {len(idx):,}-user sample; "
-                 f"shares are of all {n:,} users", fontsize=9, color=INK, x=0.01, ha="left")
-    fig.tight_layout()
+    fig.supxlabel("Principal component 1", fontsize=8, color=INK2)
+    fig.supylabel("Principal component 2", fontsize=8, color=INK2)
+    fig.suptitle(f"{figure_title(name)}: cluster locations\n"
+                 f"Blue: cluster  |  Grey: all users  |  Sample: {len(idx):,}  |  Shares: all users",
+                 fontsize=9, color=INK, x=0.01, ha="left")
+    fig.tight_layout(rect=(0, 0.06, 1, 1))
     fig.savefig(path, dpi=150, bbox_inches="tight")
     plt.close(fig)
 
@@ -353,10 +362,12 @@ def fig_profile(ctx, lab, rows, name, path):
     fig, ax = plt.subplots(figsize=(1.15 * len(PROFILE_SHOW) + 1.8, 0.38 * len(rows) + 1.3))
     heatmap(ax, Z, T, labels, [c for _, _, c, _ in PROFILE_SHOW], vmax=1.5)
     ax.xaxis.tick_top()
-    ax.set_title(f"{name}: group profiles. Cells show the group value; colour is the difference from all users "
-                 f"in SD units\n(blue below, red above, clipped at +/-1.5; reviews on a log scale)",
+    ax.set_title(f"{figure_title(name)}: cluster profiles\n"
+                 "Blue: below average  |  Red: above average",
                  fontsize=8, color=INK, loc="left", pad=34)
-    fig.tight_layout()
+    fig.text(0.01, 0.01, "Colours compare group means with all users; review count uses a log scale.",
+             fontsize=7, color=INK2, ha="left")
+    fig.tight_layout(rect=(0, 0.06, 1, 1))
     fig.savefig(path, dpi=150, bbox_inches="tight")
     plt.close(fig)
 
@@ -374,9 +385,11 @@ def fig_categories(cat, rows, name, l2_names, path):
     heatmap(ax, Z, T, rlabels, clabels, vmax=2.0)
     ax.xaxis.tick_top()
     plt.setp(ax.get_xticklabels(), rotation=40, ha="left", rotation_mode="anchor")
-    ax.set_title(f"{name}: level-2 category preferences. Cells show the group's mean share of reviews in the category;\n"
-                 f"colour is log2 lift over all users (blue under-, red over-represented, clipped at 4x)",
+    ax.set_title(f"{figure_title(name)}: review engagement by category\n"
+                 "Blue: below average  |  Red: above average",
                  fontsize=8, color=INK, loc="left", pad=70)
+    fig.text(0.01, 0.01, "Cells show the average share of each user's reviews in the category.",
+             fontsize=7, color=INK2, ha="left")
     fig.tight_layout()
     fig.savefig(path, dpi=150, bbox_inches="tight")
     plt.close(fig)

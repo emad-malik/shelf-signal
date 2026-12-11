@@ -1,0 +1,13 @@
+{
+  "baseline": "saved 50% category, seed 0",
+  "alternative": "70% category, refitted 20-PC PCA and K-Means, seed 0",
+  "users": 115051,
+  "ari": 0.5598106917007207,
+  "matched_agreement": 0.7432616839488575,
+  "alternative_pca_variance_retained": 0.8592293516648849,
+  "alternative_inertia": 665776.9616884445,
+  "alternative_iterations": 42,
+  "silhouette_sample_size": 5000,
+  "silhouette_sample_seed": 0,
+  "note": "One alternative seed; sensitivity is descriptive, not a causal test or temporal validation."
+}
