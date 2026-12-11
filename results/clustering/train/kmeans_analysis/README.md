@@ -191,7 +191,25 @@ These checks are proposed validation work, not results. Bootstrap intervals on a
 
 The strongest current uses are **feedback analysis by rating behaviour**, **describing computer-concentrated review engagement**, and **separating reviewer volume from reviewer counts**. The 19,348 lower-rating users, 23,806 computer-concentrated users, and 10,943 high-activity users each support a different analytical question. Group 2 makes the limits of thin histories visible; group 3 provides a large moderate-activity reference. These are organising views of recorded reviews, rather than customer personas with established motives.
 
-Category-specific recommendations, different neighbour pools, or tailored experiences are later hypotheses. They need a frozen validation comparison with the unrestricted user-CF baseline, common users and candidates, history-band results, fallback rates, and paired uncertainty estimates as specified in the comparison plan. No recommendation, revenue, retention, or purchase outcome follows from this clustering analysis. The plan also records previous use of the test set; these descriptive findings must not be used to justify further test-driven selection. [E11]
+## 7. Downstream recommendation validation
+
+The user ran [the K-Means CF validation script](../../../../scripts/32_kmeans_cf_validation.py) on train history and positive validation reviews. The primary comparison includes **65,148 users** with at least one positive validation target; the catalog-only view includes **51,506** users with at least one positive target in the train catalog. All-target scores include targets the model cannot recommend because they are outside that catalog. The frozen recipe uses 50 neighbours, at least two shared items, similarity shrinkage 5, and a minimum of two usable within-cluster neighbours. The restriction is applied before selecting neighbours; otherwise the system falls back to unrestricted CF and fills unused recommendation slots with global popularity. [E16]
+
+| System | All-target NDCG@10 | Recall@10 | Precision@10 | Catalog-only NDCG@10 |
+|---|---:|---:|---:|---:|
+| Global popularity | 0.004606 | 0.008555 | 0.001524 | 0.006287 |
+| Unrestricted user-CF | 0.003968 | 0.007129 | 0.001302 | 0.005469 |
+| K-Means K=5, seed 0 | 0.003902 | 0.007053 | 0.001280 | 0.005358 |
+| K-Means K=5, seed 1 | 0.003902 | 0.007053 | 0.001280 | 0.005358 |
+| K-Means K=5, seed 2 | 0.003896 | 0.007045 | 0.001279 | 0.005346 |
+
+**The evaluation does not demonstrate an improvement from K-Means restriction.** Seed 0's all-target NDCG difference from unrestricted CF is −0.000066, with a paired 95% user-bootstrap interval of [−0.000167, +0.000034]. The three seed-specific intervals all cross zero; these are not an interval for the mean over seeds. The negative point estimates are not proof of a detrimental effect. The full-run unrestricted score matches the previously saved baseline exactly, a useful but limited consistency check. [E16]
+
+For seed 0, **85.9%** of evaluation users fall back to unrestricted CF, **14.1%** use same-cluster neighbours, and **12.3%** have a changed recommendation list. Fallback is **99.0%** among 10,280 users with 1–2 reviews, **92.5%** among 33,800 with 3–5, and **69.0%** among 21,068 with 6+. Thus the treatment rarely changes the system for users with short histories; these counts and rates refer to validation-eligible users, not the entire clustering cohort. Seed-0 popularity fills 71.6% of all recommendation slots versus 70.9% for unrestricted CF. Changed-list and subgroup effects in the report are descriptive, selected after assignment, and have no reported subgroup intervals. [E16]
+
+Global popularity has an observed NDCG advantage of +0.000638 over unrestricted CF, with paired 95% interval [+0.000422, +0.000857]. This interval is not a direct popularity-versus-K-Means comparison. Popularity's catalog coverage is approximately 0.009%, versus 20.2% for unrestricted CF and 19.9% for seed-0 K-Means; coverage describes breadth of recommended catalog items, not quality or customer value. [E16]
+
+These results evaluate positive held-out **reviews**, not purchases or business outcomes, for a retrospectively selected sample. They do not show that all cluster-based recommenders fail; they evaluate this K=5 representation and the fixed CF recipe. Validation has been used repeatedly and the test set was previously used; the current result is exploratory and no untouched final-test claim is warranted. Do not select a new clustering configuration solely from these results. [E11, E16]
 
 ## Evidence index and review notes
 
@@ -214,5 +232,6 @@ All local paths below are relative to this document. The checks have dedicated K
 | E13 | [Distribution data](../kmeans_check_distributions.csv) | Cluster feature percentiles and counts |
 | E14 | [Silhouette data](../kmeans_check_silhouette.csv) | Sampled cluster silhouette means and negative shares |
 | E15 | [Sensitivity data](../kmeans_check_sensitivity.csv) and [run metadata](../kmeans_check_sensitivity.json) | Matched group retention, ARI, retained PCA variance and settings |
+| E16 | [Full K-Means CF validation](../../../recommendation/kmeans_cf_validation_full.json) and [validation script](../../../../scripts/32_kmeans_cf_validation.py) | Validation metrics, per-seed paired intervals, fallback, coverage and evaluation settings |
 
-Review covers the saved results, source code, K=5 figures, and the user-run check tables and figures. The review-volume estimate uses the train denominator; the earlier computer-concentration bound uses rounded inputs. The checks are descriptive and do not establish statistical significance, preference, or recommendation performance.
+Review covers the saved clustering results, source code, K=5 figures, user-run diagnostic checks and CF validation report. The review-volume estimate uses the train denominator; the earlier computer-concentration bound uses rounded inputs. The clustering checks do not establish preference; the CF results support only the qualified validation conclusions above.
