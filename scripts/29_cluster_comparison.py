@@ -37,6 +37,7 @@ category_shares_l2.csv, summary.md and figures/*.png. Never reads targets.
 import argparse
 import json
 import math
+import re
 from itertools import combinations
 
 import matplotlib
@@ -299,6 +300,10 @@ def figure_title(name):
     config = name.split("__s", 1)[0]
     if config.startswith("kmeans_k"):
         return f"K-Means (K={config.removeprefix('kmeans_k')})"
+    if config.startswith("hdbscan_mcs"):
+        match = re.fullmatch(r"hdbscan_mcs(\d+)_ms(\d+)", config)
+        if match:
+            return f"HDBSCAN (minimum cluster size {match[1]}, minimum samples {match[2]})"
     return config.replace("_", " ").upper()
 
 
@@ -314,7 +319,7 @@ def fig_projection(ctx, lab, name, path):
     for ax, g in zip(axes.flat, groups):
         ax.scatter(xy[:, 0], xy[:, 1], s=1, c=CONTEXT, linewidths=0, rasterized=True)
         m = lb == g
-        ax.scatter(xy[m, 0], xy[m, 1], s=2, c=INK2 if g == NOISE else HIGHLIGHT, linewidths=0, rasterized=True)
+        ax.scatter(xy[m, 0], xy[m, 1], s=2, c=HIGHLIGHT if name.startswith("hdbscan_") else (INK2 if g == NOISE else HIGHLIGHT), linewidths=0, rasterized=True)
         ax.set_title(f"{group_title(g)}  {(lab == g).mean():.1%}", fontsize=8, color=INK, loc="left")
         ax.set_xlim(lo[0], hi[0])
         ax.set_ylim(lo[1], hi[1])
@@ -323,8 +328,9 @@ def fig_projection(ctx, lab, name, path):
         ax.axis("off")
     fig.supxlabel("Principal component 1", fontsize=8, color=INK2)
     fig.supylabel("Principal component 2", fontsize=8, color=INK2)
+    highlight = "highlighted group" if name.startswith("hdbscan_") else "cluster"
     fig.suptitle(f"{figure_title(name)}: cluster locations\n"
-                 f"Blue: cluster  |  Grey: all users  |  Sample: {len(idx):,}  |  Shares: all users",
+                 f"Blue: {highlight}  |  Grey: all users  |  Sample: {len(idx):,}  |  Shares: all users",
                  fontsize=9, color=INK, x=0.01, ha="left")
     fig.tight_layout(rect=(0, 0.06, 1, 1))
     fig.savefig(path, dpi=150, bbox_inches="tight")
@@ -426,7 +432,8 @@ def fig_overview(qual_rows, stab, path):
     if any(r["population_scored"] != "all users" for r in qual_rows):
         fig.text(0.01, 0.0, "HDBSCAN silhouette and Davies-Bouldin cover assigned (non-noise) users only; "
                  "seed ARI is n/a for deterministic HDBSCAN", fontsize=7, color=INK2, ha="left", va="top")
-    axes[0].set_yticks(range(len(configs)), configs, fontsize=7, color=INK2)
+    labels = [figure_title(c) if c.startswith("hdbscan_") else c for c in configs]
+    axes[0].set_yticks(range(len(configs)), labels, fontsize=7, color=INK2)
     axes[0].invert_yaxis()
     fig.suptitle("All configurations: dot = mean over seeds, line = range over seeds (one dot where a single fit exists)",
                  fontsize=9, color=INK, x=0.01, ha="left")
