@@ -1,0 +1,23 @@
+{
+  "status": "complete",
+  "mode": "profiles",
+  "sample": 0,
+  "label_and_manifest_sha256": {
+    "results\\clustering\\train\\dec_pretraining_experiment\\full_01\\manifest.json": "065432deefb0f28dc8a486c117fc4e7456a6326a4f018cfe2b1ee4ad54943371",
+    "results\\clustering\\train\\dec_pretraining_experiment\\full_01\\split0_init0_order0_labels.parquet": "8ae957322259cd86aad7aec89613adb04e0d8af1f5a3f466eb2a452f53bd6e02",
+    "results\\clustering\\train\\dec_pretraining_experiment\\full_01\\split0_init0_order1_labels.parquet": "7c6ab3de6b4841aa0df67a98aa4d6efc02a5cd8caffd72943695b0df7c0df479",
+    "results\\clustering\\train\\dec_pretraining_experiment\\full_01\\split0_init1_order0_labels.parquet": "d93c53e4a4255de6e83312738c74ea69affa8a1ad42f34be1726ce757f2afd0d",
+    "results\\clustering\\train\\dec_pretraining_experiment\\full_01\\split0_init1_order1_labels.parquet": "f060606be305e692b2b4521074248ae9b3eda91b0127eb781bff57993bd283c2",
+    "results\\clustering\\train\\dec_pretraining_experiment\\full_01\\split1_init0_order0_labels.parquet": "e8b65925784679fc3c2c4b5e4265ca259a649ce673c5b08cc44fc62a5b2dba67",
+    "results\\clustering\\train\\dec_pretraining_experiment\\full_01\\split2_init0_order0_labels.parquet": "00db8993c58a2527aa486e18dced4325ca462df07e87f208d862ece4226ac562",
+    "results\\clustering\\train\\dec_pretraining_experiment\\longer_200_01\\manifest.json": "b986146957e8dcc00b1c24bbe0f4bf56dd9162fb5111a36e09c9d5fe6a23dee0",
+    "results\\clustering\\train\\dec_pretraining_experiment\\longer_200_01\\split0_init0_order0_labels.parquet": "348b897e6c01be3cda9fbc5e68b54bddf67a9600986c73f817251fd32073159e",
+    "results\\clustering\\train\\dec_pretraining_experiment\\longer_200_01\\split0_init0_order1_labels.parquet": "0e5911b59804560fdf6d3576b82e7af8639cf732af234ef510de26445781349a",
+    "results\\clustering\\train\\dec_pretraining_experiment\\longer_200_01\\split0_init1_order0_labels.parquet": "55f4dbf5a02c2ee5d4f54164d88ea7fb08625357ae92202824522d57c76b8d80",
+    "results\\clustering\\train\\dec_pretraining_experiment\\longer_200_01\\split0_init1_order1_labels.parquet": "10976c29d30d6c7db8f4a98f8e18ce540713303e55c8f138486a0da4b95b8a40",
+    "results\\clustering\\train\\dec_pretraining_experiment\\longer_200_01\\split1_init0_order0_labels.parquet": "4f87a9a60eaf86f4027a8a300ea9d526f3eec32f0114916d0e84051e21269f52",
+    "results\\clustering\\train\\dec_pretraining_experiment\\longer_200_01\\split2_init0_order0_labels.parquet": "32653f348c80100bc9e772f9a51e3d4d2e533abed2c70c3135c9e19b24a20dda"
+  },
+  "script_sha256": "2f172a447efbbecb844b26cfa35bc15fb5a74c62cd5a81a681bd74aacb801dae",
+  "notes": "no test window; descriptive cohort only"
+}

@@ -103,6 +103,8 @@ def main():
     p.add_argument("--run-id", required=True, help="new simple name; existing directories are refused")
     p.add_argument("--smoke", action="store_true", help="2,000 users, 2 epochs and 2 DEC updates; not scientific results")
     p.add_argument("--threads", type=int, default=2)
+    p.add_argument("--epochs", type=int, choices=(100, 200), default=100,
+                   help="pretraining epoch cap; default 100, use 200 for the bounded longer-budget comparison")
     a = p.parse_args()
     if not a.run_id.isascii() or not a.run_id.replace("-", "").replace("_", "").isalnum():
         p.error("run-id must contain only ASCII letters, numbers, hyphens or underscores")
@@ -121,7 +123,7 @@ def main():
     # Exclusive creation protects past runs and all shared results.
     out.mkdir(parents=True, exist_ok=False)
     D.DEC_MAX_UPDATES = 2 if a.smoke else 100
-    epochs = 2 if a.smoke else D.PRE_MAX_EPOCHS
+    epochs = 2 if a.smoke else a.epochs
     inputs = [Path(__file__), DEC_PATH, ROOT / "scripts/clustercommon.py",
               ROOT / "data/processed/features/train/Electronics_users_features.parquet",
               ROOT / "data/processed/recommendation/user_registry.parquet",
@@ -129,10 +131,31 @@ def main():
     manifest = {"status": "running", "mode": "smoke" if a.smoke else "full", "users": len(X),
                 "design": [{"split": s, "initialisation": i, "minibatch_order": o} for s, i, o in DESIGN],
                 "epochs_cap": epochs, "dec_updates_cap": D.DEC_MAX_UPDATES,
-                "km_and_dec_seed": KM_DEC_SEED, "k_values": K_VALUES, "settings": settings,
+                "km_and_dec_seed": KM_DEC_SEED, "k_values": list(K_VALUES), "settings": settings,
                 "python": sys.version, "platform": platform.platform(), "torch": torch.__version__,
                 "numpy": np.__version__, "polars": pl.__version__, "sklearn": sklearn.__version__,
                 "threads": a.threads, "inputs_sha256": {str(x.relative_to(ROOT)): digest(x) for x in inputs}}
+    baseline = None
+    if not a.smoke and epochs == 200:
+        baseline = BASE / "full_01"
+        old = json.loads((baseline / "manifest.json").read_text(encoding="utf-8"))
+        if old["status"] != "complete" or old["mode"] != "full" or old["epochs_cap"] != 100:
+            raise ValueError("full_01 must be a complete 100-epoch baseline")
+        for key in ("users", "design", "dec_updates_cap", "km_and_dec_seed", "k_values", "settings", "python", "torch", "numpy", "polars", "sklearn", "threads"):
+            if old[key] != manifest[key]:
+                raise ValueError(f"baseline differs in {key}: {old[key]} vs {manifest[key]}")
+        for path in inputs[1:]:
+            key = str(path.relative_to(ROOT))
+            if old["inputs_sha256"].get(key) != manifest["inputs_sha256"][key]:
+                raise ValueError(f"baseline input hash differs: {key}")
+        for split, init, order in DESIGN:
+            name = f"split{split}_init{init}_order{order}"
+            if not (baseline / f"{name}_labels.parquet").is_file():
+                raise FileNotFoundError(f"baseline labels missing: {name}")
+        if not (baseline / "runs.csv").is_file():
+            raise FileNotFoundError("baseline runs.csv missing")
+        manifest["baseline"] = str(baseline.relative_to(ROOT))
+        manifest["baseline_manifest_sha256"] = digest(baseline / "manifest.json")
     write_json(out / "manifest.json", manifest)
     all_labels, rows = {}, []
     started = time.time()
@@ -184,6 +207,28 @@ def main():
                               "ari": float(adjusted_rand_score(all_labels[(na, k, method)], all_labels[(nb, k, method)]))})
     write_csv(out / "runs.csv", rows)
     write_csv(out / "one_factor_pairs.csv", pairs)
+    if baseline is not None:
+        with (baseline / "runs.csv").open(newline="", encoding="utf-8") as f:
+            old_rows = {(r["run"], int(r["k"])): r for r in csv.DictReader(f)}
+        comparison = []
+        for row in rows:
+            name, k = row["run"], row["k"]
+            previous = old_rows[(name, k)]
+            old_labels = pl.read_parquet(baseline / f"{name}_labels.parquet")
+            if not np.array_equal(old_labels["user_idx"].to_numpy(), user_idx):
+                raise ValueError(f"baseline user alignment differs: {name}")
+            for method in ("aekm", "dec"):
+                comparison.append({"run": name, "k": k, "method": method,
+                                   "ari_100_vs_200": float(adjusted_rand_score(
+                                       old_labels[f"{method}_k{k}"].to_numpy(), all_labels[(name, k, method)])),
+                                   "best_val_mse_100": float(previous["best_val_mse"]),
+                                   "best_val_mse_200": row["best_val_mse"],
+                                   "best_epoch_100": int(previous["best_epoch"]),
+                                   "best_epoch_200": row["best_epoch"],
+                                   "epochs_run_200": row["epochs_run"],
+                                   "dec_converged_100": previous["converged"],
+                                   "dec_converged_200": row["converged"]})
+        write_csv(out / "budget_comparison.csv", comparison)
     manifest["status"] = "complete"
     manifest["elapsed_seconds"] = time.time() - started
     write_json(out / "manifest.json", manifest)
