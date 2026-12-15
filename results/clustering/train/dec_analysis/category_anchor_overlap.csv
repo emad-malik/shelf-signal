@@ -1,0 +1,313 @@
+family,k,category,seed_a,seed_b,group_a,group_b,jaccard
+aekm,5,(other),0,1,4,1,0.574148354009684
+aekm,5,(other),0,2,4,2,0.2486305755139788
+aekm,5,(other),1,2,1,2,0.25277228524184503
+aekm,5,Accessories & Supplies,0,1,1,4,0.1682130048339311
+aekm,5,Accessories & Supplies,0,2,1,2,0.2096654811979853
+aekm,5,Accessories & Supplies,1,2,4,2,0.11154051172707889
+aekm,5,Camera & Photo,0,1,0,4,0.04727400064648206
+aekm,5,Camera & Photo,0,2,0,2,0.20820867018906358
+aekm,5,Camera & Photo,1,2,4,2,0.11154051172707889
+aekm,5,Car & Vehicle Electronics,0,1,1,1,0.054135249764373235
+aekm,5,Car & Vehicle Electronics,0,2,1,2,0.2096654811979853
+aekm,5,Car & Vehicle Electronics,1,2,1,2,0.25277228524184503
+aekm,5,Computers & Accessories,0,1,0,0,0.31436922595125005
+aekm,5,Computers & Accessories,0,2,0,0,0.21563103670315517
+aekm,5,Computers & Accessories,1,2,0,0,0.15518589606881353
+aekm,5,Electronics Warranties,0,1,1,4,0.1682130048339311
+aekm,5,Electronics Warranties,0,2,1,2,0.2096654811979853
+aekm,5,Electronics Warranties,1,2,4,2,0.11154051172707889
+aekm,5,"GPS, Finders & Accessories",0,1,4,1,0.574148354009684
+aekm,5,"GPS, Finders & Accessories",0,2,4,2,0.2486305755139788
+aekm,5,"GPS, Finders & Accessories",1,2,1,2,0.25277228524184503
+aekm,5,"Headphones, Earbuds & Accessories",0,1,1,4,0.1682130048339311
+aekm,5,"Headphones, Earbuds & Accessories",0,2,1,2,0.2096654811979853
+aekm,5,"Headphones, Earbuds & Accessories",1,2,4,2,0.11154051172707889
+aekm,5,Home Audio,0,1,4,1,0.574148354009684
+aekm,5,Home Audio,0,2,4,4,0.3951324389404885
+aekm,5,Home Audio,1,2,1,4,0.3325414924616749
+aekm,5,"Household Batteries, Chargers & Accessories",0,1,4,4,0.027450036118468576
+aekm,5,"Household Batteries, Chargers & Accessories",0,2,4,2,0.2486305755139788
+aekm,5,"Household Batteries, Chargers & Accessories",1,2,4,2,0.11154051172707889
+aekm,5,Portable Audio & Video,0,1,1,3,0.06282495667244367
+aekm,5,Portable Audio & Video,0,2,1,2,0.2096654811979853
+aekm,5,Portable Audio & Video,1,2,3,2,0.03037713499675213
+aekm,5,Power Accessories,0,1,4,1,0.574148354009684
+aekm,5,Power Accessories,0,2,4,4,0.3951324389404885
+aekm,5,Power Accessories,1,2,1,4,0.3325414924616749
+aekm,5,Security & Surveillance,0,1,4,4,0.027450036118468576
+aekm,5,Security & Surveillance,0,2,4,2,0.2486305755139788
+aekm,5,Security & Surveillance,1,2,4,2,0.11154051172707889
+aekm,5,Television & Video,0,1,4,1,0.574148354009684
+aekm,5,Television & Video,0,2,4,4,0.3951324389404885
+aekm,5,Television & Video,1,2,1,4,0.3325414924616749
+aekm,5,Vehicle Electronics Accessories,0,1,4,1,0.574148354009684
+aekm,5,Vehicle Electronics Accessories,0,2,4,4,0.3951324389404885
+aekm,5,Vehicle Electronics Accessories,1,2,1,4,0.3325414924616749
+aekm,5,Video Projectors,0,1,1,4,0.1682130048339311
+aekm,5,Video Projectors,0,2,1,2,0.2096654811979853
+aekm,5,Video Projectors,1,2,4,2,0.11154051172707889
+aekm,5,Wearable Technology,0,1,1,4,0.1682130048339311
+aekm,5,Wearable Technology,0,2,1,2,0.2096654811979853
+aekm,5,Wearable Technology,1,2,4,2,0.11154051172707889
+aekm,5,eBook Readers & Accessories,0,1,3,4,0.32414275717284813
+aekm,5,eBook Readers & Accessories,0,2,3,1,0.5944507980707076
+aekm,5,eBook Readers & Accessories,1,2,4,1,0.25478473397255125
+aekm,5,main:All Electronics,0,1,4,1,0.574148354009684
+aekm,5,main:All Electronics,0,2,4,4,0.3951324389404885
+aekm,5,main:All Electronics,1,2,1,4,0.3325414924616749
+aekm,5,main:Amazon Devices,0,1,3,4,0.32414275717284813
+aekm,5,main:Amazon Devices,0,2,3,1,0.5944507980707076
+aekm,5,main:Amazon Devices,1,2,4,1,0.25478473397255125
+aekm,5,main:Apple Products,0,1,1,4,0.1682130048339311
+aekm,5,main:Apple Products,0,2,1,2,0.2096654811979853
+aekm,5,main:Apple Products,1,2,4,2,0.11154051172707889
+aekm,5,main:Camera & Photo,0,1,4,1,0.574148354009684
+aekm,5,main:Camera & Photo,0,2,4,4,0.3951324389404885
+aekm,5,main:Camera & Photo,1,2,1,4,0.3325414924616749
+aekm,5,main:Car Electronics,0,1,4,2,0.17500085391262765
+aekm,5,main:Car Electronics,0,2,4,4,0.3951324389404885
+aekm,5,main:Car Electronics,1,2,2,4,0.10819992793534772
+aekm,5,main:Computers,0,1,4,1,0.574148354009684
+aekm,5,main:Computers,0,2,4,2,0.2486305755139788
+aekm,5,main:Computers,1,2,1,2,0.25277228524184503
+aekm,5,main:Home Audio & Theater,0,1,4,1,0.574148354009684
+aekm,5,main:Home Audio & Theater,0,2,4,4,0.3951324389404885
+aekm,5,main:Home Audio & Theater,1,2,1,4,0.3325414924616749
+aekm,5,samsung_tradein,0,1,4,1,0.574148354009684
+aekm,5,samsung_tradein,0,2,4,2,0.2486305755139788
+aekm,5,samsung_tradein,1,2,1,2,0.25277228524184503
+aekm,10,(other),0,1,1,8,0.00007203832438857472
+aekm,10,(other),0,2,1,0,0.5822980035986633
+aekm,10,(other),1,2,8,0,0.0007492999960563158
+aekm,10,Accessories & Supplies,0,1,1,9,0.018692786994538323
+aekm,10,Accessories & Supplies,0,2,1,0,0.5822980035986633
+aekm,10,Accessories & Supplies,1,2,9,0,0.009325836622154944
+aekm,10,Camera & Photo,0,1,1,0,0.30759243578887946
+aekm,10,Camera & Photo,0,2,1,0,0.5822980035986633
+aekm,10,Camera & Photo,1,2,0,0,0.27720398376982663
+aekm,10,Car & Vehicle Electronics,0,1,1,3,0.06413975782038345
+aekm,10,Car & Vehicle Electronics,0,2,1,0,0.5822980035986633
+aekm,10,Car & Vehicle Electronics,1,2,3,0,0.08470006740058414
+aekm,10,Computers & Accessories,0,1,0,1,0.27159990684676294
+aekm,10,Computers & Accessories,0,2,0,2,0.6627159788662002
+aekm,10,Computers & Accessories,1,2,1,2,0.22586446971455093
+aekm,10,Electronics Warranties,0,1,1,0,0.30759243578887946
+aekm,10,Electronics Warranties,0,2,1,0,0.5822980035986633
+aekm,10,Electronics Warranties,1,2,0,0,0.27720398376982663
+aekm,10,"GPS, Finders & Accessories",0,1,1,0,0.30759243578887946
+aekm,10,"GPS, Finders & Accessories",0,2,1,0,0.5822980035986633
+aekm,10,"GPS, Finders & Accessories",1,2,0,0,0.27720398376982663
+aekm,10,"Headphones, Earbuds & Accessories",0,1,1,0,0.30759243578887946
+aekm,10,"Headphones, Earbuds & Accessories",0,2,1,0,0.5822980035986633
+aekm,10,"Headphones, Earbuds & Accessories",1,2,0,0,0.27720398376982663
+aekm,10,Home Audio,0,1,3,9,0.2012293628590567
+aekm,10,Home Audio,0,2,3,5,0.13103126941395735
+aekm,10,Home Audio,1,2,9,5,0.15340813934014402
+aekm,10,"Household Batteries, Chargers & Accessories",0,1,1,0,0.30759243578887946
+aekm,10,"Household Batteries, Chargers & Accessories",0,2,1,0,0.5822980035986633
+aekm,10,"Household Batteries, Chargers & Accessories",1,2,0,0,0.27720398376982663
+aekm,10,Portable Audio & Video,0,1,1,4,0.04570122822050843
+aekm,10,Portable Audio & Video,0,2,1,0,0.5822980035986633
+aekm,10,Portable Audio & Video,1,2,4,0,0.0629560915275201
+aekm,10,Power Accessories,0,1,3,9,0.2012293628590567
+aekm,10,Power Accessories,0,2,3,8,0.3162654195795853
+aekm,10,Power Accessories,1,2,9,8,0.1817347509792949
+aekm,10,Security & Surveillance,0,1,1,0,0.30759243578887946
+aekm,10,Security & Surveillance,0,2,1,0,0.5822980035986633
+aekm,10,Security & Surveillance,1,2,0,0,0.27720398376982663
+aekm,10,Television & Video,0,1,6,9,0.2101966752516975
+aekm,10,Television & Video,0,2,6,9,0.47910999511752805
+aekm,10,Television & Video,1,2,9,9,0.1394707991347892
+aekm,10,Vehicle Electronics Accessories,0,1,1,3,0.06413975782038345
+aekm,10,Vehicle Electronics Accessories,0,2,1,0,0.5822980035986633
+aekm,10,Vehicle Electronics Accessories,1,2,3,0,0.08470006740058414
+aekm,10,Video Projectors,0,1,1,0,0.30759243578887946
+aekm,10,Video Projectors,0,2,1,0,0.5822980035986633
+aekm,10,Video Projectors,1,2,0,0,0.27720398376982663
+aekm,10,Wearable Technology,0,1,1,0,0.30759243578887946
+aekm,10,Wearable Technology,0,2,1,0,0.5822980035986633
+aekm,10,Wearable Technology,1,2,0,0,0.27720398376982663
+aekm,10,eBook Readers & Accessories,0,1,7,0,0.09242898458856622
+aekm,10,eBook Readers & Accessories,0,2,7,7,0.509704770660946
+aekm,10,eBook Readers & Accessories,1,2,0,7,0.10199084851890504
+aekm,10,main:All Electronics,0,1,1,9,0.018692786994538323
+aekm,10,main:All Electronics,0,2,1,0,0.5822980035986633
+aekm,10,main:All Electronics,1,2,9,0,0.009325836622154944
+aekm,10,main:Amazon Devices,0,1,8,6,0.4552112676056338
+aekm,10,main:Amazon Devices,0,2,8,6,0.6931311329170383
+aekm,10,main:Amazon Devices,1,2,6,6,0.5804749340369393
+aekm,10,main:Apple Products,0,1,1,0,0.30759243578887946
+aekm,10,main:Apple Products,0,2,1,0,0.5822980035986633
+aekm,10,main:Apple Products,1,2,0,0,0.27720398376982663
+aekm,10,main:Camera & Photo,0,1,3,9,0.2012293628590567
+aekm,10,main:Camera & Photo,0,2,3,8,0.3162654195795853
+aekm,10,main:Camera & Photo,1,2,9,8,0.1817347509792949
+aekm,10,main:Car Electronics,0,1,3,3,0.0746870418405323
+aekm,10,main:Car Electronics,0,2,3,0,0.01171944663830221
+aekm,10,main:Car Electronics,1,2,3,0,0.08470006740058414
+aekm,10,main:Computers,0,1,3,9,0.2012293628590567
+aekm,10,main:Computers,0,2,3,8,0.3162654195795853
+aekm,10,main:Computers,1,2,9,8,0.1817347509792949
+aekm,10,main:Home Audio & Theater,0,1,1,9,0.018692786994538323
+aekm,10,main:Home Audio & Theater,0,2,1,0,0.5822980035986633
+aekm,10,main:Home Audio & Theater,1,2,9,0,0.009325836622154944
+aekm,10,samsung_tradein,0,1,3,9,0.2012293628590567
+aekm,10,samsung_tradein,0,2,3,8,0.3162654195795853
+aekm,10,samsung_tradein,1,2,9,8,0.1817347509792949
+dec,5,(other),0,1,1,1,0.06226597989090149
+dec,5,(other),0,2,1,2,0.2253080994511826
+dec,5,(other),1,2,1,2,0.18499212204208448
+dec,5,Accessories & Supplies,0,1,1,1,0.06226597989090149
+dec,5,Accessories & Supplies,0,2,1,2,0.2253080994511826
+dec,5,Accessories & Supplies,1,2,1,2,0.18499212204208448
+dec,5,Camera & Photo,0,1,0,4,0.07512647156162829
+dec,5,Camera & Photo,0,2,0,2,0.19978489315184428
+dec,5,Camera & Photo,1,2,4,2,0.15961104544966154
+dec,5,Car & Vehicle Electronics,0,1,1,4,0.2288913362701909
+dec,5,Car & Vehicle Electronics,0,2,1,2,0.2253080994511826
+dec,5,Car & Vehicle Electronics,1,2,4,2,0.15961104544966154
+dec,5,Computers & Accessories,0,1,2,0,0.31633539555087536
+dec,5,Computers & Accessories,0,2,2,0,0.05266790049876094
+dec,5,Computers & Accessories,1,2,0,0,0.20796158220649563
+dec,5,Electronics Warranties,0,1,1,4,0.2288913362701909
+dec,5,Electronics Warranties,0,2,1,2,0.2253080994511826
+dec,5,Electronics Warranties,1,2,4,2,0.15961104544966154
+dec,5,"GPS, Finders & Accessories",0,1,1,4,0.2288913362701909
+dec,5,"GPS, Finders & Accessories",0,2,1,2,0.2253080994511826
+dec,5,"GPS, Finders & Accessories",1,2,4,2,0.15961104544966154
+dec,5,"Headphones, Earbuds & Accessories",0,1,1,4,0.2288913362701909
+dec,5,"Headphones, Earbuds & Accessories",0,2,1,2,0.2253080994511826
+dec,5,"Headphones, Earbuds & Accessories",1,2,4,2,0.15961104544966154
+dec,5,Home Audio,0,1,1,4,0.2288913362701909
+dec,5,Home Audio,0,2,1,4,0.08597488433575677
+dec,5,Home Audio,1,2,4,4,0.0850517410680565
+dec,5,"Household Batteries, Chargers & Accessories",0,1,1,4,0.2288913362701909
+dec,5,"Household Batteries, Chargers & Accessories",0,2,1,2,0.2253080994511826
+dec,5,"Household Batteries, Chargers & Accessories",1,2,4,2,0.15961104544966154
+dec,5,Portable Audio & Video,0,1,1,3,0.1102257636122178
+dec,5,Portable Audio & Video,0,2,1,2,0.2253080994511826
+dec,5,Portable Audio & Video,1,2,3,2,0.11550623227728024
+dec,5,Power Accessories,0,1,4,1,0.29448890355581225
+dec,5,Power Accessories,0,2,4,2,0.17580487145704538
+dec,5,Power Accessories,1,2,1,2,0.18499212204208448
+dec,5,Security & Surveillance,0,1,1,4,0.2288913362701909
+dec,5,Security & Surveillance,0,2,1,2,0.2253080994511826
+dec,5,Security & Surveillance,1,2,4,2,0.15961104544966154
+dec,5,Television & Video,0,1,4,4,0.047471666184231036
+dec,5,Television & Video,0,2,4,0,0.07575013568345695
+dec,5,Television & Video,1,2,4,0,0.025720422908472117
+dec,5,Vehicle Electronics Accessories,0,1,1,4,0.2288913362701909
+dec,5,Vehicle Electronics Accessories,0,2,1,2,0.2253080994511826
+dec,5,Vehicle Electronics Accessories,1,2,4,2,0.15961104544966154
+dec,5,Video Projectors,0,1,1,4,0.2288913362701909
+dec,5,Video Projectors,0,2,1,2,0.2253080994511826
+dec,5,Video Projectors,1,2,4,2,0.15961104544966154
+dec,5,Wearable Technology,0,1,1,4,0.2288913362701909
+dec,5,Wearable Technology,0,2,1,1,0.004531481874072504
+dec,5,Wearable Technology,1,2,4,1,0.21363650180867555
+dec,5,eBook Readers & Accessories,0,1,3,4,0.20473994426496336
+dec,5,eBook Readers & Accessories,0,2,3,1,0.6680869347273444
+dec,5,eBook Readers & Accessories,1,2,4,1,0.21363650180867555
+dec,5,main:All Electronics,0,1,1,1,0.06226597989090149
+dec,5,main:All Electronics,0,2,1,4,0.08597488433575677
+dec,5,main:All Electronics,1,2,1,4,0.185551008889516
+dec,5,main:Amazon Devices,0,1,3,4,0.20473994426496336
+dec,5,main:Amazon Devices,0,2,3,1,0.6680869347273444
+dec,5,main:Amazon Devices,1,2,4,1,0.21363650180867555
+dec,5,main:Apple Products,0,1,1,4,0.2288913362701909
+dec,5,main:Apple Products,0,2,1,2,0.2253080994511826
+dec,5,main:Apple Products,1,2,4,2,0.15961104544966154
+dec,5,main:Camera & Photo,0,1,4,1,0.29448890355581225
+dec,5,main:Camera & Photo,0,2,4,2,0.17580487145704538
+dec,5,main:Camera & Photo,1,2,1,2,0.18499212204208448
+dec,5,main:Car Electronics,0,1,4,4,0.047471666184231036
+dec,5,main:Car Electronics,0,2,4,2,0.17580487145704538
+dec,5,main:Car Electronics,1,2,4,2,0.15961104544966154
+dec,5,main:Computers,0,1,1,1,0.06226597989090149
+dec,5,main:Computers,0,2,1,2,0.2253080994511826
+dec,5,main:Computers,1,2,1,2,0.18499212204208448
+dec,5,main:Home Audio & Theater,0,1,1,1,0.06226597989090149
+dec,5,main:Home Audio & Theater,0,2,1,2,0.2253080994511826
+dec,5,main:Home Audio & Theater,1,2,1,2,0.18499212204208448
+dec,5,samsung_tradein,0,1,1,1,0.06226597989090149
+dec,5,samsung_tradein,0,2,1,2,0.2253080994511826
+dec,5,samsung_tradein,1,2,1,2,0.18499212204208448
+dec,10,(other),0,1,3,0,0.010026385224274407
+dec,10,(other),0,2,3,0,0.050651631389222664
+dec,10,(other),1,2,0,0,0.18770930027612948
+dec,10,Accessories & Supplies,0,1,1,6,0.1200228832951945
+dec,10,Accessories & Supplies,0,2,1,8,0.0049057683659703205
+dec,10,Accessories & Supplies,1,2,6,8,0.00009796718099436689
+dec,10,Camera & Photo,0,1,1,6,0.1200228832951945
+dec,10,Camera & Photo,0,2,1,0,0.6079909801987174
+dec,10,Camera & Photo,1,2,6,0,0.12426927017416983
+dec,10,Car & Vehicle Electronics,0,1,1,3,0.07017084163085631
+dec,10,Car & Vehicle Electronics,0,2,1,0,0.6079909801987174
+dec,10,Car & Vehicle Electronics,1,2,3,0,0.1174279328328271
+dec,10,Computers & Accessories,0,1,0,1,0.3033810832971591
+dec,10,Computers & Accessories,0,2,0,4,0.0
+dec,10,Computers & Accessories,1,2,1,4,0.21115537848605578
+dec,10,Electronics Warranties,0,1,1,0,0.23677743973788906
+dec,10,Electronics Warranties,0,2,1,0,0.6079909801987174
+dec,10,Electronics Warranties,1,2,0,0,0.18770930027612948
+dec,10,"GPS, Finders & Accessories",0,1,1,0,0.23677743973788906
+dec,10,"GPS, Finders & Accessories",0,2,1,0,0.6079909801987174
+dec,10,"GPS, Finders & Accessories",1,2,0,0,0.18770930027612948
+dec,10,"Headphones, Earbuds & Accessories",0,1,1,0,0.23677743973788906
+dec,10,"Headphones, Earbuds & Accessories",0,2,1,0,0.6079909801987174
+dec,10,"Headphones, Earbuds & Accessories",1,2,0,0,0.18770930027612948
+dec,10,Home Audio,0,1,1,0,0.23677743973788906
+dec,10,Home Audio,0,2,1,5,0.06617123883310934
+dec,10,Home Audio,1,2,0,5,0.08770755222281736
+dec,10,"Household Batteries, Chargers & Accessories",0,1,1,0,0.23677743973788906
+dec,10,"Household Batteries, Chargers & Accessories",0,2,1,0,0.6079909801987174
+dec,10,"Household Batteries, Chargers & Accessories",1,2,0,0,0.18770930027612948
+dec,10,Portable Audio & Video,0,1,1,4,0.11400729359717822
+dec,10,Portable Audio & Video,0,2,1,0,0.6079909801987174
+dec,10,Portable Audio & Video,1,2,4,0,0.1101987087068263
+dec,10,Power Accessories,0,1,3,0,0.010026385224274407
+dec,10,Power Accessories,0,2,3,0,0.050651631389222664
+dec,10,Power Accessories,1,2,0,0,0.18770930027612948
+dec,10,Security & Surveillance,0,1,1,0,0.23677743973788906
+dec,10,Security & Surveillance,0,2,1,0,0.6079909801987174
+dec,10,Security & Surveillance,1,2,0,0,0.18770930027612948
+dec,10,Television & Video,0,1,6,0,0.13186813186813187
+dec,10,Television & Video,0,2,6,9,0.4770522658172868
+dec,10,Television & Video,1,2,0,9,0.11887688112311888
+dec,10,Vehicle Electronics Accessories,0,1,1,3,0.07017084163085631
+dec,10,Vehicle Electronics Accessories,0,2,1,0,0.6079909801987174
+dec,10,Vehicle Electronics Accessories,1,2,3,0,0.1174279328328271
+dec,10,Video Projectors,0,1,1,0,0.23677743973788906
+dec,10,Video Projectors,0,2,1,0,0.6079909801987174
+dec,10,Video Projectors,1,2,0,0,0.18770930027612948
+dec,10,Wearable Technology,0,1,1,6,0.1200228832951945
+dec,10,Wearable Technology,0,2,1,0,0.6079909801987174
+dec,10,Wearable Technology,1,2,6,0,0.12426927017416983
+dec,10,eBook Readers & Accessories,0,1,8,6,0.25463552724699223
+dec,10,eBook Readers & Accessories,0,2,8,6,0.4115703749231715
+dec,10,eBook Readers & Accessories,1,2,6,6,0.2899831311751948
+dec,10,main:All Electronics,0,1,1,0,0.23677743973788906
+dec,10,main:All Electronics,0,2,1,0,0.6079909801987174
+dec,10,main:All Electronics,1,2,0,0,0.18770930027612948
+dec,10,main:Amazon Devices,0,1,8,6,0.25463552724699223
+dec,10,main:Amazon Devices,0,2,8,6,0.4115703749231715
+dec,10,main:Amazon Devices,1,2,6,6,0.2899831311751948
+dec,10,main:Apple Products,0,1,1,0,0.23677743973788906
+dec,10,main:Apple Products,0,2,1,0,0.6079909801987174
+dec,10,main:Apple Products,1,2,0,0,0.18770930027612948
+dec,10,main:Camera & Photo,0,1,3,0,0.010026385224274407
+dec,10,main:Camera & Photo,0,2,3,0,0.050651631389222664
+dec,10,main:Camera & Photo,1,2,0,0,0.18770930027612948
+dec,10,main:Car Electronics,0,1,3,3,0.09563062335003501
+dec,10,main:Car Electronics,0,2,3,0,0.050651631389222664
+dec,10,main:Car Electronics,1,2,3,0,0.1174279328328271
+dec,10,main:Computers,0,1,3,0,0.010026385224274407
+dec,10,main:Computers,0,2,3,8,0.11244323342415985
+dec,10,main:Computers,1,2,0,8,0.009461693918794782
+dec,10,main:Home Audio & Theater,0,1,3,0,0.010026385224274407
+dec,10,main:Home Audio & Theater,0,2,3,0,0.050651631389222664
+dec,10,main:Home Audio & Theater,1,2,0,0,0.18770930027612948
+dec,10,samsung_tradein,0,1,3,0,0.010026385224274407
+dec,10,samsung_tradein,0,2,3,8,0.11244323342415985
+dec,10,samsung_tradein,1,2,0,8,0.009461693918794782

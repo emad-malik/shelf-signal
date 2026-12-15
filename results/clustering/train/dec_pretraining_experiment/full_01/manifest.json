@@ -1,0 +1,73 @@
+{
+  "status": "complete",
+  "mode": "full",
+  "users": 115051,
+  "design": [
+    {
+      "split": 0,
+      "initialisation": 0,
+      "minibatch_order": 0
+    },
+    {
+      "split": 0,
+      "initialisation": 0,
+      "minibatch_order": 1
+    },
+    {
+      "split": 0,
+      "initialisation": 1,
+      "minibatch_order": 0
+    },
+    {
+      "split": 0,
+      "initialisation": 1,
+      "minibatch_order": 1
+    },
+    {
+      "split": 1,
+      "initialisation": 0,
+      "minibatch_order": 0
+    },
+    {
+      "split": 2,
+      "initialisation": 0,
+      "minibatch_order": 0
+    }
+  ],
+  "epochs_cap": 100,
+  "dec_updates_cap": 100,
+  "km_and_dec_seed": 0,
+  "k_values": [
+    5,
+    10
+  ],
+  "settings": {
+    "history_window": "train",
+    "min_group_items": 100,
+    "item_rating_strength": 5.0,
+    "user_rating_strength": 5.0,
+    "low_activity_max_reviews": 2,
+    "item_category_share": 0.85,
+    "item_category_weight": 2.956180745617521,
+    "user_profile": "plain",
+    "user_category_share": 0.5,
+    "user_category_weight": 2.2638661541110534,
+    "user_breadth_in_matrix": true
+  },
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "torch": "2.15.0+cpu",
+  "numpy": "2.5.4",
+  "polars": "1.44.2",
+  "sklearn": "1.9.1",
+  "threads": 2,
+  "inputs_sha256": {
+    "scripts\\dec_pretraining_experiment.py": "6db6e95a2b493f1ea92762f948c658f0965b8e917d3214e6cb08e75c9ffcde78",
+    "scripts\\27_dec_clusters.py": "9b56d394fc5a06aa63a13594d0979261a54c085f1d51305477dcee8b0eaa108e",
+    "scripts\\clustercommon.py": "0ff0462cbc876a2988fd7d1697bf138a210a6aacfd4c007e893a34f87fa3a206",
+    "data\\processed\\features\\train\\Electronics_users_features.parquet": "2338b62bed77123dc8b3861a2a6009c503e0ea870032cd671a3c94a73ae152d9",
+    "data\\processed\\recommendation\\user_registry.parquet": "be31b6f9fd37bcdd41c3c4583ed3c27d7e260c60cc11afc31f59dcda61fb2c2c",
+    "results\\preprocessing\\Electronics_17_final_features_train.json": "a287a378dd95ae5d632584e6044a22a3645a1d0a6d7e62a8603dbd32ed87b97c"
+  },
+  "elapsed_seconds": 1691.0700068473816
+}
