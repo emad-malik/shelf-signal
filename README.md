@@ -4,6 +4,8 @@ Emad Iqbal · SINES, NUST · Applied Machine Learning
 
 A shopper who has reviewed only one product cannot meet a two-product overlap rule. We tested whether other shoppers' category and rating habits could help us choose what to show them. The [research notebook](notebooks/Recommendations.ipynb) walks through the evidence. The shopping demo keeps the technical comparisons out of the storefront.
 
+[View the A1 poster](results/hybrid/Emad_Iqbal_Poster.pdf) · [Preview the story](results/hybrid/preview.png)
+
 ## Open the storefront
 
 From the repository root, use Docker Desktop and open http://127.0.0.1:8040.
@@ -58,6 +60,7 @@ The notebook runs on saved results. For refitting, install requirements.txt and 
     python scripts/35_segment_experiments.py
     python scripts/27_dec_clusters.py --history train_valid --ks 10 --threads 2
     python scripts/36_replay.py
+    python scripts/34_poster.py
     python test_segments.py
     python test_demo.py
 
