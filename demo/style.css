@@ -1,0 +1,165 @@
+/*
+ * Apple-style tokens and components for web output.
+ * Values marked as suggestions are the skill's own; references/tokens.md lists every value and its source.
+ * scripts/contrast.mjs checks the text pairs and the token table against this file.
+ * In a single-file artifact, paste this whole stylesheet inside one <style> tag.
+ */
+
+/* ---------- Tokens: modo claro (padrão) ---------- */
+:root {
+  color-scheme: light dark;
+
+  /* Fundos semânticos */
+  --bg: #ffffff;                    /* systemBackground */
+  --bg-2: #f2f2f7;                  /* secondarySystemBackground */
+  --bg-grouped: #f2f2f7;            /* systemGroupedBackground */
+  --bg-cell: #ffffff;               /* secondarySystemGroupedBackground */
+  --bg-elevated: #f2f2f7;           /* usado quando materiais são desligados */
+
+  /* Textos */
+  --label: #000000;
+  --label-2: rgba(60, 60, 67, 0.73);
+  --label-3: rgba(60, 60, 67, 0.3);
+  --label-4: rgba(60, 60, 67, 0.18);
+  --placeholder: rgba(60, 60, 67, 0.76);
+  --separator: rgba(60, 60, 67, 0.29);
+
+  /* Preenchimentos */
+  --fill: rgba(120, 120, 128, 0.2);
+  --fill-2: rgba(120, 120, 128, 0.12);
+  --switch-off: #e9e9eb;
+  --segment-selected: #ffffff;
+  --segment-track: rgba(118, 118, 128, 0.12);
+
+  /* Cores de sistema */
+  --accent: #007aff;
+  --accent-fill: #0071ec;   /* fundo de botão prominente com texto branco (>= 4,5:1) */
+  --accent-text: #0062ce;   /* texto azul sobre claro e tinted (>= 4,5:1) */
+  --red: #ff3b30;
+  --green: #34c759;
+  --orange: #ff9500;
+  --gray: #8e8e93;
+
+  /* Materiais Liquid Glass (aproximação) */
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-highlight: rgba(255, 255, 255, 0.7);
+
+  /* Raios e espaçamento */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Tipografia (tamanho padrão do iOS, em rem) */
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: ui-serif, "New York", Georgia, serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --text-large-title: 2.125rem;     /* 34 pt */
+  --text-title-1: 1.75rem;          /* 28 pt */
+  --text-title-2: 1.375rem;         /* 22 pt */
+  --text-title-3: 1.25rem;          /* 20 pt */
+  --text-headline: 1.0625rem;       /* 17 pt, semibold */
+  --text-body: 1.0625rem;           /* 17 pt */
+  --text-callout: 1rem;             /* 16 pt */
+  --text-subhead: 0.9375rem;        /* 15 pt */
+  --text-footnote: 0.8125rem;       /* 13 pt */
+  --text-caption-1: 0.75rem;        /* 12 pt */
+  --text-caption-2: 0.6875rem;      /* 11 pt */
+
+  /* Movimento */
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-base: 0.35s;
+  --dur-fast: 0.15s;
+}
+
+/* ---------- Tokens: modo escuro (automático) ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #000000;
+    --bg-2: #1c1c1e;
+    --bg-grouped: #000000;
+    --bg-cell: #1c1c1e;
+    --bg-elevated: #1c1c1e;
+    --label: #ffffff;
+    --label-2: rgba(235, 235, 245, 0.6);
+    --label-3: rgba(235, 235, 245, 0.3);
+    --label-4: rgba(235, 235, 245, 0.16);
+    --placeholder: rgba(235, 235, 245, 0.6);
+    --separator: rgba(84, 84, 88, 0.6);
+    --fill: rgba(120, 120, 128, 0.36);
+    --fill-2: rgba(120, 120, 128, 0.24);
+    --switch-off: #39393d;
+    --segment-selected: #636366;
+    --segment-track: rgba(118, 118, 128, 0.24);
+    --accent: #0a84ff;
+    --accent-fill: #0974df;
+    --accent-text: #3f9eff;
+    --red: #ff453a;
+    --green: #30d158;
+    --orange: #ff9f0a;
+    --gray: #8e8e93;
+    --glass-bg: rgba(30, 30, 32, 0.55);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-highlight: rgba(255, 255, 255, 0.12);
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg-grouped);color:var(--label);font:1.0625rem/1.45 var(--font)}
+[hidden]{display:none!important}
+aside{position:fixed;inset:0 auto 0 0;width:14rem;background:var(--bg-cell);padding:2.2rem 1rem;display:flex;flex-direction:column;z-index:2}
+strong,header,nav button,label{display:flex;align-items:center;gap:.7rem}
+strong{font-size:1.5rem;letter-spacing:-.04em;margin:0 .8rem 2.5rem}
+nav{display:grid;gap:.25rem}
+button,select{cursor:pointer;min-height:44px;min-width:44px;font:inherit;font-size:.98rem;font-weight:600;color:inherit;border:0;border-radius:12px;background:none;padding:0 .9rem}
+select{background:var(--bg-cell);padding:.4rem .65rem}
+nav svg,.save svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+nav [aria-pressed=true],#browse,#keep{background:var(--accent-fill);color:white}
+footer,p,label{color:var(--label-2)}
+footer{margin:auto .8rem 0;font-size:.86rem}
+main{margin-left:14rem;padding:1.75rem clamp(1rem,4vw,5rem) 5rem}
+header{justify-content:space-between;flex-wrap:wrap;font-size:.92rem;font-weight:600}
+select{color:var(--label)}
+h1,h2,h3,p{margin:0;letter-spacing:-.025em}
+h1{font-size:clamp(2rem,4vw,3.4rem);line-height:1.12;margin:2.1rem 0 .5rem;letter-spacing:-.05em}
+p{letter-spacing:0}
+#grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr));margin:2rem 0}
+article{position:relative;background:var(--bg-cell);border-radius:24px}
+.open{display:flex;flex-direction:column;align-items:start;width:100%;height:100%;padding:.5rem .5rem 1.35rem;text-align:left;border-radius:24px}
+.art{display:block;width:100%;height:12.5rem;border-radius:18px;background:var(--tint);padding:1.1rem}
+.open b,.open span{margin:0 1rem}
+.open b{font-size:1.2rem;letter-spacing:-.025em;line-height:1.23;overflow-wrap:anywhere}
+.open span{color:var(--label-2);font-weight:400;font-size:.9rem;margin-top:.45rem}
+.open .category{color:var(--accent-text);font-size:.82rem;font-weight:600;margin-block:1rem .3rem}
+.save,form button{position:absolute;top:1rem;right:1rem;border-radius:50%;background:var(--bg-cell);display:grid;place-items:center;width:44px;padding:0}
+.save[aria-pressed=true] svg{color:var(--accent-text);fill:currentColor}
+dialog{color:inherit;background:var(--bg-cell);padding:1.4rem;width:min(28rem,94vw);border:none;border-radius:24px}
+dialog::backdrop{background:#07122770}
+dialog h2,dialog h3{margin:1rem 0 .5rem;line-height:1.2}
+dialog p{font-size:.97rem;overflow-wrap:anywhere}
+form button{font-size:1.6rem}
+#keep,#browse{margin-top:1.25rem}
+#keep{width:100%}
+#empty{text-align:center;padding:3rem 1rem}
+@media(hover:hover){.open:hover b{color:var(--accent-text)}}
+@media(max-width:900px){
+aside{inset:auto 0 0;width:100%;padding:.4rem 1rem calc(.4rem + env(safe-area-inset-bottom));border-top:1px solid var(--separator)}
+strong,footer{display:none}nav{grid-template-columns:repeat(3,1fr)}
+nav button{justify-content:center;flex-flow:column;gap:.15rem;font-size:.82rem;padding:.35rem .1rem}
+main{margin:0;padding:1.2rem 1rem 7rem}
+}
+@media(max-width:560px){
+#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:1.3rem 0}
+.open .art{height:9.25rem;padding:1.8rem .3rem .25rem}
+.open b,.open span{margin-inline:.35rem}
+.open b{font-size:1rem}.open span:not(.category){display:none}
+.open .category{margin-top:.65rem}
+.save{top:.65rem;right:.65rem}
+}

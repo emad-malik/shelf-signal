@@ -1,0 +1,693 @@
+{
+  "examples": [
+    {
+      "neighbor": [
+        110297
+      ],
+      "favorites": [
+        215462,
+        170884,
+        159933,
+        178986,
+        122249,
+        159582,
+        171894,
+        171374,
+        207580
+      ],
+      "recent": [
+        215462,
+        170884,
+        159933,
+        178986,
+        122249,
+        159582,
+        171894,
+        171473,
+        205828,
+        171374
+      ]
+    },
+    {
+      "neighbor": [
+        105745
+      ],
+      "favorites": [
+        215462,
+        170884,
+        159933,
+        178986,
+        122249,
+        159582,
+        171894,
+        171473,
+        211522
+      ],
+      "recent": [
+        215462,
+        170884,
+        159933,
+        178986,
+        122249,
+        159582,
+        171894,
+        171473,
+        205828,
+        171374
+      ]
+    },
+    {
+      "neighbor": [
+        150296
+      ],
+      "favorites": [
+        215462,
+        170884,
+        159933,
+        178986,
+        122249,
+        159582,
+        171374,
+        171894,
+        205828
+      ],
+      "recent": [
+        215462,
+        170884,
+        159933,
+        178986,
+        122249,
+        159582,
+        171894,
+        171473,
+        205828,
+        171374
+      ]
+    },
+    {
+      "neighbor": [
+        174263
+      ],
+      "favorites": [
+        215462,
+        170884,
+        159933,
+        122249,
+        178986,
+        171374,
+        159582,
+        187020,
+        207580
+      ],
+      "recent": [
+        215462,
+        170884,
+        159933,
+        178986,
+        122249,
+        159582,
+        171894,
+        171473,
+        205828,
+        171374
+      ]
+    },
+    {
+      "neighbor": [
+        204036
+      ],
+      "favorites": [
+        215462,
+        170884,
+        159933,
+        178986,
+        122249,
+        159582,
+        171473,
+        171894,
+        205828
+      ],
+      "recent": [
+        215462,
+        170884,
+        159933,
+        178986,
+        122249,
+        159582,
+        171894,
+        171473,
+        205828,
+        171374
+      ]
+    },
+    {
+      "neighbor": [
+        123528
+      ],
+      "favorites": [
+        170884,
+        215462,
+        178986,
+        159933,
+        171894,
+        122249,
+        159582,
+        205828,
+        160111
+      ],
+      "recent": [
+        215462,
+        170884,
+        159933,
+        178986,
+        122249,
+        159582,
+        171894,
+        171473,
+        205828,
+        171374
+      ]
+    },
+    {
+      "neighbor": [
+        113397
+      ],
+      "favorites": [
+        170884,
+        215462,
+        178986,
+        159933,
+        122249,
+        159582,
+        171894,
+        211654,
+        160111
+      ],
+      "recent": [
+        215462,
+        170884,
+        159933,
+        178986,
+        122249,
+        159582,
+        171894,
+        171473,
+        205828,
+        171374
+      ]
+    },
+    {
+      "neighbor": [
+        64161
+      ],
+      "favorites": [
+        215462,
+        170884,
+        159933,
+        178986,
+        122249,
+        159582,
+        171894,
+        205828,
+        171473
+      ],
+      "recent": [
+        215462,
+        170884,
+        159933,
+        178986,
+        122249,
+        159582,
+        171894,
+        171473,
+        205828,
+        171374
+      ]
+    },
+    {
+      "neighbor": [
+        59110
+      ],
+      "favorites": [
+        170884,
+        215462,
+        159933,
+        178986,
+        122249,
+        171894,
+        160111,
+        159582,
+        205828
+      ],
+      "recent": [
+        215462,
+        170884,
+        159933,
+        178986,
+        122249,
+        159582,
+        171894,
+        171473,
+        205828,
+        171374
+      ]
+    },
+    {
+      "neighbor": [
+        115873
+      ],
+      "favorites": [
+        170884,
+        215462,
+        159933,
+        178986,
+        122249,
+        159582,
+        171894,
+        205828,
+        171473
+      ],
+      "recent": [
+        215462,
+        170884,
+        159933,
+        178986,
+        122249,
+        159582,
+        171894,
+        171473,
+        205828,
+        171374
+      ]
+    },
+    {
+      "neighbor": [],
+      "favorites": [
+        215462,
+        170884,
+        159933,
+        178986,
+        122249,
+        159582,
+        171894,
+        171374,
+        207580,
+        187020
+      ],
+      "recent": [
+        215462,
+        170884,
+        159933,
+        178986,
+        122249,
+        159582,
+        171894,
+        171473,
+        205828,
+        171374
+      ]
+    },
+    {
+      "neighbor": [],
+      "favorites": [
+        215462,
+        170884,
+        159933,
+        178986,
+        122249,
+        159582,
+        171894,
+        171473,
+        211522,
+        205828
+      ],
+      "recent": [
+        215462,
+        170884,
+        159933,
+        178986,
+        122249,
+        159582,
+        171894,
+        171473,
+        205828,
+        171374
+      ]
+    },
+    {
+      "neighbor": [],
+      "favorites": [
+        215462,
+        170884,
+        159933,
+        178986,
+        122249,
+        159582,
+        171374,
+        171894,
+        205828,
+        183245
+      ],
+      "recent": [
+        215462,
+        170884,
+        159933,
+        178986,
+        122249,
+        159582,
+        171894,
+        171473,
+        205828,
+        171374
+      ]
+    },
+    {
+      "neighbor": [],
+      "favorites": [
+        215462,
+        170884,
+        159933,
+        122249,
+        178986,
+        171374,
+        159582,
+        187020,
+        207580,
+        171894
+      ],
+      "recent": [
+        215462,
+        170884,
+        159933,
+        178986,
+        122249,
+        159582,
+        171894,
+        171473,
+        205828,
+        171374
+      ]
+    },
+    {
+      "neighbor": [],
+      "favorites": [
+        215462,
+        170884,
+        159933,
+        178986,
+        122249,
+        159582,
+        171473,
+        171894,
+        205828,
+        171346
+      ],
+      "recent": [
+        215462,
+        170884,
+        159933,
+        178986,
+        122249,
+        159582,
+        171894,
+        171473,
+        205828,
+        171374
+      ]
+    },
+    {
+      "neighbor": [],
+      "favorites": [
+        170884,
+        215462,
+        178986,
+        159933,
+        171894,
+        122249,
+        159582,
+        205828,
+        160111,
+        171473
+      ],
+      "recent": [
+        215462,
+        170884,
+        159933,
+        178986,
+        122249,
+        159582,
+        171894,
+        171473,
+        205828,
+        171374
+      ]
+    },
+    {
+      "neighbor": [],
+      "favorites": [
+        170884,
+        215462,
+        178986,
+        159933,
+        122249,
+        159582,
+        171894,
+        211654,
+        160111,
+        171473
+      ],
+      "recent": [
+        215462,
+        170884,
+        159933,
+        178986,
+        122249,
+        159582,
+        171894,
+        171473,
+        205828,
+        171374
+      ]
+    },
+    {
+      "neighbor": [],
+      "favorites": [
+        215462,
+        170884,
+        159933,
+        178986,
+        122249,
+        159582,
+        171894,
+        205828,
+        171473,
+        159610
+      ],
+      "recent": [
+        215462,
+        170884,
+        159933,
+        178986,
+        122249,
+        159582,
+        171894,
+        171473,
+        205828,
+        171374
+      ]
+    },
+    {
+      "neighbor": [],
+      "favorites": [
+        170884,
+        215462,
+        159933,
+        178986,
+        122249,
+        171894,
+        160111,
+        159582,
+        205828,
+        171473
+      ],
+      "recent": [
+        215462,
+        170884,
+        159933,
+        178986,
+        122249,
+        159582,
+        171894,
+        171473,
+        205828,
+        171374
+      ]
+    },
+    {
+      "neighbor": [],
+      "favorites": [
+        170884,
+        159933,
+        178986,
+        122249,
+        159582,
+        171894,
+        171374,
+        207580,
+        187020,
+        171473
+      ],
+      "recent": [
+        170884,
+        159933,
+        178986,
+        122249,
+        159582,
+        171894,
+        171473,
+        205828,
+        171374,
+        160111
+      ]
+    },
+    {
+      "neighbor": [],
+      "favorites": [
+        215462,
+        159933,
+        178986,
+        122249,
+        159582,
+        171894,
+        171473,
+        211522,
+        205828,
+        171374
+      ],
+      "recent": [
+        215462,
+        159933,
+        178986,
+        122249,
+        159582,
+        171894,
+        171473,
+        205828,
+        171374,
+        160111
+      ]
+    },
+    {
+      "neighbor": [],
+      "favorites": [
+        170884,
+        159933,
+        178986,
+        122249,
+        159582,
+        171374,
+        171894,
+        205828,
+        183245,
+        171473
+      ],
+      "recent": [
+        170884,
+        159933,
+        178986,
+        122249,
+        159582,
+        171894,
+        171473,
+        205828,
+        171374,
+        160111
+      ]
+    },
+    {
+      "neighbor": [],
+      "favorites": [
+        215462,
+        170884,
+        159933,
+        122249,
+        178986,
+        171374,
+        159582,
+        207580,
+        171894,
+        171407
+      ],
+      "recent": [
+        215462,
+        170884,
+        159933,
+        178986,
+        122249,
+        159582,
+        171894,
+        171473,
+        205828,
+        171374
+      ]
+    },
+    {
+      "neighbor": [],
+      "favorites": [
+        215462,
+        170884,
+        159933,
+        178986,
+        122249,
+        159582,
+        171473,
+        171894,
+        171346,
+        159610
+      ],
+      "recent": [
+        215462,
+        170884,
+        159933,
+        178986,
+        122249,
+        159582,
+        171894,
+        171473,
+        171374,
+        160111
+      ]
+    }
+  ],
+  "titles": {
+    "59110": "Kindle Paperwhite E-reader (Previous generation \u2013 2015 release) - Black, 6\" High-Resolution Display (300 ppi) with Built-in Light, Wi-Fi, Ad-Supported",
+    "64161": "Selens S-081 Double Hotshoe Flash Shoe Umbrella Holder Light Stand Bracket",
+    "105745": "Fire TV Stick with Alexa Voice Remote, streaming media player - Previous Generation",
+    "110297": "JBL GTO Series Premium 6 x 8 Inches Co-Axial Speakers Pair with Patented Plus One Woofer Cone, Silk Dome Tweeters - Set of 2 Bundled with Earbuds",
+    "113397": "Fintie Slimshell Case for 6\" Kindle Paperwhite 2012-2017 (Model No. EY21 & DP75SDI) - Lightweight Protective Cover with Auto Sleep/Wake (Not Fit Paperwhite 10th & 11th Gen), Black",
+    "115873": "VANTRUE N2 Pro(Old Edition with Mini USB Port), N2, T2, R3, X3 Dash Cam Mini USB Port Car Suction Cup Mount with GPS Receiver Module for Windows and Mac",
+    "122249": "Echo Dot (3rd Gen, 2018 release) - Smart speaker with Alexa - Charcoal",
+    "123528": "Echo Show 5 (1st Gen, 2019 release) -- Smart display with Alexa \u2013 stay connected with video calling - Charcoal",
+    "150296": "Cheetah Mounts APDAM3B Dual Articulating Arm TV Wall Mount Bracket for 20-65\u201d TVs up to VESA 400 and 115lbs,Mounts on Studs up to 16\u201d, Includes Twisted Veins 10\u2019HDMI Cable and 6\u201d 3-Axis Bubble Level",
+    "159582": "Echo Dot (4th Gen) | Smart speaker with clock and Alexa | Twilight Blue",
+    "159610": "Echo (4th Gen) | Glacier White with Sengled Bluetooth Color bulb | Alexa smart home starter kit",
+    "159933": "Echo Dot (4th Gen) | Smart speaker with Alexa | Twilight Blue",
+    "160111": "Blink Whole Home Bundle | Video Doorbell System, Outdoor camera, and Mini camera | HD video, motion detection, Works with Alexa",
+    "170884": "Fire TV Stick (3rd Gen) with Alexa Voice Remote (includes TV controls) + Star Wars The Mandalorian remote cover (Grogu Green)",
+    "171346": "Fire TV Cube, Hands-free streaming device with Alexa, 4K Ultra HD, includes latest Alexa Voice Remote",
+    "171374": "TOZO T6 True Wireless Earbuds Bluetooth 5.3 Headphones Touch Control with Wireless Charging Case IPX8 Waterproof Stereo Earphones in-Ear Built-in Mic Headset Premium Deep Bass White (2022 Upgraded)",
+    "171407": "TOZO T10 Bluetooth 5.3 Wireless Earbuds with Wireless Charging Case IPX8 Waterproof Stereo Headphones in Ear Built in Mic Headset Premium Sound with Deep Bass for Sport White (2022 Upgraded)",
+    "171473": "Echo Show 5 (2nd Gen, 2021 release) | Smart display with Alexa and 2 MP camera | Charcoal",
+    "171894": "All-new Fire HD 10 tablet, 10.1\", 1080p Full HD, 32 GB, latest model (2021 release), Black, without lockscreen ads",
+    "174263": "Anker Soundcore Bluetooth Speaker with 24-Hour Playtime, 66-Feet Bluetooth Range & Built-in Mic, Dual-Driver Portable Wireless Speaker with Low Harmonic Distortion and Superior Sound - Blue",
+    "178986": "Fire TV Gaming Bundle with Fire TV Stick 4K Max and Luna Controller",
+    "183245": "Apple AirPods Pro (1st Generation) with MagSafe Charging Case",
+    "187020": "TOZO A1 Mini Wireless Earbuds Bluetooth 5.3 in Ear Light-Weight Headphones Built-in Microphone, IPX5 Waterproof, Immersive Premium Sound Long Distance Connection Headset with Charging Case, Black",
+    "204036": "Apple Pencil (1st Generation)",
+    "205828": "Blink Video Doorbell | Two-way audio, HD video, motion and chime app alerts, and Alexa enabled \u2014 wired or wire-free (White)",
+    "207580": "TAGRY Bluetooth Headphones True Wireless Earbuds 60H Playback LED Power Display Earphones with Wireless Charging Case IPX5 Waterproof in-Ear Earbuds with Mic for TV Smart Phone Computer Laptop Sports",
+    "211522": "OontZ Angle 3 Bluetooth Speaker, Portable Wireless Bluetooth 5.0 Speaker, 10 Watts, Crystal Clear Stereo Sound, Rich Bass, IPX5 Water Resistant, Loud Portable Bluetooth Speaker (Black)",
+    "211654": "Blink Mini \u2013 Compact indoor plug-in smart security camera, 1080p HD video, night vision, motion detection, two-way audio, easy set up, Works with Alexa \u2013 3 cameras (Black)",
+    "215462": "Fire TV Stick 4K, brilliant 4K streaming quality, TV and smart home controls, free and live TV"
+  }
+}

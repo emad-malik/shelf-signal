@@ -14,3 +14,9 @@ models/*
 .venv/
 __pycache__/
 .ipynb_checkpoints/
+.apple-design-skill/
+!README.md
+# Local experiments and submission archive
+*.pt
+demo/model.json
+/Emad_Iqbal_00000582353.zip

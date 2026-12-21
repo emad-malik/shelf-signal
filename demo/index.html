@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Signal · Electronics</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/shop.js"></script>
+</head>
+<body>
+<aside>
+<strong><svg viewBox="0 0 38 38" width="38" aria-hidden="true"><rect width="38" height="38" rx="11" fill="#0765d0"/><path d="M9 19v5m7-14v18m7-14v10m7-7v3" stroke="white" stroke-width="3.5" stroke-linecap="round"/></svg> Signal</strong>
+<nav aria-label="Shop">
+<button aria-pressed="true" value="hybrid"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11 12 3 21 11V21H15V14H9V21H3Z"/></svg>For You</button>
+<button aria-pressed="false" value="recent"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 18 9 11 13 15 22 6M15 6H22V13"/></svg>Trending</button>
+<button aria-pressed="false" value="saved"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3H19V21L12 16L5 21Z"/></svg>Saved</button>
+</nav>
+<footer>Electronics collection<br>Shopping demo</footer>
+</aside>
+<main>
+<header><span>Electronics</span><label>Demo shopper <select id="profile" disabled></select></label></header>
+<h1>For you</h1>
+<p id="intro">Finding your picks…</p>
+<div id="grid"></div>
+<div id="empty" hidden><h2>Keep your favorites here</h2><p>Tap the bookmark on a product to save it on this device.</p><button id="browse">Browse Picks</button></div>
+<p id="message" role="status"></p>
+<dialog aria-labelledby="product"><form method="dialog"><button aria-label="Close">×</button></form>
+<div id="visual"></div><h2 id="product"></h2><p id="detail"></p><h3>Why this pick?</h3><p id="why"></p>
+<button id="keep"></button></dialog>
+</main>
+</body></html>
