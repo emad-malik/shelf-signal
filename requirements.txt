@@ -9,10 +9,12 @@ matplotlib
 tqdm
 ipykernel
 psutil
-# torch is already installed in the server .venv (CUDA build); not pinned here.
-# GPU clustering libraries (e.g. cuml) to be decided at the clustering step.
 scipy
 threadpoolctl
 nbformat
 reportlab
 torch
+pypdfium2
+duckdb==1.5.5
+lightgbm>=4,<5
+sentence-transformers>=3.4,<6

@@ -1,5 +1,5 @@
-"""Render the A1 landscape poster with embedded fonts and vector artwork."""
-import json
+"""Render the A0 landscape poster with embedded fonts and vector artwork."""
+import csv
 from pathlib import Path
 
 import reportlab
@@ -7,24 +7,21 @@ from reportlab.graphics.barcode.qr import QrCodeWidget
 from reportlab.graphics.shapes import Drawing
 from reportlab.graphics import renderPDF
 from reportlab.lib.colors import HexColor
-from reportlab.lib.pagesizes import A1, landscape
+from reportlab.lib.pagesizes import A0, A1, landscape
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
 root = Path(__file__).resolve().parents[1]
 folder = root / "results/hybrid"
-report = json.loads((folder/"replay.json").read_text())
-rows = report["rows"]
-assert report["selection"]["fixed"] == "dec_k10/0.25"
-assert not report["paired"]["fixed-control"]["sparse_recall"]["ci_excludes_zero"]
-assert rows["trending"]["all"]["ndcg"] == max(r["all"]["ndcg"] for r in rows.values())
+with (root/"results/phase2/experiment_h.csv").open() as file:
+    rows = {r["model"]:r for r in csv.DictReader(file)}
 for face, filename in [("Book","Vera.ttf"),("Bold","VeraBd.ttf")]:
     pdfmetrics.registerFont(TTFont(face, str(Path(reportlab.__file__).parent/"fonts"/filename)))
 
 W,H = landscape(A1)
-c = Canvas(str(folder/"Emad_Iqbal_Poster.pdf"), pagesize=(W,H), invariant=1)
-c.setTitle("One review. What should we recommend next?")
+c = Canvas(str(folder/"Emad_Iqbal_Poster.pdf"), pagesize=landscape(A0), invariant=1)
+c.setTitle("Can personal taste improve a trending list?")
 c.setAuthor("Emad Iqbal")
 ink, muted, paper, white = "#102C35","#344F55","#FAF7EE","#FFFFFF"
 teal, mint, gold = "#006759","#8CEAC7","#FFCC65"
@@ -85,95 +82,94 @@ def headphones():
         c.drawPath(star,stroke=0,fill=1)
 
 
+c.saveState()
+c.scale(landscape(A0)[0]/W,landscape(A0)[1]/H)
 rect(0,0,W,H,paper)
-rect(0,0,W,410,ink)
-text(78,67,"APPLIED MACHINE LEARNING    /    AMAZON REVIEWS 2023    /    ELECTRONICS",27,mint,True)
-text(75,176,"One review.",96,gold,True)
-text(75,275,"What should we recommend next?",88,white,True,1780)
-text(78,355,"Emad Iqbal    /    00000582353    /    School of Interdisciplinary Engineering and Sciences (SINES), NUST",28,white,False,1770)
+rect(0,0,W,310,ink)
+text(78,58,"APPLIED MACHINE LEARNING     /     AMAZON REVIEWS 2023     /     ELECTRONICS",26,mint,True)
+text(72,146,"Can personal taste improve",82,white,True)
+text(72,228,"a trending list?",84,gold,True)
+text(78,278,"Emad Iqbal    /    00000582353    /    School of Interdisciplinary Engineering and Sciences (SINES), NUST",26,white,False,1770)
 headphones()
 
-steps = [
-    ("01   THE SHOPPER","A great pair of headphones",
-     "Imagine a shopper who left one five-star review. Our original system needed two products in common to find a similar reviewer. With one review, it had no match."),
-    ("02   THE IDEA","Find people with similar tastes",
-     "We grouped people by what they reviewed and how they rated it. Even without a shared product, a shopper could get picks from the group’s recent favorites."),
-    ("03   THE RESULT","Recent favorites ranked best",
-     f"Across {rows['fixed']['all']['users']:,} shoppers, one pick from similar reviewers widened the range from {rows['trending']['products']} products to {rows['control']['products']:,}. Grouping showed no clear gain for shoppers with little history.")
-]
-for x,(label,title,body) in zip([78,847,1616],steps):
-    text(x,483,label,26,teal,True)
-    text(x,546,title,39,ink,True,685)
-    assert paragraph(x,603,body,681,29)<803
-for x in (805,1574):
-    rect(x,468,2,290,"#D4D9CE")
+for left,tag,title,body in [
+    (78,"01   THE PROBLEM","One rating, no neighbor",
+     "If I like a pair of earbuds, what should I see next? Matching me to shoppers with two products in common fails after my first review."),
+    (844,"02   THE FIRST ATTEMPT","Group similar shoppers",
+     "I clustered shoppers by rating habits and categories. The groups gave no clear ranking gain. I then restored all 13.1 million training reviews."),
+    (1610,"03   THE NEW QUESTION","Do interests outlast trends?",
+     "I tested whether product descriptions could carry a shopper’s interests across years while popular products change over days.")]:
+    text(left,371,tag,24,teal,True)
+    text(left,418,title,36,ink,True,688)
+    assert paragraph(left,464,body,682,26)<607
 
-def arrow(x1, x2, y):
-    """Rightward connection in poster coordinates."""
-    rect(x1, y-3, x2-x1-16, 6, teal)
-    tip = c.beginPath()
-    tip.moveTo(x2, H-y)
-    tip.lineTo(x2-21, H-y+13)
-    tip.lineTo(x2-21, H-y-13)
-    tip.close()
-    c.setFillColor(HexColor(teal))
-    c.drawPath(tip, stroke=0, fill=1)
-
-
-rect(55,810,W-110,814,white,32)
-text(100,894,"How the hybrid recommender builds a list",54,ink,True,1800)
-text(103,954,"We split 990,029 reviews by date and checked our picks against later four- and five-star reviews.",29,muted)
-
-# One history feeds three independent signals. A shopper can have no eligible neighbor.
-rect(100,1096,384,400,"#FFF1CF",26)
-for i in range(3):
-    y = 1140+i*30
-    rect(220,y,142,32,ink)
-    c.setFillColor(HexColor(ink))
-    c.ellipse(220,H-y-46,362,H-y-18,stroke=0,fill=1)
-    c.setStrokeColor(HexColor("#FFF1CF"))
+def arrow(x,y,xx,yy):
     c.setLineWidth(4)
-    c.ellipse(220,H-y-14,362,H-y+14,stroke=1,fill=1)
-text(140,1318,"Past reviews",39,ink,True,304)
-text(140,1379,"Star ratings",30,muted)
-text(140,1422,"Product categories",30,muted)
-text(140,1465,"Review dates",30,muted)
+    c.setStrokeColor(HexColor(teal))
+    c.line(x,H-y,xx,H-yy)
+    import math
+    angle=math.atan2(yy-y,xx-x)
+    for a in (angle-.48,angle+.48):
+        c.line(xx,H-yy,xx-17*math.cos(a),H-yy+17*math.sin(a))
 
-rect(531,1113,6,395,teal)
-rect(484,1293,52,6,teal)
-for y in (1113,1334,1508):
-    arrow(531,583,y)
-    arrow(1657,1744,y)
-dot(534,1296,9,teal)
+def step(x,y,w,title,detail,dark=False):
+    rect(x,y,w,115,ink if dark else "#E0F4EB",17)
+    text(x+23,y+45,title,29,white if dark else teal,True,w-46)
+    text(x+23,y+85,detail,24,mint if dark else ink,False,w-46)
 
-rect(590,1007,1067,229,"#E1F5EC",22)
-text(625,1059,"Group shoppers by taste",36,teal,True)
-text(625,1104,"PCA reduced each shopper’s profile to 20 components.",29,ink)
-text(625,1148,"We tested K-means, Gaussian mixture models (GMM), HDBSCAN,",28,ink)
-text(625,1192,"autoencoder + K-means and deep embedded clustering (DEC).",28,ink)
+rect(68,612,2250,409,white,30)
+text(106,668,"04   HOW I BUILT THE TEN PICKS",25,teal,True)
+step(106,703,505,"Shopper’s favorites","Earlier four- and five-star reviews")
+step(106,840,505,"Everyone’s favorites","Earlier positive reviews by product")
+step(683,703,548,"MiniLM text embeddings","Weight past interests with a 730-day half-life")
+step(683,840,548,"Recent popularity","Halve each review’s weight every 10 days")
+step(1310,771,466,"Personalized score","Boost similar products",True)
+step(1848,771,431,"Top ten","Exclude all reviewed items",True)
+for y in (760,897):
+    arrow(612,y,674,y)
+    arrow(1232,y,1301,828)
+arrow(1777,828,1839,828)
+text(1310,726,"When cosine similarity reaches 0.5, multiply popularity by 1 + 2 × similarity.",23,muted,False,960)
+text(1310,937,"No positive history? Start with the same 10-day popularity list.",24,muted,False,958)
 
-rect(590,1257,1067,155,"#E1F5EC",22)
-text(625,1309,"Rank recent favorites",36,teal,True)
-text(625,1352,"Count four- and five-star reviews within each group and across",29,ink)
-text(625,1389,"all shoppers. Halve each review’s weight every 60 days.",29,ink)
+text(80,1084,"05   WHAT COUNTED AS A HIT?",25,teal,True)
+text(80,1138,"210 of 5,000 shoppers",47,ink,True)
+assert paragraph(80,1186,"I hid later reviews and made ten picks per shopper. A hit meant at least one pick later earned four or five stars. The 10-day trend alone reached 200 shoppers.",900,27)<1338
+assert paragraph(80,1370,"I compared 288 personalized settings. I chose one per trend window before scoring these 5,000 separate validation shoppers.",907,26)<1478
 
-rect(590,1433,1067,149,"#E1F5EC",22)
-text(625,1483,"User-based collaborative filtering",36,teal,True)
-text(625,1525,"Compare ratings with people who reviewed at least two of the",29,ink)
-text(625,1562,"same products. Skip this step if there’s no match.",29,ink)
-
-rect(1752,1007,532,575,ink,26)
-text(1790,1079,"Ten new picks",45,gold,True)
-text(1790,1144,"First pick",31,mint,True)
-paragraph(1790,1189,"Use one suggestion from similar reviewers if a match exists.",454,29,white)
-text(1790,1328,"Remaining picks",31,mint,True)
-assert paragraph(1790,1373,"Validation favored DEC with ten groups. Blend the group’s favorites (25%) with overall trends (75%). Exclude items already reviewed.",454,28,white)<1564
-
-url = "https://github.com/emad-malik/amazon-reviews-ml"
-text(1874,908,"Code & results",25,teal,True,230)
-qr = QrCodeWidget(url,barWidth=162,barHeight=162)
-drawing = Drawing(162,162)
+rect(1044,1055,1274,419,white,26)
+text(1080,1105,"06   DOES PERSONALIZATION HELP AT EACH WINDOW?",24,teal,True)
+text(1080,1150,"NDCG@10 rewards earlier matches. Higher scores are better.",25,muted)
+for x,label in [(1080,"Half-life"),(1280,"Trend"),(1495,"Personalized"),(1780,"Gain and 95% interval")]:
+    text(x,1200,label,24,ink,True)
+def axis(v):
+    return 1950+v*226000
+rect(1060,1271,1240,49,"#FFF1CF",8)
+rect(1949,1219,2,203,"#637A79")
+for j,d in enumerate([7,10,14,21]):
+    a,b=rows[f"pop_{d}"],rows[f"semantic_{d}"]
+    y=1252+j*52
+    for x,label in [(1080,f"{d} days"),(1280,a["ndcg10"]),(1495,b["ndcg10"])]:
+        text(x,y,label,26,ink,d==10)
+    l,r=[axis(float(b[key])) for key in ("lo_matched","hi_matched")]
+    rect(l,y-12,r-l,5,teal)
+    dot(axis(float(b["gain_matched"])),y-10,11,teal)
+text(1770,1447,"−0.0007",19,muted)
+text(1943,1447,"0",19,muted)
+text(2200,1447,"+0.0014",19,muted)
+rect(0,1506,W,H-1506,ink)
+text(80,1564,"I chose the 10-day model for the storefront.",41,gold,True)
+assert paragraph(80,1610,"NDCG rose 5.7% over 10-day popularity in this exploratory comparison. The planned 14-day comparison was inconclusive. I found no clear lead over 14-day popularity for the selected model either.",1990,25,white)<1680
+url="https://github.com/emad-malik/shelf-signal"
+qr=QrCodeWidget(url,barWidth=136,barHeight=136)
+drawing=Drawing(136,136)
 drawing.add(qr)
-renderPDF.draw(drawing,c,2125,H-986)
-c.linkURL(url,(1874,H-986,2287,H-824))
+rect(2165,1527,136,136,white,6)
+renderPDF.draw(drawing,c,2165,H-1663)
+c.linkURL(url,(2165,H-1663,2301,H-1527))
+c.restoreState()
 c.save()
+import pypdfium2 as pdfium
+doc=pdfium.PdfDocument(str(folder/"Emad_Iqbal_Poster.pdf"))
+doc[0].render(scale=2000/doc[0].get_width()).to_pil().save(folder/"preview.png")
+doc.close()

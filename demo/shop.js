@@ -1,40 +1,51 @@
 const $ = selector => document.querySelector(selector)
 const profile = $('#profile'), dialog = $('dialog')
 let mode = 'hybrid', request = 0, active, saved = []
+let profiles=[], ratings=[]
+const remaining=()=>3-ratings.length-profiles[Number(profile.value)].history.length
 const bookmark = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3H19V21L12 16L5 21Z"/></svg>'
 const display = {
-  110297: ['JBL GTO Car Speakers','Car audio','pair'],
-  59110: ['Kindle Paperwhite','Reading','tablet'],
-  64161: ['Selens Flash Bracket','Photography','box'],
-  113397: ['Fintie Kindle Cover','Reading','case'],
-  115873: ['Vantrue Dash Cam Mount','Car accessories','box'],
-  123528: ['Echo Show 5 · First Generation','Smart displays','screen'],
-  150296: ['Cheetah TV Wall Mount','Home theater','box'],
-  159610: ['Echo with Sengled Bulb','Smart home','dot'],
-  171346: ['Fire TV Cube','Streaming','box'],
-  171407: ['TOZO T10 Wireless Earbuds','Audio','buds'],
-  174263: ['Anker Soundcore Speaker','Audio','speaker'],
-  183245: ['AirPods Pro','Audio','buds'],
-  207580: ['TAGRY Wireless Earbuds','Audio','buds'],
-  211522: ['OontZ Angle Portable Speaker','Audio','speaker'],
-  211654: ['Blink Mini Camera','Home security','camera'],
-  170884: ['Fire TV Stick with Remote Cover','Streaming','stick'],
-  215462: ['Fire TV Stick 4K','Streaming','stick'],
-  105745: ['Fire TV Stick with Alexa Remote','Streaming','stick'],
-  178986: ['Fire TV Gaming Bundle','Gaming','game'],
-  159933: ['Echo Dot in Twilight Blue','Smart audio','dot'],
-  159582: ['Echo Dot with Clock','Smart audio','clock'],
-  122249: ['Echo Dot in Charcoal','Smart audio','disc'],
-  171473: ['Echo Show 5','Smart displays','screen'],
-  171894: ['Fire HD 10 Tablet','Tablets','tablet'],
-  171374: ['TOZO T6 Wireless Earbuds','Audio','buds'],
-  187020: ['TOZO A1 Mini Earbuds','Audio','buds'],
-  205828: ['Blink Video Doorbell','Home security','bell'],
-  160111: ['Blink Home Security Bundle','Home security','camera'],
-  209674: ['SanDisk Ultra microSD','Storage','card'],
-  197024: ['Seagate Expansion Drive','Storage','drive'],
-  202781: ['JSAUX USB-C Cable','Accessories','cable'],
-  204036: ['Apple Pencil','Accessories','pen'],
+  'B07GZFM1ZM': ["Fire TV Stick 4K","Streaming","stick"],
+  'B08F1P3BCC': ["Echo Dot · Twilight Blue","Smart audio","dot"],
+  'B08WJSHSLC': ["Fire TV Stick · 3rd Gen","Streaming","stick"],
+  'B08YFJYD5Z': ["Fire HD 10","Tablets","tablet"],
+  'B07H65KP63': ["Echo Dot · Charcoal","Smart audio","disc"],
+  'B08DLSLCF3': ["Echo Dot with Clock","Smart audio","clock"],
+  'B07TMJ8S5Z': ["Fire HD 8","Tablets","tablet"],
+  'B08F9ZCTCL': ["Fire TV Stick Lite","Streaming","stick"],
+  'B08XPWDSWW': ["TOZO T10 Earbuds","Audio","buds"],
+  'B07ZPC9QD4': ["AirPods Pro","Audio","buds"],
+  'B08DMXDPW5': ["Echo with Sengled Bulb","Smart home","dot"],
+  'B0BWD4WGJB': ["Blink Mini","Home security","camera"],
+  'B07VTK654B': ["Echo Auto","Car audio","disc"],
+  'B08XNCHTCY': ["TOZO T6 Earbuds","Audio","buds"],
+  'B0BW4PFM58': ["OontZ Angle 3","Speakers","speaker"],
+  'B07HZLHPKP': ["Echo Show 5","Smart displays","screen"],
+  'B08DPP3T9Z': ["Echo Show 10 with Blink Mini","Smart displays","screen"],
+  'B07PWCN4LC': ["Syntech USB Adapter","Accessories","cable"],
+  'B0BGS23YKX': ["JSAUX USB Cable","Accessories","cable"],
+  'B0C1VP1GGK': ["Wyze Cam v3","Home security","camera"],
+  'B07PXGQC1Q': ["AirPods · 2nd Gen","Audio","buds"],
+  'B07FPP6TB5': ["Insignia Fire TV","Televisions","screen"],
+  'B07VXXBTX4': ["Echo Show 8","Smart displays","screen"],
+  'B08YFJ1D9V': ["Fire HD 10 Plus","Tablets","tablet"],
+  'B08YGKCHNF': ["Echo Show 8 · 2nd Gen","Smart displays","screen"],
+  'B09JF83P1H': ["Galaxy Buds Plus","Audio","buds"],
+  'B0B6D4W3R7': ["Seagate Expansion","Storage","drive"],
+  'B08T4FH9Y8': ["Ring Video Doorbell","Home security","bell"],
+  'B08WHB73DK': ["CyvenSmart Charger","Accessories","cable"],
+  'B0BMXP1S36': ["TOZO T12 Earbuds","Audio","buds"],
+  'B07KGVB6D6': ["Fire TV Cube","Streaming","box"],
+  'B094NDM6ZH': ["Sabrent Drive Enclosure","Storage","drive"],
+  'B0BRZG5TK4': ["SanDisk Ultra microSD","Storage","card"],
+  'B08J97GRK7': ["iPad · 8th Gen","Tablets","tablet"],
+  'B074JT3698': ["Rove R2 Dash Cam","Car accessories","camera"],
+  'B0BZLBL1L9': ["TP-Link Network Switch","Networking","box"],
+  'B08F6GPRH6': ["Blink Home Bundle","Home security","bell"],
+  'B08XVF418R': ["Echo Show 5 · 2nd Gen","Smart displays","screen"],
+  'B07N8VFFNS': ["Fire 7","Tablets","tablet"],
+  'B07LG5WBTS': ["Micro Center microSD","Storage","card"],
+  'B09V1FT19S': ["SanDisk Extreme microSD","Storage","card"],
 }
 function describe(item) {
   return display[item.item] || [item.title.split(/[,|]/)[0].split(' ').slice(0,6).join(' '),'Electronics','box']
@@ -79,7 +90,7 @@ function art(kind) {
 art.serial=0
 
 const isSaved = p => saved.some(x => x.item===p.item)
-const storageKey = () => 'signal.saved.'+profile.value
+const storageKey = () => 'signal.h.saved.'+profile.value
 function toggle(p){
   const remove=isSaved(p)
   saved=remove?saved.filter(x=>x.item!==p.item):[p,...saved]
@@ -111,8 +122,9 @@ function render(items){
       active=p
       $('#visual').innerHTML=art(kind)
       $('#product').textContent=title
-      $('#detail').textContent=p.title
+      $('#detail').textContent=p.title.length>=160?p.title.slice(0,155).replace(/\s+\S*$/,'')+'…':p.title
       $('#why').textContent=p.reason+'.'
+      $('#rate').hidden=remaining()===0 || ratings.some(r=>r.item===p.item) || profiles[Number(profile.value)].history.includes(p.item)
       updateSave(p)
       dialog.showModal()
     }
@@ -123,32 +135,36 @@ function render(items){
     updateSave(p)
   }
 }
-async function get(path){
-  const res=await fetch('/api/'+path)
-  if(!res.ok)throw Error()
-  return res.json()
-}
-function fail(){$('#message').textContent='We couldn’t load your picks. Please refresh and try again.'}
+function fail(){$('#message').textContent='Couldn’t load your picks. Refresh to try again.'}
 async function refresh(){
   const id=++request
-  const name=profile.selectedOptions[0].textContent
+  const shopper=profiles[Number(profile.value)]
+  const liked=[...shopper.history,...ratings.filter(r=>r.stars>=4).map(r=>r.item)]
+  const names=liked.map(k=>display[k]?.[0]||'a favorite')
+  const personal=names.length?'Inspired by '+names.join(' · '):'Start with popular picks. Rate an item to make this collection yours.'
   const [heading,sub]={
-    hybrid:['For you, '+name,'A mix of recent favorites and picks from shoppers with similar tastes.'],
-    recent:['Trending','Electronics shoppers have been enjoying lately.'],
-    saved:['Saved','Your collection on this device.']
+    hybrid:[shopper.id?'For '+shopper.name:'For you',personal],
+    recent:['Trending','Popular with electronics shoppers. Your rated products stay out of the list.'],
+    saved:['Saved','Bookmarks for this shopper stay on this device.']
   }[mode]
   $('h1').textContent=heading
   $('#intro').textContent=sub
-  $('#message').textContent=''
+  $('#try').hidden=mode!=='hybrid'||!!shopper.id||!!ratings.length
+  $('#reset').hidden=ratings.length===0
+  $('#message').textContent=ratings.length?(remaining()?'Rating added. Your picks are up to date.':'You’ve tried all the ratings. Reset to start again.'):''
   $('#grid').replaceChildren()
   $('#empty').hidden=true
   if(mode==='saved')return render(saved)
   try{
-    const data=await get('recommendations/'+profile.value+'?mode='+mode)
+    const res=await fetch('/api/picks',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({profile:shopper.id,ratings,mode})})
+    if(!res.ok)throw Error()
+    const data=await res.json()
     if(id===request)render(data.items)
   }catch{if(id===request)fail()}
 }
 function changeShopper(){
+  ratings=[]
   try{saved=JSON.parse(localStorage.getItem(storageKey())||'[]')}
   catch{saved=[]}
   refresh()
@@ -162,8 +178,23 @@ for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{
 }
 $('#keep').onclick=()=>{toggle(active);dialog.close()}
 $('#browse').onclick=()=>$('nav button').click()
+function rate(item,stars){
+  ratings.push({item,stars})
+  dialog.close()
+  $('nav button').click()
+}
+for(let n=1;n<=5;n++){
+  const b=document.createElement('button')
+  b.textContent='★'
+  b.setAttribute('aria-label',n+(n===1?' star':' stars'))
+  b.onclick=()=>rate(active.item,n)
+  $('#stars').append(b)
+}
+$('#try').onclick=()=>rate('B08XNCHTCY',5)
+$('#reset').onclick=()=>{ratings=[];refresh()}
 profile.onchange=changeShopper
-get('overview').then(({profiles})=>{
+fetch('/api/overview').then(r=>r.json()).then(data=>{
+  profiles=data.profiles
   for(const p of profiles)profile.add(new Option(p.name,p.id))
   profile.disabled=false
   changeShopper()

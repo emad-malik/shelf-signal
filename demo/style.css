@@ -147,6 +147,7 @@ dialog p{font-size:.97rem;overflow-wrap:anywhere}
 form button{font-size:1.6rem}
 #keep,#browse{margin-top:1.25rem}
 #keep{width:100%}
+#try,#reset{margin-top:1rem;background:var(--accent-fill);color:white;padding:.65rem 1rem}
 #empty{text-align:center;padding:3rem 1rem}
 @media(hover:hover){.open:hover b{color:var(--accent-text)}}
 @media(max-width:900px){
@@ -163,3 +164,13 @@ main{margin:0;padding:1.2rem 1rem 7rem}
 .open .category{margin-top:.65rem}
 .save{top:.65rem;right:.65rem}
 }
+
+
+#message:not(:empty){margin-top:.8rem;font-size:.94rem}
+#stars{display:flex;justify-content:center;gap:.25rem;margin-top:.5rem}
+#stars button{color:var(--accent-text);font-size:1.9rem;padding:0}
+#stars:has(button:hover) button:hover ~ button{opacity:.25}
+#stars button:focus-visible{outline:3px solid var(--accent-text)}
+dialog{max-height:90dvh;overflow:auto}
+#grid:empty{margin:0}
+@media(max-width:380px){#stars{gap:0}dialog{padding:1rem}}

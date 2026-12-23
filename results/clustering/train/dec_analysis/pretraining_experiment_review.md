@@ -17,7 +17,7 @@ Each number below is ARI on the same 115,051 users between partitions. ARI is in
 
 Changing either initialisation or minibatch order alone results in low agreement before and after refinement, even on the same holdout split. Split changes also vary the training population and its ordering as well as the checkpoint-selection holdout, so that comparison does not isolate holdout selection. One split comparison has moderate DEC agreement, but the other two do not. With only two initialisation and order seeds, three split choices and a single downstream K-Means/DEC seed, the results do not establish the general effect size of a factor or which factor dominates.
 
-This follows the earlier [fixed-embedding control](completed_control_review.md), where K-Means seed changes gave ARI 0.975–1.000. Taken together, these bounded checks locate major sensitivity upstream in autoencoder pretraining for the tested recipe. They do not show that GPU hardware would fix it, nor do they identify the underlying source of the sensitivity.
+This follows the earlier [fixed-embedding control](completed_control_review.md), where K-Means seed changes gave ARI 0.975–1.000. Taken together, these bounded checks locate major sensitivity upstream in autoencoder pretraining for the tested recipe. The underlying source of the sensitivity remains uncertain.
 
 ## Convergence and reconstruction
 

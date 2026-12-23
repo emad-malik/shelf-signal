@@ -24,7 +24,7 @@ def export(examples, proc):
     titles = {i: t or "Electronics accessory" for i,t in
               items.select("item_idx","title").sort("item_idx").iter_rows()}
     assert sorted(titles) == ids
-    (cf.ROOT/"demo/picks.json").write_text(json.dumps(
+    (cf.ROOT/"data/processed/dec_demo.json").write_text(json.dumps(
         dict(examples=examples,titles=titles),indent=2),encoding="utf8")
 
 

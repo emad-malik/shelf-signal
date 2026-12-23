@@ -168,8 +168,6 @@
   },
   "setup_seconds": 1.0518355000021984,
   "ranking_seconds": 141.88351240000338,
-  "gpu": null,
-  "peak_gpu_bytes": 0,
   "torch": "2.15.0+cpu",
   "numpy": "2.5.4"
 }
