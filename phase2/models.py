@@ -118,24 +118,3 @@ def lightgcn(x, args):
             print("LightGCN step", step+1, "loss", loss.item(), flush=True)
     with torch.no_grad():
         return propagate().split([n,m])
-
-
-def content(path, items, kind, device):
-    import json
-    from sklearn.feature_extraction.text import TfidfVectorizer
-    index = {key: j for j,key in enumerate(items)}
-    docs = [""] * len(items)
-    with open(path, encoding="utf8") as f:
-        for line in f:
-            row = json.loads(line)
-            j = index.get(row["parent_asin"])
-            if j is not None:
-                docs[j] = " ".join([row.get("title") or "", *(row.get("categories") or [])]).strip()
-    print("Products with text", sum(map(bool, docs)), flush=True)
-    if kind == "tfidf":
-        return TfidfVectorizer(dtype=np.float32, max_features=150000).fit_transform(docs)
-    from sentence_transformers import SentenceTransformer
-    model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2", device=device)
-    vectors = model.encode(docs, batch_size=128, show_progress_bar=True, normalize_embeddings=True)
-    vectors[np.array([not s for s in docs])] = 0
-    return vectors

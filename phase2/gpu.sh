@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 if [[ ! ${1:-} =~ ^[0-9]+$ ]]; then
-    echo 'Usage: bash phase2/gpu.sh GPU_ID [als lightgcn ...]' >&2
+    echo 'Usage: bash phase2/gpu.sh GPU_ID [--suite | als lightgcn ...]' >&2
     exit 2
 fi
 export CUDA_DEVICE_ORDER=PCI_BUS_ID
@@ -12,6 +12,12 @@ shift
 export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4
 export PYTHONUNBUFFERED=1
 if (( $# == 0 )); then set -- als lightgcn; fi
+experiment=(--models "$@")
+checks=()
+if [[ "$1" == --suite ]]; then
+    experiment=(--suite --learn)
+    checks=(--suite)
+fi
 cache=data/processed/phase2
 out="$cache/runs/$(date -u +%Y%m%dT%H%M%SZ)"
 mkdir -p "$out"
@@ -23,12 +29,30 @@ if not torch.cuda.is_available() or torch.cuda.device_count()!=1:
     raise SystemExit("Expected one visible GPU. Check nvidia-smi and your CUDA PyTorch environment.")
 print(torch.__version__, torch.cuda.get_device_name(), "free GiB",torch.cuda.mem_get_info()[0]/2**30)
 PY
-python phase2/check.py --device cuda > "$out/check.log" 2>&1 || { tail -40 "$out/check.log"; exit 1; }
+python phase2/check.py --device cuda "${checks[@]}" > "$out/check.log" 2>&1 || { tail -40 "$out/check.log"; exit 1; }
 tail -1 "$out/check.log"
 if [[ ! -f "$cache/validation.npz" ]]; then
     python phase2/prepare.py --raw "${RAW_DIR:-$HOME/aml-esp/data/raw}"
 fi
-python phase2/run.py --device cuda --users "${USERS_COUNT:-5000}" --models "$@" --out "$out" \
-    --meta "${META_FILE:-$HOME/aml-esp/data/raw/raw/meta_categories/meta_Electronics.jsonl}"
+meta="${META_FILE:-}"
+raw="${RAW_DIR:-$HOME/aml-esp/data/raw}"
+name=meta_Electronics.jsonl
+if [[ -z "$meta" ]]; then
+    for file in "$raw/raw/meta_categories/$name" "$raw/meta_categories/$name" "$raw/$name" "$cache/$name"; do
+        if [[ -s "$file" ]]; then meta="$file"; break; fi
+    done
+fi
+if [[ "$1" == --suite ]]; then
+    if [[ -z "$meta" ]]; then
+        meta="$cache/$name"
+        curl -fL --retry 3 -o "$meta.part" \
+            "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/main/raw/meta_categories/$name"
+        mv "$meta.part" "$meta"
+    fi
+    [[ -s "$meta" ]] || { echo "Missing metadata $meta"; exit 1; }
+    sha256sum "$meta" > "$out/metadata.sha256"
+fi
+python phase2/run.py --device cuda --users "${USERS_COUNT:-5000}" "${experiment[@]}" --out "$out" \
+    --meta "$meta"
 python phase2/summary.py "$out" | tee "$out/summary.txt"
 echo "Completed $out"
