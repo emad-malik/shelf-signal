@@ -1,5 +1,33 @@
 # Phase 2 · Full-history validation
 
+## Experiment H · Does personalization improve the 14-day trend?
+
+Use the existing E–G checkout and environment inside tmux. Choose an idle GPU in place of 1.
+
+```bash
+cd ~/shelf-phase2
+git switch codex/recommendation-improvements
+git pull --ff-only
+source ~/aml-esp/.venv/bin/activate
+nvidia-smi
+bash phase2/gpu.sh 1 --h
+```
+
+This reuses the validation data, metadata and MiniLM embedding cache. The launcher checks the ranking logic before running H. It skips the graph models and LambdaRank. Read the latest summary with
+
+```bash
+run=$(ls -dt data/processed/phase2/h/*/ | head -1)
+cat "$run/summary.txt"
+```
+
+The grid has 288 personalized settings plus four popularity controls. Trend half-lives are 7, 10, 14 and 21 days. Profile half-lives are 180, 365 and 730 days. Strengths run from 0.5 through 3 in steps of 0.5. Cosine thresholds are 0.3, 0.4, 0.5 and 0.6. The scorer boosts trend by a factor of one plus strength times cosine similarity when that similarity reaches the threshold. It excludes previously reviewed products. Shoppers without positive history receive the matching popularity list.
+
+Using the seed-42 validation order, reuse the first 5,000 shoppers for screening and the next 20,000 for selection. Keep five personalized finalists per trend window, plus the previous seven-day semantic setting if needed. Select one per window by mean NDCG@10 and save the choices before comparison. Skip the earlier 50,000-shopper G panel. Compare on just the next 5,000 shoppers (positions 75,001–80,000). The earlier optional E–G remaining-population run would overlap these shoppers if executed.
+
+**Primary comparison** is semantic_14 versus pop_14. The other windows are exploratory. The first interval for each personalized row compares with its own trend window. The second compares with pop_14. Both are paired 95% percentile intervals over 2,000 shopper resamples. An interval spanning zero leaves the direction uncertain. These comparisons use a common validation period and fixed settings. They do not establish performance in a new time period.
+
+The output folder contains screen.json, selection.json, locked.json, comparison.json, summary.txt and logs. Run `python phase2/check_h.py` for offline checks of the grid, separate panels, cold start and agreement with full-catalog scoring.
+
 ## Experiments E–G
 
 In a tmux session on the existing server checkout, use the same environment and metadata as A–D.
