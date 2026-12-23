@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 if [[ ! ${1:-} =~ ^[0-9]+$ ]]; then
-    echo 'Usage: bash phase2/gpu.sh GPU_ID [--suite | als lightgcn ...]' >&2
+    echo 'Usage: bash phase2/gpu.sh GPU_ID [--efg [--remaining] | --suite | als lightgcn ...]' >&2
     exit 2
 fi
 export CUDA_DEVICE_ORDER=PCI_BUS_ID
@@ -20,6 +20,9 @@ if [[ "$1" == --suite ]]; then
 fi
 cache=data/processed/phase2
 out="$cache/runs/$(date -u +%Y%m%dT%H%M%SZ)"
+if [[ "$1" == --efg ]]; then
+    out="$cache/efg/$(date -u +%Y%m%dT%H%M%SZ)"
+fi
 mkdir -p "$out"
 exec > >(tee "$out/run.log") 2>&1
 echo "Results in $out"
@@ -42,7 +45,7 @@ if [[ -z "$meta" ]]; then
         if [[ -s "$file" ]]; then meta="$file"; break; fi
     done
 fi
-if [[ "$1" == --suite ]]; then
+if [[ "$1" == --suite || "$1" == --efg ]]; then
     if [[ -z "$meta" ]]; then
         meta="$cache/$name"
         curl -fL --retry 3 -o "$meta.part" \
@@ -52,7 +55,14 @@ if [[ "$1" == --suite ]]; then
     [[ -s "$meta" ]] || { echo "Missing metadata $meta"; exit 1; }
     sha256sum "$meta" > "$out/metadata.sha256"
 fi
-python phase2/run.py --device cuda --users "${USERS_COUNT:-5000}" "${experiment[@]}" --out "$out" \
-    --meta "$meta"
-python phase2/summary.py "$out" | tee "$out/summary.txt"
+if [[ "$1" == --efg ]]; then
+    shift
+    python phase2/check_efg.py --device cuda
+    python phase2/efg.py --device cuda --meta "$meta" --out "$out" "$@"
+    python phase2/report_efg.py "$out" | tee "$out/summary.txt"
+else
+    python phase2/run.py --device cuda --users "${USERS_COUNT:-5000}" "${experiment[@]}" --out "$out" \
+        --meta "$meta"
+    python phase2/summary.py "$out" | tee "$out/summary.txt"
+fi
 echo "Completed $out"

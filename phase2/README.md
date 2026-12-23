@@ -1,5 +1,54 @@
 # Phase 2 · Full-history validation
 
+## Experiments E–G
+
+In a tmux session on the existing server checkout, use the same environment and metadata as A–D.
+
+```bash
+cd ~/shelf-phase2
+git switch codex/recommendation-improvements
+git pull --ff-only
+source ~/aml-esp/.venv/bin/activate
+nvidia-smi
+# Example only. Select an idle GPU.
+bash phase2/gpu.sh 1 --efg
+```
+
+No new packages are required after A–D. This command checks the environment and ranking logic, then runs the screen, selection, earlier-window ranker training and confirmation. The first run embeds the training catalog. Later launches reuse an embedding file keyed by ordered product IDs, text and model name. Keep the cached validation NPZ, metadata, embeddings, ranker and logs local. The runner only reads the train/validation cache. The server launcher records the metadata hash.
+
+Use `bash phase2/gpu.sh 1 --efg --remaining` **instead** for the longer run that also scores every remaining eligible validation shopper. This is a fresh launch and repeats training. It saves confirmation before evaluating the remaining shoppers. To retrieve results after reconnecting, run
+
+```bash
+cd ~/shelf-phase2
+source ~/aml-esp/.venv/bin/activate
+run=$(ls -dt data/processed/phase2/efg/*/ | head -1)
+python phase2/report_efg.py "$run"
+```
+
+Inspect `tail -50 "$run/run.log"` for progress. The launcher also saves `summary.txt` on success. For a smaller systems check, append `--screen 128 --select 256 --confirm 512 --fit-users 512` to the default command. This changes panel membership and still computes the full catalog and graph. Use the defaults for the reported comparison.
+
+### E · Isolate the value of personalization
+
+The first 5,000 validation shoppers are the original seed-42 A–D panel. Screen by mean NDCG@10 over six popularity half-lives (7, 14, 30, 60, 90, 180 days). Each is tested alone and with five preference half-lives (30, 60, 90, 180, 365 days), five strengths (0.5, 1, 2, 4, 8) and two cosine thresholds (0, 0.4). The 306 results go to `screen.json`.
+
+The score is trend times (1 + strength × cosine), with similarity set to zero below the threshold. Trends use positive reviews. Preference vectors are normalized time-weighted sums of positive product embeddings. An item outside the search prefix cannot make the top ten even with the maximum boost. The fast search retains ties at the bound. The next 20,000 shoppers compare the best five personalized configurations, the original semantic configuration and all six controls in `select.json`. The best personalized and best unpersonalized configurations are selected independently and saved in `locked.json` before confirmation.
+
+### F · Rank the entire candidate union
+
+Split the original training reviews at the 90th percentile timestamp with equal timestamps kept together. An earlier catalog and all seven generators are built using only the earlier history. Features include 60-day and lifetime positive popularity, growth between successive 30-day periods, age of last positive review, raw model scores, category and brand affinity, history length, source count and reciprocal ranks. The seven sources are recent, ALS, 90-day ALS, LightGCN, time-weighted level-three category popularity, TF-IDF and MiniLM.
+
+Sample up to 10,000 shoppers with later positive reviews inside training. A group contributes to fitting when it contains both a positive and an unlabeled candidate and the shopper has positive history. LambdaRank sees every candidate in each such group. Training counts and cutoff are in `fit.json`. The model is saved in `ranker.txt`. No validation labels train the trees. The retrieval models are then rebuilt on all training reviews. Each shopper's deduplicated union of up to 3,500 candidates is scored before selecting 500. Shoppers without positive history get recent popularity. The unlabeled items are proxies for negatives. Snapshot metadata may postdate interactions.
+
+### G · Confirm on disjoint shoppers
+
+The next 50,000 shoppers supply `confirm.json`. Optional `remaining.json` covers the other 371,746 for the original dataset and default sizes. Neither group includes screening or selection shoppers. These are within-validation comparisons, not a fresh future time period. The earlier ranker window can include prior activity by the same shoppers.
+
+Compare **tuned_semantic** and **full_rank** with **tuned_pop** using the paired NDCG@10 differences. **matched_pop** uses the same popularity half-life as the selected semantic model, isolating the personalization effect. **recent** and **original** retain the A–D reference settings. Confidence intervals resample shoppers 2,000 times with the fitted models fixed. They do not capture retraining or multiple-comparison uncertainty. Union recall measures the larger pool's potential and should be interpreted separately from Recall@500.
+
+### Verification
+
+`python phase2/check_efg.py` checks disjoint panels, temporal catalog eligibility, exact ranking against a brute-force reference, fallback, and whether a candidate outside the first 500 can win. The CPU integration check used 49,849 reviews, 3,000 products and 128 confirmation shoppers with reduced model sizes. It exercises the workflow only. Use the server for full-size estimates.
+
 ## Run experiments A–D on the existing GPU checkout
 
 Inside tmux, update the experimental branch and use the existing CUDA environment.
