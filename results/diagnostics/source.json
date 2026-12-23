@@ -1,0 +1,22 @@
+{
+  "train": {
+    "rows": 13096427,
+    "users": 1604818,
+    "matched": 676272,
+    "sha256": "c2f45a4031c8dbf564f12cb492665c22db7e91059340af2ccf531983516cf9a8"
+  },
+  "valid": {
+    "rows": 1161644,
+    "users": 556471,
+    "matched": 158700,
+    "sha256": "2d75a1a9790a360ec6d51c44acab1aba05533d86130fda060be3904a1f161d56"
+  },
+  "test": {
+    "rows": 1215465,
+    "users": 469838,
+    "matched": 155057,
+    "sha256": "ac5166ced7edbba547c9e64206f390583381c5f370a53748ca72da8fa9fcd377"
+  },
+  "duckdb": "1.5.5",
+  "source": "McAuley-Lab/Amazon-Reviews-2023/benchmark/5core/timestamp"
+}
